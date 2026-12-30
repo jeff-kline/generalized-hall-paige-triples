@@ -45,3 +45,6 @@ import HPT
 #print axioms HPT.Line.projective_line_satisfies
 #print axioms HPT.Unitary.unitary_satisfies
 #print axioms HPT.rank_one_fills
+#print axioms HPT.power_of_simple
+#print axioms HPT.shape_of_least_failure
+#print axioms HPT.exists_least_failure

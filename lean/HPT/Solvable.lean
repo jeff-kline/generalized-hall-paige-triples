@@ -165,12 +165,14 @@ theorem exists_odd_normal {G : Type u} [Group G] [Finite G] (D : Subgroup G) [D.
     exact ha1 (orderOf_eq_one_iff.1 (Nat.eq_one_of_dvd_coprimes (h32 k)
       (orderOf_dvd_of_pow_eq_one (hA3 _ ha)) (orderOf_dvd_of_pow_eq_one h2)))
 
-/-- **The induction step.** Let `G` have order divisible by three, with its proper quotients and proper
-normal subgroups satisfying the conjecture. Suppose `G` has its four- and six-point designs, its normal
-subgroups and quotients of odd order are solvable, and every nontrivial quotient of `G` whose nontrivial
-normal subgroups all have order divisible by three has a nontrivial solvable normal subgroup. Then `G`
-satisfies the conjecture. -/
-theorem satisfies_step
+/-- **A least failure.** Let `G` be a finite group of order divisible by three that does not satisfy the
+conjecture, while its proper quotients and proper normal subgroups do, and suppose `G` has its four- and
+six-point designs. Then `G` has no nontrivial normal subgroup of odd order and no cyclic Sylow
+2-subgroup; a normal subgroup whose Sylow 2-subgroups are not cyclic has index prime to three; a proper
+normal subgroup has even index; and there is a normal cyclic 2-subgroup `D` such that every nontrivial
+normal subgroup of `G ⧸ D` has order divisible by three and is not solvable. These are the first
+steps of Proposition 13. The quoted results are those of `no_odd_normal`. -/
+theorem least_failure
     (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
     (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
     (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
@@ -178,12 +180,14 @@ theorem satisfies_step
     (G : Type u) [Group G] [Finite G] (h3 : 3 ∣ Nat.card G) (h46 : FourSix G)
     (hsol : ∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → Group.IsSolvable N)
     (hsol' : ∀ N : Subgroup G, ∀ _ : N.Normal, Odd (Nat.card (G ⧸ N)) → Group.IsSolvable (G ⧸ N))
-    (hmin : ∀ D : Subgroup G, ∀ _ : D.Normal, D ≠ ⊤ →
-      (∀ M : Subgroup (G ⧸ D), M.Normal → M ≠ ⊥ → 3 ∣ Nat.card M) →
-      ∃ N : Subgroup (G ⧸ D), N.Normal ∧ N ≠ ⊥ ∧ Group.IsSolvable N)
     (hq : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊥ → Satisfies (G ⧸ N))
-    (hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N) : Satisfies G := by
-  by_contra hS
+    (hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N) (hS : ¬ Satisfies G) :
+    (∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → N = ⊥) ∧ ¬ CyclicSylow2 G ∧ ¬ (F 5 G ∧ F 8 G) ∧
+      (∀ M : Subgroup G, M.Normal → ¬ CyclicSylow2 M → ¬ 3 ∣ M.index) ∧
+      (∀ M : Subgroup G, M.Normal → M ≠ ⊤ → Even M.index) ∧
+      ∃ (D : Subgroup G) (_ : D.Normal), IsCyclic D ∧ IsPGroup 2 D ∧ 3 ∣ D.index ∧
+        (∀ M : Subgroup (G ⧸ D), M.Normal → M ≠ ⊥ → 3 ∣ Nat.card M) ∧
+        ∀ M : Subgroup (G ⧸ D), M.Normal → M ≠ ⊥ → ¬ Group.IsSolvable M := by
   obtain ⟨hodd, hcyc, h58⟩ := no_odd_normal hHP h23 h4568 G hsol h3 h46 hq hn hS
   -- there is no quotient of odd prime order
   have hno : ∀ M : Subgroup G, M.Normal → M.index.Prime → M.index = 2 := by
@@ -202,6 +206,31 @@ theorem satisfies_step
     rw [← M.card_mul_index] at h1
     exact (Nat.prime_three.dvd_mul.1 h1).resolve_right fun h' =>
       h ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).1 h').symm
+  -- a proper normal subgroup has even index
+  have hev : ∀ M : Subgroup G, M.Normal → M ≠ ⊤ → Even M.index := by
+    intro M hM hMt
+    by_contra ho
+    have hMs := hsol' M hM (by rw [← Subgroup.index_eq_card]; exact Nat.not_even_iff_odd.1 ho)
+    obtain ⟨N, hN, hp, hMN⟩ := exists_prime_index_le M hMt
+    refine ho ?_
+    rw [even_iff_two_dvd, ← hno N hN hp]
+    exact Subgroup.index_dvd_of_le hMN
+  -- the designs lift from a quotient of order divisible by three
+  have hlift : ∀ M : Subgroup G, M.Normal → ¬ CyclicSylow2 M → ¬ 3 ∣ M.index := by
+    intro M hM hc hMi
+    have hMt : M ≠ ⊤ := by
+      intro h
+      rw [h, Subgroup.index_top] at hMi
+      exact absurd hMi (by decide)
+    have hMb : M ≠ ⊥ := by
+      intro h
+      have h1 := even_of_not_cyclicSylow2 hc
+      rw [h, Subgroup.card_bot] at h1
+      exact absurd h1 (by decide)
+    have h1 := hev M hM hMt
+    rw [Subgroup.index_eq_card] at h1 hMi
+    obtain ⟨h5, h8⟩ := (hq M hM hMb).five_eight h1 hMi
+    exact h58 ⟨lift_triples M (hHP M hc) h5, lift_triples M (hHP M hc) h8⟩
   -- the largest normal subgroup of order prime to three is a cyclic 2-group
   obtain ⟨D, ⟨hDn, hD3⟩, hmax⟩ := Set.exists_max_image
     {D : Subgroup G | D.Normal ∧ ¬ 3 ∣ Nat.card D} (fun D => Nat.card D) (Set.toFinite _)
@@ -210,26 +239,9 @@ theorem satisfies_step
     have h1 := h3
     rw [← D.card_mul_index] at h1
     exact (Nat.prime_three.dvd_mul.1 h1).resolve_left hD3
-  have hDt : D ≠ ⊤ := by
-    intro h
-    rw [h, Subgroup.index_top] at hDi
-    exact absurd hDi (by decide)
   have hDc : CyclicSylow2 D := by
     by_contra hc
-    have hDb : D ≠ ⊥ := by
-      intro h
-      have h1 := even_of_not_cyclicSylow2 hc
-      rw [h, Subgroup.card_bot] at h1
-      exact absurd h1 (by decide)
-    have hev : Even (Nat.card (G ⧸ D)) := by
-      by_contra ho
-      have hDs := hsol' D hDn (Nat.not_even_iff_odd.1 ho)
-      obtain ⟨M, hM, hp, hDM⟩ := exists_prime_index_le D hDt
-      refine ho ?_
-      rw [← Subgroup.index_eq_card, even_iff_two_dvd, ← hno M hM hp]
-      exact Subgroup.index_dvd_of_le hDM
-    obtain ⟨h5, h8⟩ := (hq D hDn hDb).five_eight hev (by rwa [← Subgroup.index_eq_card])
-    exact h58 ⟨lift_triples D (hHP D hc) h5, lift_triples D (hHP D hc) h8⟩
+    exact hlift D hDn hc hDi
   obtain ⟨O, hOn, -, hO, hpow⟩ := hDc.oddCore_map
   have hD2 : IsPGroup 2 D := by
     intro x
@@ -258,10 +270,36 @@ theorem satisfies_step
     rw [hM'] at h1
     exact absurd h1 (not_le.2 (lt_mul_of_one_lt_right Nat.card_pos
       ((Subgroup.one_lt_card_iff_ne_bot M).2 hMb)))
-  obtain ⟨E, hE, hEb, hEs⟩ := hmin D hDn hDt hD'
+  refine ⟨hodd, hcyc, h58, hlift, hev, D, hDn, hDcy, hD2, hDi, hD', fun E hE hEb hEs => ?_⟩
   obtain ⟨A, hA, -, hAb, hAc, hA3⟩ := exists_elementary E hE hEb hEs fun M hM _ hMb => hD' M hM hMb
   obtain ⟨N, hN, hNo, hNb⟩ := exists_odd_normal D hD2 A hA hAb hAc hA3
   exact hNb (hodd N hN hNo)
+
+/-- **The induction step.** Let `G` have order divisible by three, with its proper quotients and proper
+normal subgroups satisfying the conjecture. Suppose `G` has its four- and six-point designs, its normal
+subgroups and quotients of odd order are solvable, and every nontrivial quotient of `G` whose nontrivial
+normal subgroups all have order divisible by three has a nontrivial solvable normal subgroup. Then `G`
+satisfies the conjecture. -/
+theorem satisfies_step
+    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
+    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
+    (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
+      F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
+    (G : Type u) [Group G] [Finite G] (h3 : 3 ∣ Nat.card G) (h46 : FourSix G)
+    (hsol : ∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → Group.IsSolvable N)
+    (hsol' : ∀ N : Subgroup G, ∀ _ : N.Normal, Odd (Nat.card (G ⧸ N)) → Group.IsSolvable (G ⧸ N))
+    (hmin : ∀ D : Subgroup G, ∀ _ : D.Normal, D ≠ ⊤ →
+      (∀ M : Subgroup (G ⧸ D), M.Normal → M ≠ ⊥ → 3 ∣ Nat.card M) →
+      ∃ N : Subgroup (G ⧸ D), N.Normal ∧ N ≠ ⊥ ∧ Group.IsSolvable N)
+    (hq : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊥ → Satisfies (G ⧸ N))
+    (hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N) : Satisfies G := by
+  by_contra hS
+  obtain ⟨-, -, -, -, -, D, hDn, -, -, hDi, hD', hns⟩ :=
+    least_failure hHP h23 h4568 G h3 h46 hsol hsol' hq hn hS
+  obtain ⟨E, hE, hEb, hEs⟩ := hmin D hDn (fun h => by
+    rw [h, Subgroup.index_top] at hDi
+    exact absurd hDi (by decide)) hD'
+  exact hns E hE hEb hEs
 
 /-- **Every finite solvable group satisfies the conjecture.** For `v ≥ 4` and `t ≥ 1` the three
 conditions of Theorem 1 are sufficient; `Satisfies.iff` adds that they are necessary.
