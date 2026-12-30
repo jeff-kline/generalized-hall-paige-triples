@@ -19,3 +19,6 @@ public import HPT.ThreeLists
 public import HPT.Hyperplane
 public import HPT.Latin
 public import HPT.RankOne
+public import HPT.FreeCells
+public import HPT.FreeFour
+public import HPT.FreeSix

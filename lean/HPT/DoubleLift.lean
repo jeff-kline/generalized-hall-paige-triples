@@ -179,12 +179,13 @@ theorem sum_four_ite (a b c d e : Prop) [Decidable a] [Decidable b] [Decidable c
 the cell of the row `r` on the slot `a`. Every slot and cell occurs in exactly two rows. If every
 function `φ` that is constant on the slots and cells of each row satisfies the parity condition `h`,
 there are bits at the vertices of the rows whose sum over the two occurrences is `1 + δ`. -/
-theorem exists_changes {C κ : Type u} [Fintype C] [Fintype κ] {P A : Type} [Fintype P]
+theorem exists_changes {C E κ : Type u} [Fintype C] [Fintype κ] {P A : Type} [Fintype P]
     [DecidableEq P] [Fintype A] (hd tl : A → P) (hne : ∀ a, hd a ≠ tl a)
     (hslot' : ∀ a a', (hd a = hd a' ∧ tl a = tl a') ∨ (hd a = tl a' ∧ tl a = hd a') → a = a')
-    (S : κ → Finset P) (hS : ∀ r, (S r).card = 3) (γ : κ → A → C)
+    (S : κ → Finset P) (hS : ∀ r, (S r).card = 3) (γ : κ → A → E)
+    (j : C → E) (hj : Function.Injective j)
     (r₁ r₂ : A → C → κ) (hr : ∀ a q, r₁ a q ≠ r₂ a q)
-    (hrow : ∀ a q r, (hd a ∈ S r ∧ tl a ∈ S r ∧ γ r a = q) ↔ (r = r₁ a q ∨ r = r₂ a q))
+    (hrow : ∀ a q r, (hd a ∈ S r ∧ tl a ∈ S r ∧ γ r a = j q) ↔ (r = r₁ a q ∨ r = r₂ a q))
     (δ : A × C → ZMod 2)
     (h : ∀ φ : A → C → ZMod 2,
       (∀ r a q a' q', (r = r₁ a q ∨ r = r₂ a q) → (r = r₁ a' q' ∨ r = r₂ a' q') →
@@ -227,7 +228,7 @@ theorem exists_changes {C κ : Type u} [Fintype C] [Fintype κ] {P A : Type} [Fi
     obtain ⟨ha', hb', hq'⟩ := (hrow a' q' r).2 h2
     have haa : a ≠ a' := by
       rintro rfl
-      exact hee (by rw [← hq, ← hq'])
+      exact hee (by rw [hj (hq.symm.trans hq')])
     -- a common point `p`, and the two other points
     have hcommon : ∃ p x x', x ≠ x' ∧ p ≠ x ∧ p ≠ x' ∧ S r = {p, x, x'} ∧
         ((hd a = p ∧ tl a = x) ∨ (hd a = x ∧ tl a = p)) ∧
@@ -250,7 +251,7 @@ theorem exists_changes {C κ : Type u} [Fintype C] [Fintype κ] {P A : Type} [Fi
         · rintro ⟨hrr, hpp⟩
           obtain ⟨m1, m2, m3⟩ := (hrow b t r).2 (hrr.imp Eq.symm Eq.symm)
           have key : ∀ c w y, ((hd c = p ∧ tl c = y) ∨ (hd c = y ∧ tl c = p)) →
-              γ r c = w →
+              γ r c = j w →
               ((hd b = p ∧ tl b = y) ∨ (hd b = y ∧ tl b = p)) → b = c ∧ t = w := by
             intro c w y hc hw hb'
             have : b = c := by
@@ -258,7 +259,7 @@ theorem exists_changes {C κ : Type u} [Fintype C] [Fintype κ] {P A : Type} [Fi
               rcases hc with ⟨c1, c2⟩ | ⟨c1, c2⟩ <;> rcases hb' with ⟨d1, d2⟩ | ⟨d1, d2⟩ <;>
                 rw [c1, c2, d1, d2] <;> simp
             subst this
-            exact ⟨rfl, m3.symm.trans hw⟩
+            exact ⟨rfl, hj (m3.symm.trans hw)⟩
           have hbS : ((hd b = p ∧ (tl b = x ∨ tl b = x')) ∨ (tl b = p ∧ (hd b = x ∨ hd b = x'))) := by
             have n := hne b
             rw [hSr] at m1 m2
@@ -312,7 +313,8 @@ theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
   have := Fintype.ofFinite κ
   let v : κ → A → G := fun r a => g r (hd a) * (g r (tl a))⁻¹
   let δ : A × Q → ZMod 2 := fun e => bit (v (r₁ e.1 e.2) e.1) (v (r₂ e.1 e.2) e.1)
-  obtain ⟨c, hc⟩ := exists_changes hd tl hne hslot' S hS (fun r a => π (v r a)) r₁ r₂ hr hrow δ h
+  obtain ⟨c, hc⟩ := exists_changes hd tl hne hslot' S hS (fun r a => π (v r a)) id
+    Function.injective_id r₁ r₂ hr hrow δ h
   let g' : κ → P → G := fun r p => sg s (c (r, p)) * g r p
   let v' : κ → A → G := fun r a => g' r (hd a) * (g' r (tl a))⁻¹
   have hinv : ∀ a : ZMod 2, (sg s a)⁻¹ = sg s a := by

@@ -22,3 +22,6 @@ import HPT
 #print axioms HPT.latin_filling
 #print axioms HPT.Line.linear_filling
 #print axioms HPT.Line.linear_filling_projective
+#print axioms HPT.cells_lift
+#print axioms HPT.free_four
+#print axioms HPT.free_six
