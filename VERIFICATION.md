@@ -1,6 +1,6 @@
 # Verification
 
-The evidence is the proof in the paper, the results it cites, and ten programs that check the finite steps listed in Section 9 of the paper. The [review record](audit/README.md) says who read what. No independent human expert has examined the proofs. No part is formalized in a proof assistant.
+The evidence is the proof in the paper, the results it cites, and ten programs that check the finite steps listed in Section 9 of the paper. The [review record](audit/README.md) says who read what. No independent human expert has examined the proofs. Parts of the proof are also checked in Lean, as described below.
 
 ## Files
 
@@ -31,6 +31,12 @@ The programs check that lists have the stated properties. They do not check the 
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`, and it loads `glyphtounicode.tex` if present. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `7da37a0e6f19983d4745e5d1f7fc451d655e48fb53f960622cf9a30166f2ce07`
+SHA-256 of `paper/main.pdf`: `28e696cc4f6cd0e8ae3ce2caf5109ecc04045883740ba0e9286b9ba79b786ef1`
 
-This living PDF differs from the tagged one only in its title block, which now shows the DOI and the date of first release, and in its section "Release history". The tagged PDF has SHA-256 `50d3b322bb41e80329b59dbe8b8385e4cf471c182b167b32851d900ffe222e7c`, and `make paper` on the Zenodo archive reproduces it.
+This is version 1.1.0. For version 1.0.0, the tagged PDF has SHA-256 `50d3b322bb41e80329b59dbe8b8385e4cf471c182b167b32851d900ffe222e7c`, and `make paper` on the Zenodo archive reproduces it.
+
+## Formal proofs in Lean
+
+The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover and what they assume. The [workflow](.github/workflows/lean.yml) builds them on every push to `main`, `lean` or a `lean-*` branch that touches `lean/` or the workflow. The run fails if Lean gives any warning while building the target `HPT`, if `lean/HPT.lean` or a file in `lean/HPT/` contains `sorry`, `admit`, `native_decide` or a line beginning with `axiom `, or if a declaration listed in `lean/HPTAudit.lean` uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Warnings of the GitHub runner itself do not count.
+
+[`evidence/lean-axioms.txt`](evidence/lean-axioms.txt) is the axiom report of a build on the author's laptop on 30 December 2026 (UTC). The GitHub build has not run yet; its run will be recorded here before the release. `make lean` repeats the build and compares the report. It first downloads the compiled Mathlib files, which take several gigabytes.
