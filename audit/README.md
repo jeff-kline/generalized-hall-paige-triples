@@ -19,7 +19,7 @@ Since that commit the statements and proofs are unchanged. The changes are openi
 
 ## Check of the public claims
 
-The same reader compared the abstract, the introduction and the README at commit 7e37ce4 with the theorems: [report](reviews/claims-check.md). It asked for missing conditions in the description of the matching step and of Nelson's reduction, and for a more exact description of a least counterexample and of Corollary 2. All were added. Codex, which wrote the proofs, asked for two further changes of wording, also made. The final wording of these sentences was checked by Claude, not by the reader.
+The same reader compared the abstract, the introduction and the README at commit 7e37ce4 with the theorems: [report](reviews/claims-check.md). It asked for missing conditions in the description of the matching step and of Nelson's reduction, and for a more exact description of a least counterexample and of Corollary 2. All were added. Codex, which wrote the proofs, asked for two further changes of wording, also made. The final wording of these sentences was checked by Claude, not by the reader. The abstract was later shortened, and now also names the designs and says what the author's previous paper proved. Claude compared that version with the theorems.
 
 ## Reading of each section
 
