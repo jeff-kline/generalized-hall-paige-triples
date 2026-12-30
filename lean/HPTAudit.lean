@@ -32,3 +32,4 @@ import HPT
 #print axioms HPT.Satisfies.iff
 #print axioms HPT.fourSix_of_solvable
 #print axioms HPT.solvable_satisfies
+#print axioms HPT.class_satisfies

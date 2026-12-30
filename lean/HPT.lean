@@ -26,3 +26,4 @@ public import HPT.Exterior
 public import HPT.Binary
 public import HPT.OddNormal
 public import HPT.Solvable
+public import HPT.Classes

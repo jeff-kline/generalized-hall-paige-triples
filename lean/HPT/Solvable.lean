@@ -165,39 +165,26 @@ theorem exists_odd_normal {G : Type u} [Group G] [Finite G] (D : Subgroup G) [D.
     exact ha1 (orderOf_eq_one_iff.1 (Nat.eq_one_of_dvd_coprimes (h32 k)
       (orderOf_dvd_of_pow_eq_one (hA3 _ ha)) (orderOf_dvd_of_pow_eq_one h2)))
 
-/-- **Every finite solvable group satisfies the conjecture.** For `v ≥ 4` and `t ≥ 1` the three
-conditions of Theorem 1 are sufficient; `Satisfies.iff` adds that they are necessary.
-
-Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `h23` the known case of groups of
-order `2 ^ a * 3 ^ b`, `h3'` the known case of solvable groups of order prime to three, and `h4568`
-the reduction to `v = 4, 5, 6, 8`. -/
-theorem solvable_satisfies
+/-- **The induction step.** Let `G` have order divisible by three, with its proper quotients and proper
+normal subgroups satisfying the conjecture. Suppose `G` has its four- and six-point designs, its normal
+subgroups and quotients of odd order are solvable, and every nontrivial quotient of `G` whose nontrivial
+normal subgroups all have order divisible by three has a nontrivial solvable normal subgroup. Then `G`
+satisfies the conjecture. -/
+theorem satisfies_step
     (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
     (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
-    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
     (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
       F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
-    (G : Type u) [Group G] [Finite G] (hG : Group.IsSolvable G) : Satisfies G := by
-  obtain ⟨n, hcard⟩ : ∃ n, Nat.card G = n := ⟨_, rfl⟩
-  induction n using Nat.strong_induction_on generalizing G with
-  | _ n ih =>
-  subst hcard
-  by_cases h3 : 3 ∣ Nat.card G
-  swap
-  · exact h3' G hG h3
+    (G : Type u) [Group G] [Finite G] (h3 : 3 ∣ Nat.card G) (h46 : FourSix G)
+    (hsol : ∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → Group.IsSolvable N)
+    (hsol' : ∀ N : Subgroup G, ∀ _ : N.Normal, Odd (Nat.card (G ⧸ N)) → Group.IsSolvable (G ⧸ N))
+    (hmin : ∀ D : Subgroup G, ∀ _ : D.Normal, D ≠ ⊤ →
+      (∀ M : Subgroup (G ⧸ D), M.Normal → M ≠ ⊥ → 3 ∣ Nat.card M) →
+      ∃ N : Subgroup (G ⧸ D), N.Normal ∧ N ≠ ⊥ ∧ Group.IsSolvable N)
+    (hq : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊥ → Satisfies (G ⧸ N))
+    (hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N) : Satisfies G := by
   by_contra hS
-  have hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N := by
-    intro N hN hne
-    refine ih _ ?_ N inferInstance rfl
-    exact lt_of_le_of_ne (Nat.le_of_dvd Nat.card_pos N.card_subgroup_dvd_card)
-      fun h => hne (Subgroup.eq_top_of_card_eq N h)
-  have hq : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊥ → Satisfies (G ⧸ N) := by
-    intro N hN hne
-    refine ih _ ?_ (G ⧸ N) inferInstance rfl
-    rw [N.card_eq_card_quotient_mul_card_subgroup]
-    exact lt_mul_of_one_lt_right Nat.card_pos ((Subgroup.one_lt_card_iff_ne_bot N).2 hne)
-  obtain ⟨hodd, hcyc, h58⟩ := no_odd_normal hHP h23 h4568 G (fun N _ _ => inferInstance) h3
-    (fourSix_of_solvable hHP (fourSix_of_two_group h23) G hG) hq hn hS
+  obtain ⟨hodd, hcyc, h58⟩ := no_odd_normal hHP h23 h4568 G hsol h3 h46 hq hn hS
   -- there is no quotient of odd prime order
   have hno : ∀ M : Subgroup G, M.Normal → M.index.Prime → M.index = 2 := by
     intro M hM hp
@@ -235,7 +222,10 @@ theorem solvable_satisfies
       rw [h, Subgroup.card_bot] at h1
       exact absurd h1 (by decide)
     have hev : Even (Nat.card (G ⧸ D)) := by
+      by_contra ho
+      have hDs := hsol' D hDn (Nat.not_even_iff_odd.1 ho)
       obtain ⟨M, hM, hp, hDM⟩ := exists_prime_index_le D hDt
+      refine ho ?_
       rw [← Subgroup.index_eq_card, even_iff_two_dvd, ← hno M hM hp]
       exact Subgroup.index_dvd_of_le hDM
     obtain ⟨h5, h8⟩ := (hq D hDn hDb).five_eight hev (by rwa [← Subgroup.index_eq_card])
@@ -248,29 +238,65 @@ theorem solvable_satisfies
     exact ⟨k, Subtype.ext hk⟩
   have hDcy : IsCyclic D := hDc.isCyclic hD2 (MonoidHom.id D) Function.injective_id
   -- a smallest normal subgroup above it
-  have hnt : Nontrivial (G ⧸ D) := QuotientGroup.nontrivial_iff.2 hDt
-  obtain ⟨A, hA, -, hAb, hAc, hA3⟩ := exists_elementary (⊤ : Subgroup (G ⧸ D)) inferInstance
-    top_ne_bot inferInstance fun M hM _ hMb => by
-      by_contra h
-      let M' : Subgroup G := M.comap (QuotientGroup.mk' D)
-      have hM' : Nat.card M' = Nat.card D * Nat.card M := by
-        have h1 : M'.index = M.index :=
-          Subgroup.index_comap_of_surjective _ (QuotientGroup.mk'_surjective D)
-        have h2 := M'.card_mul_index
-        have h4 := M.card_mul_index
-        have h5 := D.card_eq_card_quotient_mul_card_subgroup
-        rw [h1, h5, ← h4] at h2
-        refine Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero M.index_ne_zero_of_finite) ?_
-        rw [h2]
-        ring
-      have h1 : Nat.card M' ≤ Nat.card D := hmax M' ⟨inferInstance, by
-        rw [hM', Nat.prime_three.dvd_mul]
-        exact not_or.2 ⟨hD3, h⟩⟩
-      rw [hM'] at h1
-      exact absurd h1 (not_le.2 (lt_mul_of_one_lt_right Nat.card_pos
-        ((Subgroup.one_lt_card_iff_ne_bot M).2 hMb)))
+  have hD' : ∀ M : Subgroup (G ⧸ D), M.Normal → M ≠ ⊥ → 3 ∣ Nat.card M := by
+    intro M hM hMb
+    by_contra h
+    let M' : Subgroup G := M.comap (QuotientGroup.mk' D)
+    have hM' : Nat.card M' = Nat.card D * Nat.card M := by
+      have h1 : M'.index = M.index :=
+        Subgroup.index_comap_of_surjective _ (QuotientGroup.mk'_surjective D)
+      have h2 := M'.card_mul_index
+      have h4 := M.card_mul_index
+      have h5 := D.card_eq_card_quotient_mul_card_subgroup
+      rw [h1, h5, ← h4] at h2
+      refine Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero M.index_ne_zero_of_finite) ?_
+      rw [h2]
+      ring
+    have h1 : Nat.card M' ≤ Nat.card D := hmax M' ⟨inferInstance, by
+      rw [hM', Nat.prime_three.dvd_mul]
+      exact not_or.2 ⟨hD3, h⟩⟩
+    rw [hM'] at h1
+    exact absurd h1 (not_le.2 (lt_mul_of_one_lt_right Nat.card_pos
+      ((Subgroup.one_lt_card_iff_ne_bot M).2 hMb)))
+  obtain ⟨E, hE, hEb, hEs⟩ := hmin D hDn hDt hD'
+  obtain ⟨A, hA, -, hAb, hAc, hA3⟩ := exists_elementary E hE hEb hEs fun M hM _ hMb => hD' M hM hMb
   obtain ⟨N, hN, hNo, hNb⟩ := exists_odd_normal D hD2 A hA hAb hAc hA3
   exact hNb (hodd N hN hNo)
+
+/-- **Every finite solvable group satisfies the conjecture.** For `v ≥ 4` and `t ≥ 1` the three
+conditions of Theorem 1 are sufficient; `Satisfies.iff` adds that they are necessary.
+
+Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `h23` the known case of groups of
+order `2 ^ a * 3 ^ b`, `h3'` the known case of solvable groups of order prime to three, and `h4568`
+the reduction to `v = 4, 5, 6, 8`. -/
+theorem solvable_satisfies
+    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
+    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
+    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
+    (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
+      F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
+    (G : Type u) [Group G] [Finite G] (hG : Group.IsSolvable G) : Satisfies G := by
+  obtain ⟨n, hcard⟩ : ∃ n, Nat.card G = n := ⟨_, rfl⟩
+  induction n using Nat.strong_induction_on generalizing G with
+  | _ n ih =>
+  subst hcard
+  by_cases h3 : 3 ∣ Nat.card G
+  swap
+  · exact h3' G hG h3
+  have hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N := by
+    intro N hN hne
+    refine ih _ ?_ N inferInstance rfl
+    exact lt_of_le_of_ne (Nat.le_of_dvd Nat.card_pos N.card_subgroup_dvd_card)
+      fun h => hne (Subgroup.eq_top_of_card_eq N h)
+  have hq : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊥ → Satisfies (G ⧸ N) := by
+    intro N hN hne
+    refine ih _ ?_ (G ⧸ N) inferInstance rfl
+    rw [N.card_eq_card_quotient_mul_card_subgroup]
+    exact lt_mul_of_one_lt_right Nat.card_pos ((Subgroup.one_lt_card_iff_ne_bot N).2 hne)
+  refine satisfies_step hHP h23 h4568 G h3 (fourSix_of_solvable hHP (fourSix_of_two_group h23) G hG)
+    (fun N _ _ => inferInstance) (fun N _ _ => inferInstance) (fun D _ hDt _ => ?_) hq hn
+  have hnt : Nontrivial (G ⧸ D) := QuotientGroup.nontrivial_iff.2 hDt
+  exact ⟨⊤, inferInstance, top_ne_bot, inferInstance⟩
 
 end HPT
 
