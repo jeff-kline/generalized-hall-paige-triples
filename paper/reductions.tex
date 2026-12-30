@@ -1,0 +1,447 @@
+\section{Reduction to a normal section}\label{red:section}
+
+\subsection{Quotients and fillings}
+
+Write $F_v(G)$ for a design of multiplicity one over $G$ on $v$ points,
+or for the assertion that one exists. For an inverse-closed subset $X$
+of $G$, a filling $F_v(X)$ uses just the elements of $X$ once on
+each pair. Fix one direction on each unordered pair of distinct points.
+In the opposite direction read the inverse. Three quotients on a cyclically
+ordered triple come from point labels if and only if their product in
+cyclic order is one. Indeed, given the quotients on the two edges out
+of the first point, give it label one and the other points the inverses
+of those two quotients. We call each occurrence of a labelled triple a row.
+
+Call $(v,t)$ admissible for $G$ when it satisfies the three tests in
+Theorem~\ref{main}. To see necessity, count rows through one point
+and rows in total. The counts are $nt(v-1)/2$ and $ntv(v-1)/6$.
+If $n$ is twice odd, the sign of the regular permutation action is a
+nontrivial character, since an involution interchanges an odd number
+of pairs. Exactly half the elements have negative sign. Each row has
+an even number of negative quotients, so $t(n/2)\binom v2$ is even.
+This gives the third test.
+
+Say that $G$ satisfies the conjecture if every admissible $(v,t)$ with
+$v\ge4$ and $t\ge1$ has a design. We use the following results.
+\begin{itemize}
+\item A complete mapping is a permutation $f$ of $G$ such that
+$x\mapsto x^{-1}f(x)$ is a permutation. Equivalently there are three
+bijective lists $a,b,c$ of $G$ with $ab=c$ entrywise, or $F_3(G)$
+holds. By the Hall--Paige theorem \cite{hp,wilcox,evansadm,bray}
+this happens exactly when a Sylow $2$-subgroup is trivial or noncyclic.
+\item Supersolvable groups, solvable groups of order prime to three,
+groups of odd order and groups of order $2^a3^b$ satisfy the conjecture
+\cite[Theorem 10(2)]{nelson}. If $12\mid |G|$ and a Sylow $2$-subgroup
+is noncyclic, it suffices to construct $F_v(G)$ for $v=4,5,6,8$
+\cite[Theorem 13]{nelson}.
+\item At order prime to three with noncyclic Sylow $2$-subgroups it
+suffices to construct $F_v(G)$ for $v=3,4,6$
+\cite[Lemma 26]{supersolvable}. For $v=4,6$ over a group of prime
+order there is a multiplicity-one design allowing block sizes
+$3,4,6$ \cite[Lemma 27]{supersolvable}. The quotients on a larger
+block are formed from point labels just as on a triple.
+\end{itemize}
+
+\begin{lemma}[Normal composition {\cite[Theorem 10]{odd}}]\label{red:composition}
+Let $N\lhd G$. Given a design over $G/N$ with possibly varying block
+sizes, suppose that $F_k(N)$ holds for each block size $k$ used.
+Then there is a design over $G$ of the same multiplicity using triples.
+\end{lemma}
+\begin{proof}
+In one block lift the point labels to $p_i\in G$. For every row
+of the filling over $N$ on this block, replace its labels $x_i$
+by $p_ix_i$. On $ij$ this exhausts $p_iNp_j^{-1}$ once. These are
+exactly the lifts of the given quotient. Repeat independently in
+each block.
+\end{proof}
+
+\subsection{Two central lifts}
+
+\begin{lemma}\label{red:four}
+Let $s$ be a central involution of $G$. If $Q=G/\langle s\rangle$
+has a complete mapping, then $F_4(G)$ holds.
+\end{lemma}
+\begin{proof}
+Take a transversal $A$ of $\langle s\rangle$. By the complete mapping
+choose bijective lists $y,z$ of $A$ with $zy^{-1}$ a transversal,
+and bijective lists $u,w$ of $sA$ with $u^{-1}w$ a transversal.
+For the first choice lift the second and third lists in $ab=c$.
+For the second choose the first two factors as $u^{-1},w$ modulo
+$\langle s\rangle$. Use the following quotients, completing each row
+by the product rule.
+\[
+\begin{array}{c|cccc}
+ &13&14&23&24\\ \hline
+123&z&&y&\\
+124&&z&&sy\\
+134&u&w&&\\
+234&&&u&sw
+\end{array}
+\]
+The four columns exhaust $G$. On $12$ the two lists are $zy^{-1}$
+and $szy^{-1}$, and on $34$ they are $u^{-1}w$ and $su^{-1}w$.
+\end{proof}
+
+\begin{lemma}[Parity on a graph of rows]\label{red:parity}
+Give every vertex of a finite loopless multigraph a prescribed bit.
+One can put opposite bits on the two ends of every edge, summing
+modulo two at each vertex to the prescribed bit, if and only if in
+each component the prescribed sum equals the number of edges modulo two.
+\end{lemma}
+\begin{proof}
+Every edge contributes one. Conversely start with any opposite bits.
+The vertices with wrong sum occur in even number in each component.
+Pair them and flip both bits on every edge of a path joining each pair.
+Only the two end sums change on each path.
+\end{proof}
+
+\begin{lemma}[Two pentagons]\label{red:six}
+Let $s$ be a central involution of $G$. Suppose $Q=G/\langle s\rangle$
+has even order, a complete mapping and a generating set of size at most
+two. Then $F_6(G)$ holds.
+\end{lemma}
+\begin{proof}
+On $\{\infty\}\cup\Z/5\Z$ use the ten faces
+\[
+ O_i=(\infty,i,i+1),\qquad I_i=(i+3,i,i+1).
+\]
+Each pair lies on two faces. The spokes join outer faces, the sides
+join corresponding inner and outer faces, and the diagonals join
+inner faces two steps apart. Choose generators $a,b$ of $Q$, allowing
+redundancy. For a complete mapping $f$ put
+\[
+ f_1=f_2=f_3=f,\quad f_4(x)=f(x)a,\quad f_0(x)=f(x)b,\quad
+ z_i(x)=x^{-1}f_i(x).
+\]
+Each $f_i$ and $z_i$ is bijective. At $I_i$ use one row per $x\in Q$
+with outgoing quotients $x,f_i(x)$ in the displayed vertex order.
+Use the same pair at $O_i$, interchanging the two entries only at $O_0$.
+The side quotient there is $z_0(x)^{-1}$.
+
+Join rows across each pair when their quotients agree in the fixed
+direction. The graph is cubic. In any component let $S_i$ consist
+of the indices at $I_i$ and put $T_i=f_i(S_i)$. All faces occur since
+every adjacency of faces lifts to a matching and the face graph is
+connected. For $i\ne0$ the indices at $O_i$ are $S_i$. The spokes
+give $T_i=S_{i+1}$ for $i=1,2,3$. The diagonals give
+$S_i^{-1}=T_{i+2}$ for all $i$. In particular
+$S_1^{-1}=T_3=S_4$ and $S_4^{-1}=T_1=S_2$. Thus
+$S_1=S_2=S$, say, and $f(S)=S$. Now $S_3=S_4=S=S^{-1}$,
+$T_4=S_2^{-1}=S$, $T_0=S_3^{-1}=S$ and $S_0=T_2^{-1}=S$.
+Consequently $Sa=Sb=S$. This forces $S=Q$ and the side matching at
+zero brings in all of $O_0$. The graph is connected.
+
+Choose a section $\sigma:Q\to G$ and define $\iota(q)$ by
+$\sigma(q)^{-1}=s^{\iota(q)}\sigma(q^{-1})$. Lift the outgoing
+quotients by $\sigma$, retaining the interchange, and determine the
+side by the product rule. Record the bit of each incidence relative
+to $\sigma$ in directions $\infty\to i$, $i\to i+1$, $i+3\to i$.
+The spokes and first diagonals contribute zero. The second diagonals
+are reversed and contribute five copies of $\sum_{q\in Q}\iota(q)$.
+The copied sides cancel except at zero, where at equal index the
+lifts are mutual inverses. Their total is a sixth copy of the same sum.
+This computation uses only the total and does not require equal indices
+to be matched on the exceptional side.
+
+The incidence sum is therefore even, as is the edge count $15|Q|$.
+Apply Lemma~\ref{red:parity} prescribing the original sum at each row.
+Multiplying by $s$ at every changed incidence preserves the row product,
+since each row changes in an even number of positions. Each quotient
+now occurs in both lifts once per pair.
+\end{proof}
+
+\subsection{The joint reduction}
+
+We use the odd order theorem of Feit and Thompson \cite{ft}.
+We also use the following elementary observation. A finite group with
+cyclic Sylow $2$-subgroup has a characteristic normal odd complement.
+Indeed a generator of a nontrivial Sylow $2$-subgroup acts by an odd
+permutation in the regular action. Pass to the kernel of the sign and
+iterate. Each kernel is characteristic and the final odd subgroup
+has index the full $2$-part.
+
+\begin{proposition}\label{red:paired}
+Let $\mathcal C$ be a class of finite groups closed under normal
+subgroups and quotients. Suppose each nonabelian simple member has
+$F_4$ and $F_6$. Then every member of even order has $F_4$ and every
+member with noncyclic Sylow $2$-subgroups has $F_6$.
+\end{proposition}
+\begin{proof}
+Choose a smallest failure of either conclusion. In the cyclic Sylow
+case only four is required. Factor out the odd complement and lift
+the cyclic result by Lemma~\ref{red:composition} and Hall--Paige.
+
+Suppose a quotient has prime order with kernel $N$. If $N$ has
+noncyclic Sylow $2$-subgroups, fill the prime-order variable blocks
+by Hall--Paige and minimality. Otherwise the prime must be two and
+$N$ is even. Its characteristic odd complement is normal in $G$.
+The quotient by that complement is a $2$-group with the same Sylow
+$2$-subgroup as $G$ up to isomorphism. Use the known result there
+and lift. Thus $G$ is perfect.
+
+Every nontrivial quotient is now perfect, even and has noncyclic
+Sylow $2$-subgroups. A nontrivial proper normal subgroup with a
+complete mapping would allow lifting from a smaller quotient.
+Consequently every nontrivial proper normal subgroup has nontrivial
+cyclic Sylow $2$-subgroups, and its characteristic odd complement
+must be trivial by the same argument. It is cyclic of $2$-power order
+and central, since its automorphism group is abelian.
+
+The simple case is excluded by hypothesis. Hence $G/Z(G)$ is
+nonabelian simple and $Z(G)$ contains an involution $s$. The quotient
+$Q=G/\langle s\rangle$ has a complete mapping. A generating pair of
+$G/Z(G)$ exists by \cite[Theorem 2.1]{burness}. Its lifts generate
+a subgroup $D$ with $Q=DZ(Q)$, so $Q=Q'\le D$. Apply
+Lemmas~\ref{red:four} and~\ref{red:six}.
+\end{proof}
+
+\begin{corollary}\label{red:prime}
+Every group of order prime to three satisfies the conjecture.
+\end{corollary}
+\begin{proof}
+The nonabelian simple groups here are Suzuki groups
+\cite[Theorem 3.1]{tw}. Their four- and six-point fillings are
+given in Lemma~\ref{r1:suzuki}, using only solvable groups of
+order prime to three and the elementary constructions of
+Section~\ref{kit:section}. Apply Proposition~\ref{red:paired} and
+the prime-to-three propagation above if a Sylow $2$-subgroup is
+noncyclic. Otherwise the group is solvable by the odd complement
+observation and the odd order theorem.
+\end{proof}
+
+\subsection{Removing odd normal subgroups and odd prime quotients}
+
+For the remainder of this section take a group $G$ of least order
+failing the conjecture in a class closed under normal subgroups and
+quotients. Assume it has the four- and six-point fillings whenever
+required by Proposition~\ref{red:paired}. By Corollary~\ref{red:prime}
+and the odd order result, $6\mid |G|$.
+
+\begin{lemma}\label{red:oddprime}
+If a Sylow $2$-subgroup of $G$ is noncyclic, $G$ has no quotient
+of odd prime order.
+\end{lemma}
+\begin{proof}
+Only $F_5$ and $F_8$ remain by Nelson's theorem. Let the quotient
+be $C_p$ with kernel $N$. Its kernel contains a Sylow $2$-subgroup
+of $G$. Thus $N$ can fill blocks of sizes three and four, and for
+$p\ne3$ also five and eight by minimality since $3\mid |N|$.
+It suffices to give a multiplicity-one design over $C_p$ using
+those sizes. For $p\ge v$ take an injection of the points into $\F_p$
+and all $p$ scalar multiples as labels on the full set.
+
+This leaves $p=3$ at both sizes and $p=5,7$ at $v=8$. For $p=3$ and
+$v=5$ use the five sets of four points, with labels
+\[
+ 0001\ \text{on}\ 0123,\quad 0210\ \text{on}\ 0124,\quad
+ 0101\ \text{on}\ 0134,\quad 0222\ \text{on}\ 0234,\quad
+ 0102\ \text{on}\ 1234,
+\]
+in the order of the points. On each of the ten pairs the three
+differences are $0,1,2$.
+
+At $v=8$ use $\{\infty\}\cup\Z/7\Z$ and translate the finite points
+in each row below by all seven residues, retaining the corresponding
+labels. An entry $(i,a)$ gives point $i$ label $a$. At $p=5$ include
+also one copy of the full set with every label zero.
+\[
+\begin{array}{c|lllll}
+p&\multicolumn{5}{l}{\text{Rows to translate}}\\\hline
+3&(\infty,1)&(0,0)&(4,1)&(5,2)\\
+ &(3,0)&(5,0)&(6,0)\\
+ &(0,0)&(2,2)&(6,1)\\\hline
+5&(\infty,0)&(0,1)&(1,2)&(2,4)&(4,3)\\
+ &(0,0)&(1,4)&(2,2)&(4,3)\\\hline
+7&(\infty,0)&(0,0)&(1,1)&(2,3)&(3,2)\\
+ &(\infty,0)&(0,4)&(2,6)&(4,5)\\
+ &(0,0)&(1,0)&(3,4)\\
+ &(0,0)&(1,5)&(3,5)\\
+ &(0,0)&(1,4)&(4,0)\\
+ &(0,0)&(1,3)&(3,1)
+\end{array}
+\]
+For each of the four types $\infty\to i$ and $i\to i+j$ with
+$j=1,2,3$, subtracting the second label from the first in the base
+rows gives each nonzero residue once for $p=5$ and each residue once
+for $p=3$ and $p=7$. The extra full set supplies zero for $p=5$.
+Lemma~\ref{red:composition} finishes the proof.
+\end{proof}
+
+\begin{lemma}[Hyperplanes]\label{red:hyperplane}
+Suppose $A\lhd H$ is elementary abelian of order $3^d$, $d\ge3$.
+A design at multiplicity $3t$ over $H/A$ gives one at multiplicity
+$t$ over $H$ on the same points.
+\end{lemma}
+\begin{proof}
+For each directed pair in its fixed orientation and each quotient
+element group the $3t$ occurrences into $t$ sets of three. In the
+fiber $Ar$ of a fixed lift $r$, prescribe the three cosets of one
+linear hyperplane of $A$, one per occurrence in the set. We choose
+the direction separately for each such set.
+
+In each row lift its point labels to $p_i$ and vary them as $p_ix_i$
+with $x_i\in A$. The new quotient is
+$p_i(x_i-x_j)p_i^{-1}p_ip_j^{-1}$, writing $A$ additively.
+Relative to $r$ the change of coordinates is affine with invertible
+linear part. Reversing direction in the cyclic sum just negates the
+difference. Choose the directions successively, requiring distinct
+transported directions within each row. A choice affects three rows,
+each with at most two directions already fixed. At most six choices
+are forbidden among $(3^d-1)/2\ge13$. A single set cannot meet
+a row twice since the three physical pairs are different.
+
+The three resulting affine hyperplanes in a row admit bijective lists
+summing to zero. Choose origins summing to zero, possible since two
+distinct directions span $A$. Divide out the common intersection of
+the three directions. In dimension two the three distinct lines
+have nonzero generators summing to zero after scaling. Take common
+multiples. In dimension three the normals are independent. In the
+resulting coordinates use, for $a,b\in\F_3$,
+\[
+ (0,a,b),\qquad(a+b,0,-b),\qquad(-a-b,-a,0).
+\]
+Each position exhausts its plane once. Lift by a common linear
+section and add $(z,z,-2z)$ for all $z$ in the intersection. Replacing
+the origins gives the desired lists. Each row now has $|A|/3$
+replacements and the prescriptions exhaust each fiber $t$ times.
+\end{proof}
+
+\begin{lemma}\label{red:oddnormal}
+The group $G$ has no nontrivial normal subgroup of odd order.
+Consequently its Sylow $2$-subgroups are noncyclic, $12\mid |G|$
+and one of $F_5(G),F_8(G)$ fails.
+\end{lemma}
+\begin{proof}
+An odd normal subgroup leaving the quotient order divisible by three
+preserves admissibility in the quotient and allows lifting. Thus a
+minimal normal subgroup $A$ inside an odd normal subgroup is a full
+Sylow $3$-subgroup, elementary abelian by the odd order theorem.
+Put $|A|=3^d$. The parameters $(v,3t)$ are admissible for $G/A$
+whenever $(v,t)$ are admissible for $G$. For $d\ge3$ apply
+Lemma~\ref{red:hyperplane}.
+
+For $d=1,2$ put $C=C_G(A)$. Its central Sylow subgroup $A$ splits
+off. Indeed, choose representatives $r_i$ of the cosets of $A$ in
+$C$ and write $gr_i=r_{\pi_g(i)}a_i(g)$. The product of the $a_i(g)$
+is a homomorphism $C\to A$ inducing the invertible power $[C:A]$ on
+$A$. Hence $C=A\times K$ and $K$, the set of elements of order prime
+to three in $C$, is normal in $G$. The quotient $G/C$ embeds in
+$\mathrm{GL}_d(3)$ and has order prime to three. It is a $2$-group
+since the linear group has order $2$ or $48$.
+
+If $K$ has cyclic Sylow $2$-subgroups, its characteristic odd
+complement must be trivial by the first observation. Then $G$ has
+order $2^a3^b$, already covered. Otherwise $G$ has noncyclic
+Sylow $2$-subgroups, so only five and eight remain. If $G/K$ is
+even its order is divisible by six, and both sizes are admissible
+even at order twice odd. Lift from $G/K$ by Hall--Paige. If $G/K$
+is odd then $G=C$ and the projection onto $A$ gives an odd prime
+quotient, contrary to Lemma~\ref{red:oddprime}.
+
+Finally a cyclic Sylow $2$-subgroup of $G$ would leave a nontrivial
+odd complement. The last assertion follows by Nelson's theorem.
+\end{proof}
+
+\subsection{Bounding the number of simple factors}
+
+\begin{lemma}\label{red:many}
+Let $L\lhd H$ with $L/Z(L)\cong S^d$ for a nonabelian finite simple
+group $S$ of order divisible by three and $d\ge7$. A design over
+$H/L$ at multiplicity $3t$ gives one over $H$ at multiplicity $t$.
+\end{lemma}
+\begin{proof}
+We first partition $S$ into three equal parts. Take bijective lists
+$x,y,z$ with $xy=z$ in $S$ by Hall--Paige. Here a nonabelian simple
+group has even order by the odd order theorem and noncyclic Sylow
+$2$-subgroups by the odd complement observation. Choose a subgroup
+$P$ of order three. Each row joins $yP$ to $zP$ in a bipartite
+multigraph with two copies of $S/P$. Its degree is three at every
+vertex. By Hall's marriage theorem applied successively it splits
+into three perfect matchings. Partition the $x$ values by matching.
+
+Fix one part $B$. The triples $(x,yp,(zp)^{-1})$ from its matching,
+for $p\in P$, give three lists, one per $p$. Each list uses $B$
+bijectively in the first position. Across the three lists the other
+positions each exhaust $S$ once. We may prescribe any translate
+$u\alpha(B)w$ for $u,w\in S$ and $\alpha\in\operatorname{Aut}(S)$,
+by applying $\alpha$ and changes $g_{ij}\mapsto h_i g_{ij}h_j^{-1}$
+at the vertices. Cyclic rotation or reversing the triangle and
+inverting its quotients allows any position and either direction.
+
+Group the occurrences over each fixed pair and quotient element
+in threes as in Lemma~\ref{red:hyperplane}. In each set of three
+restrict one common coordinate of $L/Z(L)$ to the three parts in
+turn. After lifting row labels to $p_i$ and removing them as in
+Lemma~\ref{red:composition}, each prescription still concerns one
+coordinate. Indeed conjugation permutes the simple direct factors
+and acts by isomorphisms on them, while changes of representatives
+give translations. At most six choices of coordinate are forbidden
+by earlier choices, so arrange for each triangle to restrict three
+different coordinates.
+
+Project $L$ onto these three factors. Use the three lists above in
+each coordinate, restricting a different edge in each. Index the
+lists by $\F_3$ and take list indices $(r,s,r+s)$ for all $r,s\in\F_3$.
+For each choice take all independent combinations of rows in the
+selected lists. On any given edge its two unrestricted entries
+determine their two list indices, hence the third index as well.
+The restricted entry then determines its row uniquely. Thus every
+allowed triple of coordinate values occurs once on that edge.
+The kernel of this projection surjects onto $S^{d-3}$, so has
+noncyclic Sylow $2$-subgroups. Lift each product-one row by
+Hall--Paige through that kernel and reinsert the $p_i$. The kernel
+may depend on the row. Each prescription covers its entire preimage,
+which suffices for the required multiplicity.
+\end{proof}
+
+\begin{proposition}[Structure of a least failure]\label{red:residual}
+In the setting of Lemma~\ref{red:oddnormal}, put $D=O_{3'}(G)$,
+the largest normal subgroup of order prime to three. Then $D$
+is a cyclic $2$-group, possibly trivial. The group $G/D$ acts
+faithfully by conjugation on its unique minimal normal subgroup
+$E/D=S^d$, where $S$ is nonabelian simple, $3\mid |S|$ and
+\[
+ d\in\{1,2,4,5\}.
+\]
+Put $L=E'$ and $K=G/L$. Then $L$ is perfect, $E=LD$,
+$Z(L)=L\cap D$, and $K$ has order prime to three and is even
+or trivial. If $K=1$ then $d=1$.
+\end{proposition}
+\begin{proof}
+If $D$ has noncyclic Sylow $2$-subgroups and $G/D$ is even, lift
+at five and eight from the smaller quotient, whose order is divisible
+by six. An odd nontrivial quotient is impossible by the odd order
+theorem and Lemma~\ref{red:oddprime}. Thus $D$ has a cyclic Sylow
+$2$-subgroup, and its characteristic odd complement is trivial by
+Lemma~\ref{red:oddnormal}.
+
+Take a minimal normal subgroup $E/D$ of $G/D$. Its order is divisible
+by three by maximality of $D$. It cannot be elementary abelian.
+Indeed in that case it centralizes $D$ since $\operatorname{Aut}(D)$
+is a $2$-group, and $E$ is a direct product of $D$ with its Sylow
+$3$-subgroup. The latter would be characteristic in $E$.
+Thus $E/D=S^d$ as stated. This perfect group also centralizes $D$
+since $\operatorname{Aut}(D)$ is abelian. Hence $E=LD$ and
+$L=E'=L'$, with $Z(L)=L\cap D$ by the trivial center of $S^d$.
+
+If $3\mid |G/E|$, either lift at five and eight through $E$, whose
+Sylow $2$-subgroups are noncyclic, or exclude the odd quotient
+as before. Hence $G/E$ and $K$ have order prime to three.
+The centralizer of $E/D$ in $G/D$ injects into $G/E$ and must
+be trivial by maximality of $D$. A second minimal normal subgroup
+would centralize the first. Conjugation permutes the $d$ factors
+transitively through $G/E$, so $3\nmid d$ and $d=1$ if $K=1$.
+For $d\ge7$, $K$ is even. At both sizes the parameters of multiplicity
+three are admissible for $K$. Apply Corollary~\ref{red:prime} and
+Lemma~\ref{red:many} to exclude this case.
+\end{proof}
+
+\begin{corollary}\label{red:soluble}
+Every group whose nonabelian composition factors are Suzuki groups
+satisfies the conjecture. In particular every solvable group does.
+\end{corollary}
+\begin{proof}
+The joint reduction applies by Lemma~\ref{r1:suzuki}. A least failure
+would have a nonabelian composition factor of order divisible by
+three by Proposition~\ref{red:residual}. No Suzuki group has such order.
+\end{proof}
