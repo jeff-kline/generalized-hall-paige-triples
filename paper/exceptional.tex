@@ -183,7 +183,7 @@ for ordinary actions. We complete the $F_4$ step for exceptional
 graph actions below before using the full table as a composition
 result.
 
-\subsection{The two end parabolics of $F_4$}
+\subsection{The two end parabolics of \texorpdfstring{$F_4$}{F4}}
 
 \begin{lemma}\label{exc:fdata}
 For $F_4(q)$, $q=2^f$, the multiplier is trivial for $q\ge4$
@@ -469,4 +469,404 @@ Proposition~\ref{cl:orth}, with arbitrary actions.
 Use the highest-root construction in table order, applying
 the preceding two-orientation argument at the $F_4$ step
 whenever the ordinary transports do not suffice.
+\end{proof}
+
+\subsection{The relative hexagon}
+
+\begin{lemma}\label{exc:hexdata}
+For $G_2(q)$, $q>2$, and $\,{}^3D_4(q)$ the relative roots
+have type $G_2$. The long parameter is $q$ and the short
+parameter $Q_s$ is $q$ or $q^3$ respectively. The torus has
+order $(q-1)(Q_s-1)$. The simple parameters are additive on
+the upper unipotent group. Automorphisms are inner and field,
+including triality field powers, with an additional graph-field
+map in split characteristic three. In this last case the
+multiplier is odd and the exceptional map squares to field
+cubing. It preserves the split torus, exchanges lengths and
+acts on root groups by identity or cubing up to sign. The
+torus is the product of the two simple coroot groups of order
+$q-1$. Weyl and exceptional maps carry root coroot directions
+to their counterparts up to field powers.
+\end{lemma}
+See \cite[Theorem 2.5.12]{gls3} and
+\cite[Theorem 5.1.4 and Table 5.1.D]{kl}.
+For the root groups in the triality case see \cite[Table 2.4]{gls3}, and
+for the exceptional map \cite[Chapter 12]{carter}.
+
+Use simple roots $a$ short and $b$ long. Omit $b$ in split
+type and $a$ in triality. Write $r$ for the omitted reflection
+and $h$ for the retained one. The minimal double coset words
+are $1,r,rhr,rhrhr$ by the dihedral group of order twelve.
+The simple reflections act on the ordered pair of roots by
+$(-a,3a+b)$ and $(a+b,-b)$. Thus the positive reflecting
+roots of the three nonidentity words are
+\[
+\begin{array}{c|ccc}
+ &r&rhr&rhrhr\\ \hline
+ G_2&b&a+b&3a+2b\\
+ {}^3D_4&a&3a+b&2a+b .
+\end{array}
+\]
+Their upper groups are in $V$. Use a rank-one Weyl lift with
+the lower left entry seed. In triality the short simple group
+comes from three commuting absolute rank-one groups permuted
+by the defining map, giving the diagonal over the cubic field.
+The common Levi is $H$ at identity and length five, the last
+word being longest times $h$. At lengths one and three the
+retained root stays positive but leaves the Levi subsystem.
+The common Levi is the torus and $AH_0$ is a rank-one Borel
+in $H$, of index $q+1$.
+
+For the simple inputs and the residual case with ordinary
+transports use Lemma~\ref{exc:parabolic} and the procedure
+following it. Field maps preserve the relative Weyl words up
+to torus corrections on lifts. The only new template factors
+are rank-one linear or solvable, besides those from $K_T$.
+When $H$ occurs it contains an image of $\mathrm{SL}_2(q)$,
+supplying a factor twelve and noncyclic Sylow $2$-subgroups
+except in triality at two. There it has an $S_3$ section and
+supplies a factor six, enough at five and eight. For the simple
+group in that case use the full solvable parabolic at identity,
+with noncyclic Sylow $2$-subgroups from $V$. At length five
+use multiplicity two at six and one otherwise.
+
+If only tori occur, include the transversal indices. In odd
+characteristic the torus supplies a factor four. Away from
+characteristic three its order times $q+1$ supplies a three.
+Use multiplicity one if even and multiplicity two otherwise.
+In characteristic three use multiplicity three at five and
+eight and one at four and six.
+
+\paragraph{Dividing the cells.}
+When multiplicity $p=2,3$ is used, project each indicated
+radical to the omitted simple parameter. Its prime-field
+dimension is at least two except for split $q=3$. It kills
+$V\cap sVs^{-1}$ since every nonidentity word has left
+descent $r$, so sends the omitted root negative. The kernel
+is preserved by the torus and field maps. In the binary
+length-five case the intersection is trivial because the word
+reverses all radical roots. Use shifts after the Levi choices,
+requiring no invariance of the projection under that Levi.
+
+For split $q=3$ at the two intermediate words, the first
+$b$-level in $V$ has roots
+\[
+ b,\quad a+b,\quad 2a+b,\quad 3a+b.
+\]
+It is an additive quotient since commutators increase level.
+Use the first two coordinates. At $bab$ both roots are
+reversed, and at $b$ the first is reversed while the second
+goes to the retained root $a$. Thus the projection again
+kills the intersection.
+
+With endpoint indices fixed the coordinates modulo the product
+kernel $N$ are well defined since it contains both stabilizer
+projections. Use Lemma~\ref{kit:trit} for three or variant 2
+of Lemma~\ref{cl:move} for two on these vector coordinates.
+The proof there uses only the two independent readings and a
+Latin square on the remaining coordinates. The residual fibers
+are $N$ double cosets of equal size with seeds given by the
+shifts. Here $N$ is odd or contains a root group of order at
+least four, using a further short root in triality. Apply
+Lemmas~\ref{kit:matching} and~\ref{kit:preimage} as appropriate.
+
+\subsubsection{Graph actions in characteristic three}
+
+Only the two residual sizes remain. Work with pure graph-field
+transports and permutations over $K$, since the center disappears
+by Lemma~\ref{exc:hexdata}. Write $U,T$ for the positive
+unipotent and torus groups and $w_0$ for the longest word.
+Remove the entirely identity tuple of Bruhat words, the subgroup
+$(UT)^d\rtimes K$, which has earlier factors and order divisible
+by six. On other tuples keep identity and longest words
+unoriented with $U$ shifts and $T$ indices. For all other words
+allow both choices of omitted reflection $r$, carried to the
+other end by actual transport. In each such orientation use
+\[
+\begin{array}{c|c|c}
+ s&\text{cells}&\text{indices per end}\\ \hline
+ r,\ rhr &t_i V t s V t_j^{-1}&q+1\\
+ h,\ w_0h& U t s U&1
+\end{array}
+\qquad (t\in T).
+\]
+Indeed the intermediate words of the parabolic are
+$s,hs,sh,hsh$ with additive lengths. The other two words
+remain from fixed and opposite after removing the end words.
+Use $t_i=1$ or $x_h(c)n_h$ for the retained root parametrization
+and Weyl lift. Since these normalize $V$, collecting
+$t_i t s t_j^{-1}$ places the cell in a single Bruhat cell
+of word $h^\alpha s h^\beta$, where the exponents indicate
+nonidentity transversals. Its torus parameter is a fixed
+translate of $h^\alpha(t)$.
+
+Let $L_s$ be the coroot torus for each indicated reflection.
+Index by $T/L_s$. In the enclosing Bruhat cell the fiber
+is a coset of $h^\alpha(L_s)$, using $\alpha=0$ on individual
+words. The other orientation gives another direction. Each
+is nonzero in $T/T^2\simeq\F_2^2$ by primitivity of coroots.
+Choose a binary functional nonzero on both, for each physical
+pair, component, fixed $K$ label and non-end word in the target
+frame. Its value on the actual Bruhat parameter assigns the
+orientation. Each projected index retains $(q-1)/2$ parameters
+in its cell. Pure transports preserve coroot directions up
+to the indicated permutation and powers, and changes of lifts
+only translate parameters. In particular the right transversal
+is transported to representatives of the same system up to
+torus factors. Moving these through $s$ preserves the variable
+direction.
+
+Use the oriented orbit rule with $R$ the product of full
+tori extended by pure transports over $K_T$, and $R'$ its
+quotient by the product of $L_s$ on oriented positions.
+Take $R'\times C_m\times C_l$ at multiplicity three, admissible
+since the torus quotients are even. Use rank-one reflection
+lifts and for longest a product of commuting lifts on orthogonal
+roots. The product $w$ normalizes $R$ and the kernel since
+the transported words agree. In increasing physical direction
+append $w$ to a lift from $R'$ and retain the prescribed halves.
+The orbit rule now gives each retained cell three occurrences.
+
+Lift the vertex potentials coherently to $R$ so increasing
+labels before $w$ are $a,b,ab$. On the seed with indices $w$
+in all increasing directions, shifts $a,1,w^{-1}b^{-1}w$ give
+$aw,bw,abw$. Removing them and the outer indices thus leaves
+arbitrary coroot translates in the reflection positions.
+Match the retained tuples arbitrarily across the three lists
+of equal size. Any three coroot factors give a seed by the
+three nonzero lower left entries in the rank-one group. The
+upper shifts are in $V$ for intermediate positions and $U$
+for individual words. Use the trivial seed at identity and
+two commuting seeds at longest.
+
+For the thirds use the following coordinates after the coherent
+choices. On intermediate words use the preceding hexagon
+quotient, taking its graph image for the other orientation.
+For the single letter $h$ use the radical omitting $h$ itself.
+Indeed the other simple group moves through $h$ into that
+radical, so the radical cell equals $UthU$. At longest the
+$U$ endpoints are free, with two simple readings available.
+
+At $w_0h$ the stabilizer projects precisely to $U_h$. Write
+$U=VU_h$ for $V$ omitting $r$. The lift of this reflection
+in the orthogonal rank-one group and its coroot torus commute
+with $U_h$. Refine by one $U_h$ index after removing coherent
+potentials. Vertex parameters $0,x,2x$ as $x$ varies give
+every index once on each edge by differences, preserving the
+rank-one seed. The refinements transport bijectively by torus
+and field actions. Only now apply $V$ shifts, whose endpoints
+are free since this word reverses all positive roots except
+$h$. Use the same first-layer quotient as for the intermediate
+positions, including at three.
+
+On the product of the nonidentity coordinates these quotients
+have dimension at least two. In fixed transversal frames each
+refined index receives three occurrences. Choose the two endpoint
+readings of Lemma~\ref{kit:trit} separately per refined cell,
+with at most three conflicts per form. The kernel is odd and
+contains the stabilizer projections, so matching finishes as
+above. Every oriented coordinate retains precisely one copy
+of each label.
+
+\begin{proposition}\label{exc:hex}
+The conclusion of Proposition~\ref{exc:high} extends to
+$\,{}^3D_4(q)$ and $G_2(q)$ for $q>2$ in the latter case.
+\end{proposition}
+\begin{proof}
+The ordinary construction gives the simple inputs and residual
+cases with field transports. The preceding construction gives
+all remaining graph actions.
+\end{proof}
+
+\subsection{The Ree octagon}
+
+\begin{lemma}\label{exc:octdata}
+For $\,{}^2F_4(q)$, $q=2^{2a+1}\ge8$, the relative Weyl group
+is dihedral of order sixteen, with torus of order $(q-1)^2$.
+The simple root groups of orders $q,q^2$ belong to rank-one
+linear and Suzuki groups respectively. The Suzuki root group
+modulo its center has an additive parameter of size $q$,
+equivariant for the torus and field actions. The simple root
+parameter projections are homomorphisms on the positive
+unipotent group. Automorphisms are inner times field.
+\end{lemma}
+See \cite{titsoctagon}, \cite[Table 2.4]{gls3} for the root groups,
+\cite[Theorem 13.7.4]{carter} for the torus, and
+\cite[Theorem 2.5.12]{gls3} for the automorphisms.
+
+\begin{proposition}\label{exc:oct}
+The result of Proposition~\ref{exc:hex} extends to the
+simple large Ree groups $\,{}^2F_4(q)$ for $q\ge8$.
+\end{proposition}
+\begin{proof}
+Retain the linear node $h$ and omit the Suzuki node $r$.
+The minimal double coset words are
+\[
+ 1,\qquad r,\qquad rhr,\qquad rhrhr,\qquad rhrhrhr .
+\]
+At lengths zero and seven the common Levi is $H$ containing
+$\mathrm{SL}_2(q)$. At lengths one, three and five the
+reflections move the retained root line, so the common Levi
+is the torus with endpoint count $q+1$. Each nonidentity word
+reflects in a root with positive group in $V$.
+
+For a Suzuki reflection take an involutory Weyl lift $s$ in
+its rank-one group, possible since the torus has odd order.
+Take a nonidentity involution $x$ in the opposite root group,
+so $x\in sVs$. Rank-one Bruhat gives $x\in VdsV$ for some
+torus element $d$. By disjointness in Lemma~\ref{exc:parabolic}
+inversion gives $sds=d^{-1}$. The unique torus square root
+$b$ of $d$ satisfies $sbs=b^{-1}$. Thus $b^{-1}xb$ lies in
+both $VsV$ and $sVs$. Writing it as $sus$ gives the seed
+$s,us,(sus)^{-1}$. This also works at a linear reflection.
+
+Use the ordinary parabolic procedure with field transports.
+Each occurrence of $H$ supplies divisibility by twelve and
+noncyclic Sylow $2$-subgroups. Otherwise $q+1$ supplies three
+since $q\equiv-1\bmod 3$. For an odd template order use
+multiplicity two with the projection to the omitted root and
+then its quotient by the characteristic center. Every nonidentity
+word reverses the omitted simple root, so the projection kills
+the radical intersection. Its kernel contains another root
+group of order at least eight. The binary division of the
+hexagon proof therefore applies, with full preimages in the
+residual case. All templates have earlier factors. This gives
+the simple and residual assertions.
+\end{proof}
+
+\subsection{The derived octagon at two}
+
+\begin{lemma}\label{exc:titsdata}
+Put $X={}^2F_4(2)$, $S=X'$. Then $S$ is simple of index two,
+has trivial multiplier and has full automorphism group $X$.
+In the octagon for $X$ the torus is trivial. Number the positive
+roots $1$ through $8$, with generators $u_i$ of order four
+for odd $i$ and two for even $i$. The simple reflections at
+$1,8$ carry the other positive indices to $10-i,8-i$
+respectively. The rank-one groups are Frobenius of order twenty
+and $\mathrm{SL}_2(2)$ respectively. The positive parameters
+have the usual ordered normal form, with simple parameters
+additive. In particular
+\[
+ u_3u_1=u_1u_2u_3 .
+\]
+\end{lemma}
+See \cite[Example 1.3 and Table 1]{octagon} and the entry
+for $\,{}^2F_4(2)'$ in \cite{atlas}.
+
+\begin{proposition}\label{exc:tits}
+The result of Proposition~\ref{exc:oct} extends to the Tits group.
+\end{proposition}
+\begin{proof}
+Write $\epsilon$ for the quotient bit of $X/S$. The displayed
+relation gives $u_2\in S$, hence all even root groups lie in $S$
+by conjugacy. The odd generators are outside $S$ since they
+are conjugate up to inversion and all root groups generate $X$.
+Simple Weyl lifts are conjugate in the rank-one groups to root
+involutions, the square of a generator in the Suzuki case, so
+belong to $S$.
+
+Retain node $8$ and omit node $1$. Write $H=\mathrm{SL}_2(2)\le S$
+and $V$ for the radical on roots $1$ through $7$. Then
+\[
+ |V|=2^{11},\qquad |V^*|=2^{10}\quad(V^*=V\cap S).
+\]
+The root-$1$ parameter maps $V^*$ onto $C_4$ by $u_1u_3$.
+Its kernel $N$ has order $256$ and contains the squares of
+other odd generators. These supply distinct involutions, so
+$N$ and $V^*$ have complete mappings.
+
+Use the five positions in $X$ as above. The common Levi is
+$H$ at identity and length seven, with trivial common torus
+and three endpoint indices in the other positions. At these
+intermediate lengths the two reflection permutations give
+\[
+\begin{array}{c|c}
+ \text{length}&\text{roots of }V\cap sVs^{-1}\\ \hline
+ 1&3,4,5,6,7\\
+ 3&5,6,7\\
+ 5&7
+\end{array}
+\]
+Thus the intersection meets the odd coset of $S$ and both
+stabilizer projections have zero root-$1$ parameter. A fixed
+parity slice of $VsV$ is one $V^*$ double coset. The two
+multipliers have prescribed total parity and the stabilizer
+can toggle their individual parities together. This remains
+true in fixed transversal frames. At parity zero take the seed
+$s,us,(sus)^{-1}$ using the involution $u$ of the positive
+reflected root group. It belongs to $S$ and $sus\in VsV$
+by rank-one Bruhat with trivial torus.
+
+At length seven $s$ fixes the retained root, normalizes $H$
+and reverses every radical root. The reflection is conjugate
+to reflection $8$, so the reflected root is linear. The same
+seed now has positive multipliers in $V^*$. For increasing
+labels $a,b,ab$ of $H$, shifts $a,1,s^{-1}b^{-1}s$ give the
+indices $as,bs,abs$. In each full cell $VhsV$ the parity-zero
+portion consists of two $V^*$ cells with the two endpoint bits
+equal, since the intersection is trivial. Shift the three
+vertices of the first seed by elements of $V$ outside $V^*$.
+This preserves the full cells and toggles both bits since
+$H$ preserves $V,V^*$. The two seeds therefore cover both
+subcells at each edge. At identity each $H$ label has just
+one parity-zero cell.
+
+For the simple inputs use the solvable parabolic $V^*\rtimes H$
+at identity. At length seven use $H$ at multiplicity one except
+at six points, where we take two. At intermediate lengths use
+$C_3$ at multiplicity one at five points and two otherwise,
+giving the endpoint indices by common translations. These
+multiplicities are admissible. At multiplicity one apply
+Lemma~\ref{kit:matching} to the $V^*$ cells.
+
+For two assign complementary halves to the two occurrences
+of each cell on a physical pair, separately for each length-seven
+subcell. The two endpoint coordinates modulo $N$ are free
+and have four values since the $V^*$ stabilizer projections
+lie in $N$. At length seven choose the second reference after
+toggling and apply $V^*$ shifts after the $H$ choices. No
+$H$-invariance of $N$ is needed. Work inside the fixed transversal
+frames in intermediate positions. Changes of reference act
+by permutations on the four symbols. There are three balanced
+unordered bipartitions of four symbols, any two distinct ones
+giving independent bits. Use their sums at the endpoints,
+choosing each bipartition to avoid at most two conflicts, one
+per occurrence, after the reference permutations. At a vertex
+the two bits now parametrize its four shifts. One free bit
+per edge realizes the prescribed sums, with any two vertices
+seeing all three free bits. This exhausts each half modulo $N$.
+The remaining $N$ double cosets have equal stabilizer sizes
+and seeds, so local matching finishes.
+
+Finally take the residual case $L=S^d$ and $K=G/L$ even,
+as trivial $K$ is already treated. By conjugation and projection
+we may represent the elements by $K$ labels with factor permutations
+and $X$ entries of prescribed parities. Indeed the kernel is
+trivial and all inner corrections are available. The parity
+vectors obey the permutation cocycle identity. We therefore
+use pure permutations formally and impose the parities separately,
+without a splitting assumption on $X$.
+
+Multiplication on either side by $V$ preserves the positions
+and indices since $H$ normalizes $V$. Use the orbit rule for
+permutations of the positions. At the base extend the product
+of $H$ at identity and length seven by the pure permutation
+action of $K_T$. Take the orbit factor $C_m$ and one $C_3$
+for each intermediate coordinate. The template has earlier
+factors, is even by $m|K_T|=|K|$ and has a factor three from
+any position. Use multiplicity one. The product of length-seven
+lifts normalizes the $H$ and permutation group. Apply the
+twist to those positions, with identity elsewhere, keeping
+the separate intermediate seeds.
+
+On each triangle after orbit translations realize the required
+parities of the formal vertex $K$ labels by elements of $V$
+at the vertices. Removing them and aligning by permutation
+leaves parity zero on each edge by the cocycle identity,
+with the same prescribed $H$ and endpoint indices in aligned
+frames. Use the parity-zero fillings above, taking both subcells
+at length seven. Restore the vertex lifts. Each full cell now
+has exactly its required parity slice, since the vertex changes
+are bijective and both subcells were taken together.
 \end{proof}

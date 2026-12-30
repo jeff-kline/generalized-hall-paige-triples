@@ -31,9 +31,9 @@
 \begin{abstract}
 Take triples of points from a set of $v$ points, and label each point of a triple with an element of a finite group $G$. Labels $g_i$ and $g_j$ give the pair $i,j$ the quotient $g_ig_j^{-1}$. When can a collection of labelled triples give every pair of points every element of $G$ exactly $t$ times? On three points with $t=1$ this is the problem Hall and Paige posed in 1955, whose solution was completed in work of Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured that simple counting and parity conditions decide the answer. This is the generalized Hall--Paige conjecture.
 
-We prove it for every finite group that has no sporadic simple group among its composition factors, for all $v\ge4$ and $t\ge1$, with repeated triples allowed. The class contains every solvable group, every symmetric and alternating group, every finite simple group of Lie type, the Tits group, and every group built from these by repeated extension. No group in it is excepted, however small. For $t=1$ the conditions are easy to read. Designs exist on four points exactly when $\abs G$ is even, on five when it is divisible by three, on six when it is divisible by four, and on eight when it is divisible by six.
+We prove it for every finite group that has no sporadic simple group among its composition factors, for all $v\ge4$ and $t\ge1$, with repeated triples allowed. The class contains every solvable group, every symmetric and alternating group, every finite simple group of Lie type, the Tits group, and every group built from these by repeated extension. No group in it is excepted, however small. For $t=1$ the conditions are easy to read. Designs exist on four points exactly when $\abs G$ is even, on five when it is divisible by three, on six when it is divisible by four, and on eight when it is divisible by six. Together with the author's earlier theorem for large groups, this leaves at most finitely many open cases, all with a sporadic composition factor.
 
-A smallest counterexample would involve only five or eight points and at most five copies of one simple group. We rule it out by dividing that group into double cosets of a well-chosen subgroup and filling them with triples whose labels multiply to the identity. Part of the argument for small groups is a finite computation, and the certificates and an independent checker accompany the paper.
+A smallest counterexample would have four, five, six or eight points, and its group would be built from at most five copies of one simple group. We rule it out by dividing the simple group into double cosets of a well-chosen subgroup and filling them with triples whose labels multiply to the identity. For some small groups the filling is found by computer, and the certificates and a program that checks them accompany the paper.
 \end{abstract}
 
 \section{Introduction}
@@ -57,7 +57,7 @@ Let $G$ be a finite group of order $n$ with no sporadic simple group among its c
 The conditions are necessary for every finite group. The content of the theorem is that they suffice. By the classification of finite simple groups, its hypothesis says that every composition factor of $G$ is cyclic of prime order, alternating, a simple group of Lie type or the Tits group. The factors may occur any number of times and in any mixture, and nothing is assumed about how $G$ acts on them. The theorem says nothing about a group with a sporadic composition factor. We do not claim that the conjecture fails for such a group, or that it would follow for all of them from a check of the $26$ sporadic groups.
 
 \subsection*{Earlier work, and what remains}
-For four or more points the conjecture was known for several families of groups. Ge, Greig, Seberry and Seberry \cite{ge} completed the case of abelian groups, after work of several authors. Abel, Combe, Nelson and Palmer settled nilpotent groups of even order \cite{twogroups}, groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite{nelson} developed induction theorems for these designs and used them to settle further groups, among them the nonsolvable groups $A_5$, $C_2\times A_5$ and $S_5$. Theorem~\ref{main} covers all solvable groups. We found no earlier result for an infinite family of nonsolvable groups in the sources we searched, apart from the asymptotic theorem described next.
+For four or more points the conjecture was known for several families of groups. Ge, Greig, Seberry and Seberry \cite{ge} completed the case of abelian groups, after work of several authors. Abel, Combe, Nelson and Palmer settled nilpotent groups of even order \cite{twogroups}, groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite{nelson} developed induction theorems for these designs and used them to settle further groups, among them the nonsolvable groups $A_5$, $C_2\times A_5$ and $S_5$. Theorem~\ref{main} covers all solvable groups. Known lifting theorems extend some of these results, for example from $A_5$ to its direct powers. In the sources we searched we found no earlier theorem, apart from the asymptotic one described next, that covers all alternating groups or all simple groups of Lie type.
 
 Kline \cite{large} proved the conjecture for all sufficiently large groups, sporadic factors included, but with no explicit bound. That theorem leaves at most finitely many triples $(n,v,t)$ undecided, and it cannot list them. Theorem~\ref{main} has no size condition but restricts the composition factors. The two proofs have little in common: the first is probabilistic, the second uses the subgroup structure of the simple groups. Together they give the following.
 
@@ -79,7 +79,7 @@ It remains to treat each simple group $S$, first alone and then inside such a pr
 \input{alternating}
 \input{classical}
 \input{exceptional}
-% STILL TO COME: toolkit, rankone, alternating, classical, exceptional, assembly.
+\input{assembly}
 
 \begin{thebibliography}{99}
 \bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541--549.
@@ -122,5 +122,9 @@ Numbering follows the \href{https://secure.maths.usyd.edu.au/u/pubs/publist/prep
 \bibitem{aschbacher} M. Aschbacher, \emph{Finite Group Theory}, second edition, Cambridge Studies in Advanced Mathematics \textbf{10}, Cambridge University Press, 2000.
 \bibitem{carter} R. W. Carter, \emph{Simple Groups of Lie Type}, Pure and Applied Mathematics \textbf{28}, John Wiley \& Sons, 1972.
 \bibitem{dignemichel} F. Digne and J. Michel, \emph{Representations of Finite Groups of Lie Type}, second edition, London Mathematical Society Student Texts \textbf{95}, Cambridge University Press, 2020.
+\bibitem{titsoctagon} J. Tits, \emph{Moufang octagons and the Ree groups of type} ${}^2F_4$, \href{https://doi.org/10.2307/2374268}{American Journal of Mathematics \textbf{105} (1983), 539--594}.
+\bibitem{octagon} A. M. Cohen, E. A. O'Brien and S. Shpectorov, \emph{On the uniqueness of the generalized octagon of order} $(2,4)$, \href{https://doi.org/10.1016/j.jalgebra.2014.08.034}{Journal of Algebra \textbf{421} (2015), 369--393}.
+\bibitem{atlas} J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, \emph{Atlas of Finite Groups}, Oxford University Press, 1985.
+\bibitem{cfsg} M. Aschbacher, R. Lyons, S. D. Smith and R. Solomon, \emph{The Classification of Finite Simple Groups: Groups of Characteristic 2 Type}, Mathematical Surveys and Monographs \textbf{172}, American Mathematical Society, 2011.
 \end{thebibliography}
 \end{document}
