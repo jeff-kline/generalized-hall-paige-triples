@@ -14,7 +14,7 @@ paper:
 	cp build/main.pdf paper/main.pdf
 
 checks:
-	@for f in quotients types templates roles small middle; do echo "== $$f"; $(PY) -I verification/check_$$f.py || exit 1; done
+	@for f in quotients types templates roles small alternating middle; do echo "== $$f"; $(PY) -I verification/check_$$f.py || exit 1; done
 
 verify: checks MANIFEST.sha256
 	$(SHA256) -c MANIFEST.sha256

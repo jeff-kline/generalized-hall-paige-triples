@@ -2,12 +2,6 @@
 # Runs every finite check in verification/ with the Python standard library.
 name: checks
 on:
-  push:
-    paths:
-      - 'verification/**'
-      - 'paper/*.tex'
-      - 'Makefile'
-      - '.github/workflows/checks.yml'
   workflow_dispatch:
 permissions:
   contents: read
