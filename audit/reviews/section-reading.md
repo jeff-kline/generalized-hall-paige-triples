@@ -5,7 +5,7 @@ Claude, 30 December 2026 (UTC). Codex wrote the proofs and typeset the technical
 | Section | What was rechecked by hand | Result |
 |---|---|---|
 | 2, reductions | necessity, the two central lifts, the joint reduction, removal of odd normal subgroups and odd prime quotients, the bound on the number of factors, the structure of a least failure | no error. The designs for a quotient of order three were made explicit |
-| 3, filling lemmas | local matching, restriction to thirds and halves, orbit assembly, twisted transport, lifting through a cyclic center | no error. Conditions were added to two lemmas for clarity |
+| 3, filling lemmas | local matching, restriction to thirds and halves, orbit assembly, twisted transport, lifting through a cyclic center | no error |
 | 4, rank one | torus types and discriminants, the counting for large fields, characteristic three, unitary schedules, small Ree groups | two bounds in Hall's condition were interchanged in the proof of Lemma 31, without effect on the result; corrected |
 | 5, alternating | cell counts, lifting to the double cover, the counting for 14 letters and more | no error |
 | 6, classical | position counts, torus orders, the quadrangle in characteristic two, the orthogonal seed, the subgroup of order 36 | no error |

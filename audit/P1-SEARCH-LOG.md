@@ -23,4 +23,12 @@ Second round, same day: papers that cite the earlier results, from OpenAlex. Tit
 
 The 2011 paper states the conjecture as its Conjecture 7 and describes it as a generalization of the Hall-Paige conjecture.
 
+Third round, same day: GitHub, and the newest arXiv papers.
+
+| Where | Queries | Result |
+|---|---|---|
+| GitHub code | "Bhaskar Rao designs"; "Hall-Paige conjecture"; five narrower pairs of terms | No repository treats generalized Bhaskar Rao designs over nonsolvable groups. One list of open problems for a design-search program includes Bhaskar Rao designs over the group of two signs |
+| GitHub repositories | "hall paige"; "bhaskar rao"; "complete mappings groups"; "difference matrices groups" | Two repositories on three points (a count of random complete mappings, and a formalization of the dense version), none on four or more |
+| arXiv API, newest first | "Hall-Paige" or "Bhaskar Rao" | Nothing later than arXiv:2612.44549, which treats three points |
+
 Not searched: MathSciNet and zbMATH. OpenAlex can miss citations.

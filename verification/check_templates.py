@@ -99,6 +99,7 @@ class PSL:
 
 def exceptional_types():
     """The types with one zero among a, d, c. The seed is checked on group elements."""
+    assert len(DATA["exceptional"]) == 2
     tested = []
     for p in (7, 19, 31, 43):
         G = PSL(p)
@@ -123,6 +124,7 @@ def exceptional_types():
 
 def field_of_seven():
     """Every element of PSL(2,7) with a, c, d nonzero, once on every pair."""
+    assert len(DATA["field_of_seven"]) == 2
     G = PSL(7)
     target = {G.norm((a, (a * d - 1) * pow(c, -1, 7), c, d)) for a, c, d in product(range(1, 7), repeat=3)}
     assert len(target) == 108

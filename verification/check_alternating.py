@@ -62,6 +62,9 @@ def cells(n):
 
 def alternating_lists():
     text = (HERE / "small-alternating.txt").read_text().split("N ")[1:]
+    # the blocks and the number of lists in each; six letters occur twice
+    shape = [(int(b.split()[0]), b.count("LIST")) for b in text]
+    assert sorted(shape) == [(4, 1), (5, 1), (6, 1), (6, 8), (7, 8), (8, 8), (9, 8)]
     done = {}
     for block in text:
         head, *lists = block.split("LIST")

@@ -95,11 +95,10 @@ def eleven(F):
     D, pairs, centre = pairs_and_centre(F)
     m = (F.q - 2) // 3
     ok = lambda r, z: F.chi(disc(F, *r, z)) <= 0
-    for shift in range(20):
-        P = pairs[shift:] + pairs[:shift]
-        found = match(P[:m], [z for r in P[m:] for z in r] + [centre], ok)
-        if found:
-            break
+    # as in the paper, the kept pairs are those of x = 1, ..., m
+    assert [r[0] for r in pairs[:m]] == list(range(1, m + 1))
+    found = match(pairs[:m], [z for r in pairs[m:] for z in r] + [centre], ok)
+    assert found, F.q
     assert sorted(x for t in found for x in t) == D
     assert all(F.chi(disc(F, *t)) <= 0 for t in found)
     return len(found)
