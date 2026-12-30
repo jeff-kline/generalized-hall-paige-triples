@@ -44,3 +44,4 @@ public import HPT.Expand
 public import HPT.PlaneGL
 public import HPT.SpecialLinear
 public import HPT.CentralQuotient
+public import HPT.LinearInduction
