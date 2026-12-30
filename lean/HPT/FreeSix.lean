@@ -4,7 +4,7 @@ module
 public import HPT.FreeCells
 public import HPT.SixPoints
 
-/-! # A six-point filling from one list of seeds (Section 3.2) -/
+/-! # A six-point filling from one list of seeds (Lemma 17, Section 3.2) -/
 
 @[expose] public section
 

@@ -31,3 +31,4 @@ public import HPT.Template
 public import HPT.BinaryLine
 public import HPT.Sector
 public import HPT.DihedralLine
+public import HPT.Suzuki

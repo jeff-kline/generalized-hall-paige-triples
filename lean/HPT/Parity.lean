@@ -3,7 +3,7 @@ module
 
 public import HPT.Definitions
 
-/-! # Parity on a graph of rows (Section 2.2) -/
+/-! # Parity on a graph of rows (Lemma 5, Section 2.2) -/
 
 @[expose] public section
 

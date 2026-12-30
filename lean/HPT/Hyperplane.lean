@@ -3,7 +3,7 @@ module
 
 public import HPT.ThreeLists
 
-/-! # The hyperplane lemma (Section 2.4) -/
+/-! # The hyperplane lemma (Lemma 10, Section 2.4) -/
 
 @[expose] public section
 

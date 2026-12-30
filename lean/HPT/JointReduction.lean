@@ -6,7 +6,7 @@ public import HPT.PrimeBlocks
 public import HPT.FourPoints
 public import HPT.SixPoints
 
-/-! # The joint reduction on four and six points (Section 2.3)
+/-! # The joint reduction on four and six points (Proposition 7, Section 2.3)
 
 The theorems quoted from the literature enter as explicit hypotheses. -/
 

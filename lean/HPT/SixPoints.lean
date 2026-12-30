@@ -3,7 +3,7 @@ module
 
 public import HPT.DoubleLift
 
-/-! # The central lift on six points (two pentagons, Section 2.2) -/
+/-! # The central lift on six points (two pentagons, Lemma 6, Section 2.2) -/
 
 @[expose] public section
 

@@ -4,7 +4,7 @@ module
 public import HPT.PrimeBlocks
 public import HPT.Composition
 
-/-! # Quotients of odd prime order on five and eight points (Section 2.4) -/
+/-! # Quotients of odd prime order on five and eight points (Lemma 9, Section 2.4) -/
 
 @[expose] public section
 

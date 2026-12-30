@@ -3,7 +3,7 @@ module
 
 public import HPT.Transversal
 
-/-! # Local matching (Lemma "Local matching" and "Passing to full preimages", Section 3.1) -/
+/-! # Local matching (Lemma 15, Section 3.1) -/
 
 @[expose] public section
 

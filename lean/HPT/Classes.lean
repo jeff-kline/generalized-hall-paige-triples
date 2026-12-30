@@ -107,6 +107,30 @@ theorem comm_of_characteristically_simple {A : Type u} [Group A] [Finite A] (h3 
   calc a * b = a * b * a⁻¹ * b⁻¹ * (b * a) := by group
     _ = b * a := by rw [h1, one_mul]
 
+/-- **Order prime to three.** Let `C` be a class of finite groups closed under normal subgroups and
+quotients, in which every nonabelian simple member has `F_4` and `F_6`. Then every member of `C` of order
+prime to three satisfies the conjecture. The quoted results are those of `class_satisfies`. -/
+theorem class_prime_to_three
+    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
+    (hFT : ∀ (H : Type u) [Group H] [Finite H], Odd (Nat.card H) → Group.IsSolvable H)
+    (h2gen : ∀ (H : Type u) [Group H] [Finite H], IsSimpleGroup H → (∃ a b : H, a * b ≠ b * a) →
+      ∃ a b : H, Subgroup.closure {a, b} = ⊤)
+    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
+    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
+    (h346 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → ¬ 3 ∣ Nat.card H →
+      F 3 H → F 4 H → F 6 H → Satisfies H)
+    (C : ∀ (H : Type u) [Group H], Prop)
+    (hCn : ∀ (H : Type u) [Group H] (N : Subgroup H) [N.Normal], C H → C N)
+    (hCq : ∀ (H : Type u) [Group H] (N : Subgroup H) [N.Normal], C H → C (H ⧸ N))
+    (hCs : ∀ (H : Type u) [Group H] [Finite H], C H → IsSimpleGroup H →
+      (∃ a b : H, a * b ≠ b * a) → F 4 H ∧ F 6 H)
+    (G : Type u) [Group G] [Finite G] (hG : C G) (h3 : ¬ 3 ∣ Nat.card G) : Satisfies G := by
+  have h46 : FourSix G := joint_reduction hHP (fourSix_of_two_group h23) hFT h2gen C hCn hCq
+    (fun K _ _ hK hs hab _ => hCs K hK hs hab) G hG
+  by_cases hc : CyclicSylow2 G
+  · exact h3' G (isSolvable_of_cyclicSylow2 hFT hc) h3
+  · exact h346 G hc h3 (F_three (hHP G hc)) (h46.1 (even_of_not_cyclicSylow2 hc)) (h46.2 hc)
+
 /-- **Classes whose nonabelian simple members have order prime to three.** Let `C` be a class of finite
 groups closed under normal subgroups and quotients, in which every nonabelian simple member has order
 prime to three and has `F_4` and `F_6`. Then every member of `C` satisfies the conjecture.
@@ -137,12 +161,9 @@ theorem class_satisfies
     joint_reduction hHP (fourSix_of_two_group h23) hFT h2gen C hCn hCq
       (fun K _ _ hK hs hab _ => (hCs K hK hs hab).2) H hH
   -- order prime to three
-  have hthree : ∀ (H : Type u) [Group H] [Finite H], C H → ¬ 3 ∣ Nat.card H → Satisfies H := by
-    intro H _ _ hH h3
-    by_cases hc : CyclicSylow2 H
-    · exact h3' H (isSolvable_of_cyclicSylow2 hFT hc) h3
-    · obtain ⟨h4, h6⟩ := h46 H hH
-      exact h346 H hc h3 (F_three (hHP H hc)) (h4 (even_of_not_cyclicSylow2 hc)) (h6 hc)
+  have hthree : ∀ (H : Type u) [Group H] [Finite H], C H → ¬ 3 ∣ Nat.card H → Satisfies H :=
+    fun H _ _ hH => class_prime_to_three hHP hFT h2gen h23 h3' h346 C hCn hCq
+      (fun K _ _ hK hs hab => (hCs K hK hs hab).2) H hH
   obtain ⟨n, hcard⟩ : ∃ n, Nat.card G = n := ⟨_, rfl⟩
   induction n using Nat.strong_induction_on generalizing G with
   | _ n ih =>

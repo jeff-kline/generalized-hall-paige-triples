@@ -5,7 +5,7 @@ public import HPT.Latin
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
 
-/-! # The exterior cells of the projective line (Section 4.2) -/
+/-! # The exterior cells of the projective line (Lemma 27, Section 4.2) -/
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 
 public import HPT.Definitions
 
-/-! # Normal composition (Section 2.1) -/
+/-! # Normal composition (Lemma 3, Section 2.1) -/
 
 @[expose] public section
 

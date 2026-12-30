@@ -543,8 +543,8 @@ theorem torus_fills [Finite k] (h3 : 3 ∣ Nat.card k + 1) {H : Subgroup SL₂}
   exact hP.sector_fills hT3 (hB_sq B.1) (hB_J B.1) (hB_free B.2.1 B.2.2.1) (hB_ne B.1) hc hc3 h6
 
 /-- **The groups `SL₂(q)`, `q > 2` even.** Let `k` be a finite field of characteristic two with more than
-two elements. Then `SL₂(k)` satisfies the conjecture (it is simple, which is not proved here): for `v ≥ 4` and `t ≥ 1` a design
-exists exactly when the three conditions hold.
+two elements. Then `SL₂(k)` satisfies the conjecture: for `v ≥ 4` and `t ≥ 1` a design exists exactly
+when the three conditions hold. These groups are simple, which is not proved here.
 
 Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `h23` the known case of groups of
 order `2 ^ a * 3 ^ b`, `h3'` the known case of solvable groups of order prime to three, and `h4568`

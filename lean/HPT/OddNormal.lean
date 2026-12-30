@@ -7,7 +7,7 @@ public import HPT.OddPrime
 public import HPT.JointReduction
 public import Mathlib.GroupTheory.SchurZassenhaus
 
-/-! # A least failure has no odd normal subgroup (Section 2.4)
+/-! # A least failure has no odd normal subgroup (Lemma 11, Section 2.4)
 
 The theorems quoted from the literature enter as explicit hypotheses. -/
 

@@ -3,7 +3,7 @@ module
 
 public import HPT.Definitions
 
-/-! # The central lift on four points (Section 2.2) -/
+/-! # The central lift on four points (Lemma 4, Section 2.2) -/
 
 @[expose] public section
 

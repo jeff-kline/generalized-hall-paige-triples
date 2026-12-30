@@ -3,7 +3,7 @@ module
 
 public import HPT.FreeCells
 
-/-! # A four-point filling from one list of seeds (Section 3.2) -/
+/-! # A four-point filling from one list of seeds (Lemma 17, Section 3.2) -/
 
 @[expose] public section
 

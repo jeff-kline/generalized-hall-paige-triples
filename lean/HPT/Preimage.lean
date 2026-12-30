@@ -3,7 +3,7 @@ module
 
 public import HPT.Matching
 
-/-! # Passing to full preimages, and twisted transport (Sections 3.1 and 3.4) -/
+/-! # Passing to full preimages, and twisted transport (Lemmas 16 and 21) -/
 
 @[expose] public section
 

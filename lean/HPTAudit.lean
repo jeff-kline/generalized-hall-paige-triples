@@ -37,3 +37,7 @@ import HPT
 #print axioms HPT.Line.binary_line_satisfies
 #print axioms HPT.DihedralPair.sector_fills
 #print axioms HPT.Line.even_line_satisfies
+#print axioms HPT.class_prime_to_three
+#print axioms HPT.suzuki_fillings
+#print axioms HPT.prime_to_three_satisfies
+#print axioms HPT.suzuki_class_satisfies

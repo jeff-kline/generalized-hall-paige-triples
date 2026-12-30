@@ -4,7 +4,7 @@ module
 public import HPT.OddNormal
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
-/-! # Every finite solvable group satisfies the conjecture (Section 2.5)
+/-! # Every finite solvable group satisfies the conjecture (Corollary 14, Section 2.5)
 
 The theorems quoted from the literature enter as explicit hypotheses. -/
 
