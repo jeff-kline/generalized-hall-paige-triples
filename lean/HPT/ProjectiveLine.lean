@@ -3,9 +3,10 @@ module
 
 public import HPT.SplitLine
 
-/-! # The simple groups `PSL₂(q)` for `q ≡ 1 (mod 24)`
+/-! # The simple groups `PSL₂(q)` for `q ≡ 1 (mod 12)`
 
-The projective form of the argument in `HPT.SplitLine`. The theorems quoted from the literature enter as
+The projective form of the argument in `HPT.SplitLine`. For `q ≡ 1 (mod 24)` it proves the conjecture for
+these groups; for `q ≡ 13 (mod 24)` the six-point design is missing. The theorems quoted from the literature enter as
 explicit hypotheses. -/
 
 @[expose] public section
@@ -181,6 +182,84 @@ theorem projective_exterior_fills [Finite k] {v : ℕ} (h : F v (Sg k)) :
     rw [h1, hset]
     exact hc
 
+theorem unit_sq {a : kˣ} (ha : a * a = 1) : a = 1 ∨ a = -1 := by
+  rcases mul_self_eq_one_iff.1 (show (a : k) * a = 1 from congrArg Units.val ha) with h | h
+  · exact Or.inl (Units.ext h)
+  · exact Or.inr (Units.ext (by rw [Units.val_neg]; exact h))
+
+theorem sq_of_dg_mem {a : kˣ} (ha : dg a ∈ Z₂) : a * a = 1 := Units.ext (center_entries ha).2.2.2
+
+/-- If `2 n` divides `q - 1`, then `n` divides the orders of the scalars modulo sign and of the
+image of the triangular group. -/
+theorem dvd_card_projective [Finite k] {n : ℕ} (hk : 2 * n ∣ Nat.card k - 1) :
+    n ∣ Nat.card (Sg k) ∧ n ∣ Nat.card (PB k) := by
+  have hu : 2 * n ∣ Nat.card kˣ := by rwa [Nat.card_units]
+  have hz : Nat.card (Subgroup.zpowers (-1 : kˣ)) ∣ 2 := by
+    rw [Nat.card_zpowers]
+    exact orderOf_dvd_of_pow_eq_one (by simp)
+  have half : ∀ a b : ℕ, 0 < a → a ∣ 2 → a * b = Nat.card kˣ → n ∣ b := by
+    intro a b ha ha2 hab
+    obtain ⟨c, hc⟩ := ha2
+    refine Nat.dvd_of_mul_dvd_mul_left (k := a) ha ?_
+    rw [hab]
+    refine Dvd.dvd.trans ⟨c, ?_⟩ hu
+    rw [hc]
+    ring
+  constructor
+  · refine half _ _ Nat.card_pos hz ?_
+    rw [mul_comm]
+    exact (Subgroup.card_eq_card_quotient_mul_card_subgroup _).symm
+  · let f : kˣ →* SL₂ ⧸ Z₂ := (pr k).comp ((Subgroup.normalizer (U k : Set SL₂)).subtype.comp (dgHom k))
+    have hf : f.range ≤ PB k := by
+      rintro _ ⟨a, rfl⟩
+      exact ⟨dg a, (dgHom k a).2, rfl⟩
+    have hker : f.ker ≤ Subgroup.zpowers (-1 : kˣ) := by
+      intro a ha
+      have h1 : dg a ∈ Z₂ := (QuotientGroup.eq_one_iff _).1 ha
+      rcases unit_sq (sq_of_dg_mem h1) with rfl | rfl
+      · exact Subgroup.one_mem _
+      · exact Subgroup.mem_zpowers _
+    have h1 := f.ker.card_mul_index
+    rw [Subgroup.index_ker] at h1
+    exact (half _ _ Nat.card_pos ((Subgroup.card_dvd_of_le hker).trans hz) h1).trans
+      (Subgroup.card_dvd_of_le hf)
+
+/-- The solvable groups used for the interior and for the template. -/
+theorem projective_solvable_satisfy
+    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
+    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
+    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
+    (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
+      F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H) [Finite k] :
+    Satisfies (Sg k) ∧ Satisfies (PB k) := by
+  have hsB : Group.IsSolvable (Subgroup.normalizer (U k : Set SL₂)) := isSolvable_normalizer
+  have hsB' : Group.IsSolvable (PB k) :=
+    Group.isSolvable_of_surjective ((pr k).subgroupMap_surjective _)
+  refine ⟨solvable_satisfies hHP h23 h3' h4568 _ (Group.isSolvable_of_comm fun p q => ?_),
+    solvable_satisfies hHP h23 h3' h4568 _ hsB'⟩
+  obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective p
+  obtain ⟨b, rfl⟩ := QuotientGroup.mk_surjective q
+  rw [← QuotientGroup.mk_mul, mul_comm a b, QuotientGroup.mk_mul]
+
+/-- **Four, five and eight points for `PSL₂(q)`, `q ≡ 1 (mod 12)`** (Section 4.5 for five and eight).
+The quoted results, as hypotheses, are those of `solvable_satisfies`. -/
+theorem projective_line_values
+    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
+    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
+    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
+    (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
+      F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
+    [Finite k] (hk : 12 ∣ Nat.card k - 1) : F 4 (SL₂ ⧸ Z₂) ∧ F 5 (SL₂ ⧸ Z₂) ∧ F 8 (SL₂ ⧸ Z₂) := by
+  obtain ⟨hR, hB⟩ := dvd_card_projective (n := 6) hk
+  obtain ⟨hRs, hBs⟩ := projective_solvable_satisfy hHP h23 h3' h4568 (k := k)
+  have h2 : ∀ {n : ℕ}, 6 ∣ n → Even n := fun h => even_iff_two_dvd.2 (Dvd.dvd.trans (by norm_num) h)
+  have h3 : ∀ {n : ℕ}, 6 ∣ n → 3 ∣ n := fun h => Dvd.dvd.trans (by norm_num) h
+  obtain ⟨u5, u8⟩ := hRs.five_eight (h2 hR) (h3 hR)
+  obtain ⟨b5, b8⟩ := hBs.five_eight (h2 hB) (h3 hB)
+  exact ⟨F_of_subgroup_of_fills _ (hBs.four (h2 hB)) (projective_exterior_fills (hRs.four (h2 hR))),
+    F_of_subgroup_of_fills _ b5 (projective_exterior_fills u5),
+    F_of_subgroup_of_fills _ b8 (projective_exterior_fills u8)⟩
+
 /-- **The groups `PSL₂(q)`, `q ≡ 1 (mod 24)`,** satisfy the conjecture: for `v ≥ 4` and `t ≥ 1` a design
 exists exactly when the three conditions hold. These groups are simple, which is not proved here. The
 quoted results, as hypotheses, are those of `solvable_satisfies`. -/
@@ -191,50 +270,9 @@ theorem projective_line_satisfies
     (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
       F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
     [Finite k] (hk : 24 ∣ Nat.card k - 1) : Satisfies (SL₂ ⧸ Z₂) := by
-  have hu : 24 ∣ Nat.card kˣ := by rwa [Nat.card_units]
-  obtain ⟨m, hm⟩ := hu
-  have hsq : ∀ a : kˣ, a * a = 1 → a = 1 ∨ a = -1 := by
-    intro a ha
-    rcases mul_self_eq_one_iff.1 (show (a : k) * a = 1 from congrArg Units.val ha) with h | h
-    · exact Or.inl (Units.ext h)
-    · exact Or.inr (Units.ext (by rw [Units.val_neg]; exact h))
-  -- the scalars modulo sign
-  have hz : Nat.card (Subgroup.zpowers (-1 : kˣ)) ∣ 2 := by
-    rw [Nat.card_zpowers]
-    exact orderOf_dvd_of_pow_eq_one (by simp)
-  have hR : 12 ∣ Nat.card (Sg k) := by
-    have h1 : Nat.card kˣ = Nat.card (Sg k) * Nat.card (Subgroup.zpowers (-1 : kˣ)) :=
-      Subgroup.card_eq_card_quotient_mul_card_subgroup _
-    rw [hm] at h1
-    rcases (Nat.dvd_prime Nat.prime_two).1 hz with h2 | h2 <;> rw [h2] at h1 <;> omega
-  have hcyc : ∀ a : kˣ, dg a ∈ Z₂ → a * a = 1 := fun a ha =>
-    Units.ext (center_entries ha).2.2.2
-  -- the image of the triangular group
-  have hB : 12 ∣ Nat.card (PB k) := by
-    let f : kˣ →* SL₂ ⧸ Z₂ := (pr k).comp ((Subgroup.normalizer (U k : Set SL₂)).subtype.comp (dgHom k))
-    have hf : f.range ≤ PB k := by
-      rintro _ ⟨a, rfl⟩
-      exact ⟨dg a, (dgHom k a).2, rfl⟩
-    have hker : f.ker ≤ Subgroup.zpowers (-1 : kˣ) := by
-      intro a ha
-      have h1 : dg a ∈ Z₂ := (QuotientGroup.eq_one_iff _).1 ha
-      rcases hsq a (hcyc a h1) with rfl | rfl
-      · exact Subgroup.one_mem _
-      · exact Subgroup.mem_zpowers _
-    have h1 := f.ker.card_mul_index
-    rw [Subgroup.index_ker, hm] at h1
-    refine Dvd.dvd.trans ?_ (Subgroup.card_dvd_of_le hf)
-    rcases (Nat.dvd_prime Nat.prime_two).1 ((Subgroup.card_dvd_of_le hker).trans hz) with h2 | h2 <;>
-      rw [h2] at h1 <;> omega
-  have hsB : Group.IsSolvable (Subgroup.normalizer (U k : Set SL₂)) := isSolvable_normalizer
-  have hsB' : Group.IsSolvable (PB k) :=
-    Group.isSolvable_of_surjective ((pr k).subgroupMap_surjective _)
-  have hRs : Satisfies (Sg k) :=
-    solvable_satisfies hHP h23 h3' h4568 _ (Group.isSolvable_of_comm fun p q => by
-      obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective p
-      obtain ⟨b, rfl⟩ := QuotientGroup.mk_surjective q
-      rw [← QuotientGroup.mk_mul, mul_comm a b, QuotientGroup.mk_mul])
-  have hBs : Satisfies (PB k) := solvable_satisfies hHP h23 h3' h4568 _ hsB'
+  obtain ⟨hR, hB⟩ := dvd_card_projective (n := 12) hk
+  obtain ⟨hRs, hBs⟩ := projective_solvable_satisfy hHP h23 h3' h4568 (k := k)
+  obtain ⟨m, hm⟩ : 24 ∣ Nat.card kˣ := by rwa [Nat.card_units]
   obtain ⟨u4, u5, u6, u8⟩ := hRs.four_values hR
   obtain ⟨b4, b5, b6, b8⟩ := hBs.four_values hB
   -- a commutator of even order
@@ -249,7 +287,7 @@ theorem projective_line_satisfies
     have h3 : dg (a * a) ^ (2 * j + 1) = dg ((a * a) ^ (2 * j + 1)) := by
       have h4 := congrArg Subtype.val (map_pow (dgHom k) (a * a) (2 * j + 1))
       exact h4.symm
-    have h4 := hcyc _ (h3 ▸ (QuotientGroup.eq_one_iff _).1 h2)
+    have h4 := sq_of_dg_mem (h3 ▸ (QuotientGroup.eq_one_iff _).1 h2)
     have h5 : a ^ (4 * (2 * j + 1)) = 1 := by
       rw [← h4, ← pow_two, ← pow_two, ← pow_mul, ← pow_mul]
       congr 1

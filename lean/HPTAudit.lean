@@ -50,3 +50,7 @@ import HPT
 #print axioms HPT.exists_least_failure
 #print axioms HPT.lift_by_thirds
 #print axioms HPT.many_factors
+#print axioms HPT.Line.projective_line_values
+#print axioms HPT.satisfies_of_quotient
+#print axioms HPT.exists_components
+#print axioms HPT.Shape.injective

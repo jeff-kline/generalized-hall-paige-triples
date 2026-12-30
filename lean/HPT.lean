@@ -38,3 +38,5 @@ public import HPT.Unitary
 public import HPT.Thirds
 public import HPT.ManyFactors
 public import HPT.Structure
+public import HPT.Extension
+public import HPT.Components
