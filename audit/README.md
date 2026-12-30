@@ -21,6 +21,10 @@ Since that commit the statements and proofs are unchanged. The changes are openi
 
 The same reader compared the abstract, the introduction and the README at commit 7e37ce4 with the theorems: [report](reviews/claims-check.md). It asked for missing conditions in the description of the matching step and of Nelson's reduction, and for a more exact description of a least counterexample and of Corollary 2. All were added. Codex, which wrote the proofs, asked for two further changes of wording, also made. The final wording of these sentences was checked by Claude, not by the reader. The abstract was later shortened, and now also names the designs and says what the author's previous paper proved. Claude compared that version with the theorems.
 
+## Check of the Lean statements
+
+A fresh AI reader, 30 December 2026 (UTC), compared the statements of the Lean theorems, and the text about Lean in version 1.1.0, with the paper: [reports and what was done](reviews/lean-statement-check.md). It found no Lean statement that disagrees with the paper beyond the differences the README lists. Its findings, all on the wording of the text, were addressed. It did not audit the formal proofs; the Lean kernel checks those.
+
 ## Reading of each section
 
 Claude, 30 December 2026 (UTC), read every section line by line as it was finished and rederived its steps: [report](reviews/section-reading.md). It found one slip, without effect on the result, which was corrected. This is a check by a participant in the release, not a cold review.

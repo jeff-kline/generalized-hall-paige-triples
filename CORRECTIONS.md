@@ -6,6 +6,7 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
+- 1.1.0: release candidate prepared 30 December 2026. It adds Lean 4 proofs of parts of the paper. No theorem or proof in the paper changed.
 - 1.0.0: released 30 December 2026 (UTC), [doi:10.5281/zenodo.25775825](https://doi.org/10.5281/zenodo.25775825).
 
 ## Preservation

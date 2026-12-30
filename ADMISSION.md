@@ -1,6 +1,18 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 30 December 2026 (UTC). Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED for version 1.0.0**, 30 December 2026 (UTC). Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+
+## Version 1.1.0 (release candidate)
+
+30 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper and a section on them in the paper and in the README. No theorem or proof in the paper changed. The title is unchanged. In the abstract only the last sentence changed; it now mentions Lean.
+
+**Prose.** On 30 December 2026 (UTC) the author approved the new bullet in *What is new*, the README section on formal verification, the last sentence of the abstract, the paper's section on formal verification, its new text under Role of AI, and `lean/README.md`. The dated entry is kept with the release workspace.
+
+| Gate | Status | Evidence and limits |
+|---|---|---|
+| P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 30 December 2026. It found no earlier Lean proof on four or more points. Public Lean projects cover the Hall–Paige theorem and the odd order theorem, which this version assumes. The version makes no new claim of priority. |
+| A1 · Claims and evidence | PASS, AI-reviewed | A fresh AI reader compared the Lean statements, and the text about Lean, with the paper: [reports and what was done](audit/reviews/lean-statement-check.md). Its findings were addressed. It did not audit the formal proofs; the Lean kernel checks those. Published theorems enter many of the formal results as assumptions, listed in the README. |
+| R1 · Reproduction and archive | PENDING | The Lean files build on the author's laptop with no warning, and the axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). The GitHub build has not run yet. The archive is checked after the tag. |
 
 ## Version 1.0.0
 
