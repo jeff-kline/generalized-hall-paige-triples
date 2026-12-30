@@ -40,3 +40,6 @@ public import HPT.ManyFactors
 public import HPT.Structure
 public import HPT.Extension
 public import HPT.Components
+public import HPT.Expand
+public import HPT.PlaneGL
+public import HPT.SpecialLinear

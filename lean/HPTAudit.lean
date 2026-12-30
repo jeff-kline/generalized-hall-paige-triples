@@ -54,3 +54,7 @@ import HPT
 #print axioms HPT.satisfies_of_quotient
 #print axioms HPT.exists_components
 #print axioms HPT.Shape.injective
+#print axioms HPT.fills_of_planes
+#print axioms HPT.Line.gl_exterior_fills
+#print axioms HPT.Linear.special_linear_satisfies
+#print axioms HPT.Linear.special_linear
