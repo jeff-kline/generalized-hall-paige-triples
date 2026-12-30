@@ -15,3 +15,7 @@ import HPT
 #print axioms HPT.central_lift_six
 #print axioms HPT.prime_blocks
 #print axioms HPT.joint_reduction
+#print axioms HPT.odd_prime_quotient
+#print axioms HPT.admissible_of_design
+#print axioms HPT.three_lists
+#print axioms HPT.hyperplane

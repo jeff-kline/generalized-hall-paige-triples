@@ -87,13 +87,13 @@ theorem small_6_5 {Q : Type u} [Group Q] (e : Q ≃* Multiplicative (ZMod 5)) :
 
 /-- One full block and its multiples, when the prime is at least the number of points. -/
 theorem full_block {Q : Type u} [Group Q] {p v : ℕ} [Fact p.Prime]
-    (e : Q ≃* Multiplicative (ZMod p)) (hv : v = 4 ∨ v = 6) (hvp : v ≤ p) :
-    HasDesign (Fin v) Q {3, 4, 6} 1 := by
+    (e : Q ≃* Multiplicative (ZMod p)) {K : Set ℕ} (hv : v ∈ K) (hvp : v ≤ p) :
+    HasDesign (Fin v) Q K 1 := by
   have hfin : Finite Q := Finite.of_equiv _ e.symm.toEquiv
   refine ⟨Q, hfin, fun _ => Finset.univ,
     fun r i => e.symm (Multiplicative.ofAdd ((e r).toAdd * (i.val : ZMod p))), fun r => ?_,
     fun i j hij x => ?_⟩
-  · rcases hv with rfl | rfl <;> simp
+  · rwa [Finset.card_univ, Fintype.card_fin]
   · have hne : ((i.val : ZMod p) - (j.val : ZMod p)) ≠ 0 := by
       intro h
       rw [sub_eq_zero] at h
@@ -126,7 +126,7 @@ theorem prime_blocks {Q : Type u} [Group Q] (hQ : (Nat.card Q).Prime) {v : ℕ}
     refine mulEquivOfCyclicCardEq ?_
     rw [hp, Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
   by_cases h : v ≤ p
-  · exact full_block e hv h
+  · exact full_block e (by rcases hv with rfl | rfl <;> simp) h
   have h2 := hQ.two_le
   rcases hv with rfl | rfl
   · have : p = 2 ∨ p = 3 := by omega

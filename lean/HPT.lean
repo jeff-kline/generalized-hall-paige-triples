@@ -13,3 +13,7 @@ public import HPT.SixPoints
 public import HPT.PrimeBlocks
 public import HPT.SylowTwo
 public import HPT.JointReduction
+public import HPT.OddPrime
+public import HPT.Necessity
+public import HPT.ThreeLists
+public import HPT.Hyperplane
