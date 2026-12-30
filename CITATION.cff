@@ -3,6 +3,15 @@ message: "Please cite this work using the version information below."
 title: "The generalized Hall–Paige conjecture for groups without sporadic composition factors"
 type: software
 version: "1.0.0"
+date-released: 2026-12-30
+doi: "10.5281/zenodo.25775825"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25775825"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25775824"
+    description: "All versions"
 repository-code: "https://github.com/jeff-kline/generalized-hall-paige-triples"
 authors:
   - family-names: Kline

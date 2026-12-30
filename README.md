@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: release candidate for version 1.0.0, not yet admitted.** The proofs were checked by process-separated AI reviews; no independent human expert has examined them. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-30 (UTC).** Tag [`v1.0.0`](https://github.com/jeff-kline/generalized-hall-paige-triples/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25775825](https://doi.org/10.5281/zenodo.25775825), all versions [10.5281/zenodo.25775824](https://doi.org/10.5281/zenodo.25775824). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 Take triples of points from a set of $v$ points, and label each point of a triple with an element of a finite group $G$. Labels $g_i$ and $g_j$ give the pair $i,j$ the quotient $g_ig_j^{-1}$. When can a collection of labelled triples give every pair of points every element of $G$ exactly $t$ times? Such a collection is a generalized Bhaskar Rao design with blocks of size three. On three points with $t=1$ this is the problem that Hall and Paige posed in 1955 and that [Wilcox](https://doi.org/10.1016/j.jalgebra.2008.11.033), [Evans](https://doi.org/10.1016/j.jalgebra.2008.09.028) and [Bray](https://doi.org/10.1016/j.jalgebra.2019.02.025) settled. For four or more points, [Abel, Combe, Price and Palmer](https://doi.org/10.1016/j.disc.2008.12.003) conjectured that simple counting and parity conditions decide the answer. This is the generalized Hall–Paige conjecture.
 
@@ -44,7 +44,7 @@ The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](p
 
 ## Citation
 
-Jeffery Kline, *The generalized Hall–Paige conjecture for groups without sporadic composition factors*, version 1.0.0 (release candidate), 2026. See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
+Jeffery Kline, *The generalized Hall–Paige conjecture for groups without sporadic composition factors*, version 1.0.0, 2026, [doi:10.5281/zenodo.25775825](https://doi.org/10.5281/zenodo.25775825). All versions: [doi:10.5281/zenodo.25775824](https://doi.org/10.5281/zenodo.25775824). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 
