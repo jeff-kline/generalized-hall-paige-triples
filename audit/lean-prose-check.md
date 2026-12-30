@@ -1,6 +1,8 @@
 # Check of the Lean statements and of the text about them
 
-Made on 30 December 2026 (UTC) by a fresh AI reader (Claude, a separate agent with no part in writing the Lean files or the text). The reader compared the statements of the Lean theorems with the paper, and the draft text about Lean with both. It ran no build and did not audit the formal proofs; the Lean kernel checks those. The reports are given as returned, except that local folder names are removed. In them "R" is the draft of the README section, and "the drafts" are the texts added in version 1.1.0.
+Verdict: no must-fix finding remains after three rounds.
+
+Made on 30 December 2026 (UTC) by a fresh AI reader (Claude, a separate agent with no part in writing the Lean files or the text). The reader compared the statements of the Lean theorems behind the coverage table with the paper, and the draft text about Lean with both. It ran no build and did not audit the formal proofs; the Lean kernel checks those. The reports are given as returned, except that local folder names are removed. In them "R" is the draft of the README section, and "the drafts" are the texts added in version 1.1.0, and `paper.txt` is a plain-text copy of the paper that is not in the repository.
 
 ## First report
 
@@ -92,3 +94,7 @@ This holds only once that review is filed. When I did the first review, audit/re
 - All four findings marked MUST-FIX and all nine marked MINOR in the first report were addressed. For Lemma 34 the text differs from the reader's proposal, and the second report confirms it.
 - `least_failure`, `Line.exterior_cell` and `Line.exterior_free` were added to the list of audited declarations, which now has 64 entries.
 - The condition named in the second report was restored in the reader's wording. This file is the review that report asks to be filed.
+
+## Third round, on the release records
+
+The same reader then checked the records of version 1.1.0 that mention Lean, and the paper's sections on formal verification, the role of AI and the release history. It reported no must-fix finding and four minor ones. Three were applied: in the search record and the release record, outside Lean projects are said to report proofs, because we did not build them; the release history says that version 1.0.0 contains every theorem and written proof; and this file and the review record say which Lean statements were compared. The fourth is about a passage that is not part of this version yet.

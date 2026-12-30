@@ -23,7 +23,7 @@ The same reader compared the abstract, the introduction and the README at commit
 
 ## Check of the Lean statements
 
-A fresh AI reader, 30 December 2026 (UTC), compared the statements of the Lean theorems, and the text about Lean in version 1.1.0, with the paper: [reports and what was done](lean-prose-check.md). It found no Lean statement that disagrees with the paper beyond the differences the README lists. Its findings, all on the wording of the text, were addressed. It did not audit the formal proofs; the Lean kernel checks those.
+A fresh AI reader, 30 December 2026 (UTC), compared the statements of the Lean theorems behind the coverage table, and the text about Lean in version 1.1.0, with the paper: [reports and what was done](lean-prose-check.md). It found no Lean statement that disagrees with the paper beyond the differences the README lists. Its findings, all on the wording of the text, were addressed. It did not audit the formal proofs; the Lean kernel checks those.
 
 ## Reading of each section
 
