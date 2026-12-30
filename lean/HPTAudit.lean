@@ -28,3 +28,5 @@ import HPT
 #print axioms HPT.exterior_lift
 #print axioms HPT.Line.binary_line
 #print axioms HPT.suzuki_type
+#print axioms HPT.no_odd_normal
+#print axioms HPT.Satisfies.iff

@@ -208,8 +208,8 @@ theorem CyclicSylow2.oddCore_map (N : Subgroup G) [N.Normal] (h : CyclicSylow2 N
     exact ⟨k, _, hk, rfl⟩
 
 /-- A nontrivial solvable quotient gives a normal subgroup of prime index. -/
-theorem exists_prime_index (N : Subgroup G) [N.Normal] (hN : N ≠ ⊤) [Group.IsSolvable (G ⧸ N)] :
-    ∃ M : Subgroup G, M.Normal ∧ M.index.Prime := by
+theorem exists_prime_index_le (N : Subgroup G) [N.Normal] (hN : N ≠ ⊤) [Group.IsSolvable (G ⧸ N)] :
+    ∃ M : Subgroup G, M.Normal ∧ M.index.Prime ∧ N ≤ M := by
   have : Nontrivial (G ⧸ N) := QuotientGroup.nontrivial_iff.2 hN
   have hlt : commutator (G ⧸ N) < ⊤ :=
     Group.IsSolvable.commutator_lt_top_of_nontrivial _
@@ -225,8 +225,15 @@ theorem exists_prime_index (N : Subgroup G) [N.Normal] (hN : N ≠ ⊤) [Group.I
   have hp : M.index.Prime := by
     rw [Subgroup.index_eq_card]
     exact Group.is_simple_iff_prime_card.1 hs
-  refine ⟨M.comap (QuotientGroup.mk' N), inferInstance, ?_⟩
-  rwa [Subgroup.index_comap_of_surjective _ (QuotientGroup.mk'_surjective N)]
+  refine ⟨M.comap (QuotientGroup.mk' N), inferInstance, ?_, fun x hx => ?_⟩
+  · rwa [Subgroup.index_comap_of_surjective _ (QuotientGroup.mk'_surjective N)]
+  · rw [Subgroup.mem_comap, show QuotientGroup.mk' N x = 1 from (QuotientGroup.eq_one_iff x).2 hx]
+    exact M.one_mem
+
+theorem exists_prime_index (N : Subgroup G) [N.Normal] (hN : N ≠ ⊤) [Group.IsSolvable (G ⧸ N)] :
+    ∃ M : Subgroup G, M.Normal ∧ M.index.Prime :=
+  let ⟨M, h1, h2, _⟩ := exists_prime_index_le N hN
+  ⟨M, h1, h2⟩
 
 end
 
