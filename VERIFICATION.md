@@ -31,4 +31,4 @@ The programs check that lists have the stated properties. They do not check the 
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`, and it loads `glyphtounicode.tex` if present. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `bcd8b435627fe43d5cff64e66c3ae42b735e724e67b1e1f1366f952aaac7b0c6`
+SHA-256 of `paper/main.pdf`: `4b88a950fa289e2a4678fa596f74e0dbe2128fa06da04a9a6e5cb461423a5c20`

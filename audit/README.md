@@ -17,6 +17,10 @@ The verdict is INCOMPLETE. The reader found no gap, no counterexample and no cir
 
 Since that commit the statements and proofs are unchanged. The changes are openings of sections, the section on the computations, the abstract, parts of the introduction, and citations.
 
+## Check of the public claims
+
+The same reader compared the abstract, the introduction and the README at commit 7e37ce4 with the theorems: [report](reviews/claims-check.md). It asked for missing conditions in the description of the matching step and of Nelson's reduction, and for a more exact description of a least counterexample and of Corollary 2. All were added. Codex, which wrote the proofs, asked for two further changes of wording, also made. The final wording of these sentences was checked by Claude, not by the reader.
+
 ## Reading of each section
 
 Claude, 30 December 2026 (UTC), read every section line by line as it was finished and rederived its steps: [report](reviews/section-reading.md). It found one slip, without effect on the result, which was corrected. This is a check by a participant in the release, not a cold review.
