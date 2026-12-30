@@ -4,6 +4,7 @@ module
 public import HPT.Template
 public import HPT.Latin
 public import HPT.SylowTwo
+public import HPT.Exterior
 
 /-! # Double cosets of a group of dihedral type (Section 4.3)
 
@@ -36,13 +37,15 @@ theorem fills_iUnion {P : Type} {I : Type u} [Finite I] {X : I → Set G}
   obtain rfl := hX x e' e h5 he
   rw [hu s' ⟨h1, h2, h4⟩]
 
-/-- **Filling from a quotient map.** Give each element of `X` a class in a group `R`, compatibly with
-inversion. If the classes prescribed by any three labels in `R` can be filled on a triangle, a design
-over `R` gives a filling of `X`. -/
-theorem fills_of_quotient {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G → R)
-    (hinv : ∀ q ∈ X, q⁻¹ ∈ X ∧ ρ q⁻¹ = (ρ q)⁻¹)
-    (hf : ∀ w : Fin 3 → R, ∃ (ι : Type u) (_ : Finite ι) (a : Fin 3 → ι → G),
-      (∀ i, Set.BijOn (a i) Set.univ {q | q ∈ X ∧ ρ q = w i * (w (i + 1))⁻¹}) ∧
+/-- **Filling from a class map that may depend on the direction.** On the ordered pair `ij` the element
+`q` of `X` has class `ρ i j q` in a group `R`, compatibly with inversion. If the classes prescribed by any
+three labels in `R` can be filled on a triangle, a design over `R` gives a filling of `X`. -/
+theorem fills_of_directed {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : Fin v → Fin v → G → R)
+    (hinv : ∀ i j, i ≠ j → ∀ q ∈ X, q⁻¹ ∈ X ∧ ρ j i q⁻¹ = (ρ i j q)⁻¹)
+    (hf : ∀ p : Fin 3 → Fin v, StrictMono p → ∀ w : Fin 3 → R,
+      ∃ (ι : Type u) (_ : Finite ι) (a : Fin 3 → ι → G),
+        (∀ i, Set.BijOn (a i) Set.univ
+          {q | q ∈ X ∧ ρ (p i) (p (i + 1)) q = w i * (w (i + 1))⁻¹}) ∧
         ∀ r, a 0 r * a 1 r * a 2 r = 1) (h : F v R) : Fills (Fin v) X := by
   obtain ⟨κ, hκ, S, l, h3, hd⟩ := h
   have h3' : ∀ r, (S r).card = 3 := h3
@@ -53,16 +56,19 @@ theorem fills_of_quotient {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G �
       rw [Finset.range_orderEmbOfFin]
       exact hi
     exact h1
-  choose ι hι a ha hprod using fun r => hf fun k => l r (p r k)
+  choose ι hι a ha hprod using fun r =>
+    hf (p r) ((S r).orderEmbOfFin (h3' r)).strictMono fun k => l r (p r k)
+  have hne : ∀ k : Fin 3, k ≠ k + 1 := by decide
   choose g hg using fun r => triangle_labels (hp r) (a r) (hprod r)
   have hg' : ∀ r s k, g r s (p r (k + 1)) * (g r s (p r k))⁻¹ = (a r k s)⁻¹ := by
     intro r s k
     rw [← hg, mul_inv_rev, inv_inv]
-  have hin : ∀ r s k, a r k s ∈ X ∧ ρ (a r k s) = l r (p r k) * (l r (p r (k + 1)))⁻¹ :=
+  have hin : ∀ r s k, a r k s ∈ X ∧
+      ρ (p r k) (p r (k + 1)) (a r k s) = l r (p r k) * (l r (p r (k + 1)))⁻¹ :=
     fun r s k => (ha r k).mapsTo (Set.mem_univ s)
   have hstep : ∀ k k' : Fin 3, k ≠ k' → k' = k + 1 ∨ k = k' + 1 := by decide
   have hkey : ∀ r s i j, i ≠ j → i ∈ S r → j ∈ S r → g r s i * (g r s j)⁻¹ ∈ X ∧
-      ρ (g r s i * (g r s j)⁻¹) = l r i * (l r j)⁻¹ := by
+      ρ i j (g r s i * (g r s j)⁻¹) = l r i * (l r j)⁻¹ := by
     intro r s i j hij hi hj
     obtain ⟨k, rfl⟩ := hpS r i hi
     obtain ⟨k', rfl⟩ := hpS r j hj
@@ -70,13 +76,13 @@ theorem fills_of_quotient {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G �
     · rw [hg]
       exact hin r s k
     · rw [hg']
-      obtain ⟨h1, h2⟩ := hinv _ (hin r s k').1
+      obtain ⟨h1, h2⟩ := hinv _ _ ((hp r).ne (hne k')) _ (hin r s k').1
       refine ⟨h1, ?_⟩
       rw [h2, (hin r s k').2, mul_inv_rev, inv_inv]
   refine ⟨Σ r, ι r, inferInstance, fun s => S s.1, fun s => g s.1 s.2, fun s => h3' s.1,
     fun i j hij s hi hj => (hkey s.1 s.2 i j hij hi hj).1, fun i j hij x hx =>
       card_one_of_existsUnique ?_⟩
-  obtain ⟨r, ⟨hi, hj, hr⟩, hu⟩ := existsUnique_of_card_one (hd i j hij (ρ x))
+  obtain ⟨r, ⟨hi, hj, hr⟩, hu⟩ := existsUnique_of_card_one (hd i j hij (ρ i j x))
   have hs : ∃ s, g r s i * (g r s j)⁻¹ = x ∧ ∀ s', g r s' i * (g r s' j)⁻¹ = x → s' = s := by
     obtain ⟨k, rfl⟩ := hpS r i hi
     obtain ⟨k', rfl⟩ := hpS r j hj
@@ -85,9 +91,9 @@ theorem fills_of_quotient {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G �
       refine ⟨s, by rw [hg, hs], fun s' h => ?_⟩
       rw [hg] at h
       exact (ha r k).injOn (Set.mem_univ _) (Set.mem_univ _) (h.trans hs.symm)
-    · obtain ⟨h1, h2⟩ := hinv x hx
+    · obtain ⟨h1, h2⟩ := hinv _ _ hij x hx
       obtain ⟨s, -, hs⟩ := (ha r k').surjOn (⟨h1, by rw [h2, ← hr, mul_inv_rev, inv_inv]⟩ :
-        x⁻¹ ∈ {q | q ∈ X ∧ ρ q = l r (p r k') * (l r (p r (k' + 1)))⁻¹})
+        x⁻¹ ∈ {q | q ∈ X ∧ ρ (p r k') (p r (k' + 1)) q = l r (p r k') * (l r (p r (k' + 1)))⁻¹})
       refine ⟨s, by rw [hg', hs, inv_inv], fun s' h => ?_⟩
       rw [hg', inv_eq_iff_eq_inv] at h
       exact (ha r k').injOn (Set.mem_univ _) (Set.mem_univ _) (h.trans hs.symm)
@@ -99,6 +105,95 @@ theorem fills_of_quotient {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G �
   rw [h4] at h5
   obtain rfl := hu r' ⟨h1, h2, h5.symm⟩
   rw [hsu s' h4]
+
+/-- **Filling from a quotient map.** Give each element of `X` a class in a group `R`, compatibly with
+inversion. If the classes prescribed by any three labels in `R` can be filled on a triangle, a design
+over `R` gives a filling of `X`. -/
+theorem fills_of_quotient {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G → R)
+    (hinv : ∀ q ∈ X, q⁻¹ ∈ X ∧ ρ q⁻¹ = (ρ q)⁻¹)
+    (hf : ∀ w : Fin 3 → R, ∃ (ι : Type u) (_ : Finite ι) (a : Fin 3 → ι → G),
+      (∀ i, Set.BijOn (a i) Set.univ {q | q ∈ X ∧ ρ q = w i * (w (i + 1))⁻¹}) ∧
+        ∀ r, a 0 r * a 1 r * a 2 r = 1) (h : F v R) : Fills (Fin v) X :=
+  fills_of_directed (fun _ _ => ρ) (fun _ _ _ => hinv) (fun _ _ => hf) h
+
+/-- **Cells indexed by a group.** Let `X` be closed under inversion and give each of its elements a class
+in a group `R`. If any two classes and the inverse of a third can be filled on a triangle, a design over
+`R` gives a filling of `X`. On each pair the class is read in the increasing direction. -/
+theorem fills_of_cells {v : ℕ} {R : Type u} [Group R] {X : Set G} (ρ : G → R)
+    (hinv : ∀ q ∈ X, q⁻¹ ∈ X) (hf : ∀ r₀ r₁ r₂ : R, ∃ (ι : Type u) (_ : Finite ι) (a : Fin 3 → ι → G),
+      Set.BijOn (a 0) Set.univ {q | q ∈ X ∧ ρ q = r₀} ∧
+      Set.BijOn (a 1) Set.univ {q | q ∈ X ∧ ρ q = r₁} ∧
+      Set.BijOn (a 2) Set.univ {q | q ∈ X ∧ ρ q⁻¹ = r₂} ∧ ∀ r, a 0 r * a 1 r * a 2 r = 1)
+    (h : F v R) : Fills (Fin v) X := by
+  refine fills_of_directed (fun i j q => if i < j then ρ q else (ρ q⁻¹)⁻¹)
+    (fun i j hij q hq => ⟨hinv q hq, ?_⟩) (fun p hp w => ?_) h
+  · rcases lt_or_gt_of_ne hij with h1 | h1
+    · simp only [h1, h1.not_gt, ite_true, ite_false, inv_inv]
+    · simp only [h1, h1.not_gt, ite_true, ite_false, inv_inv]
+  · obtain ⟨ι, hι, a, h0, h1, h2, hprod⟩ := hf (w 0 * (w 1)⁻¹) (w 1 * (w 2)⁻¹) (w 0 * (w 2)⁻¹)
+    refine ⟨ι, hι, a, fun i => ?_, hprod⟩
+    have three : i = 0 ∨ i = 1 ∨ i = 2 := by
+      revert i
+      decide
+    rcases three with rfl | rfl | rfl
+    · have h3 : p 0 < p (0 + 1) := hp (by decide)
+      simp only [h3, ite_true]
+      exact h0
+    · have h3 : p 1 < p (1 + 1) := hp (by decide)
+      simp only [h3, ite_true]
+      exact h1
+    · have h3 : ¬ p 2 < p (2 + 1) := (hp (show (2 + 1 : Fin 3) < 2 by decide)).not_gt
+      simp only [h3, ite_false]
+      have h4 : {q | q ∈ X ∧ (ρ q⁻¹)⁻¹ = w 2 * (w (2 + 1))⁻¹} =
+          {q | q ∈ X ∧ ρ q⁻¹ = w 0 * (w 2)⁻¹} := by
+        ext q
+        refine and_congr_right' ?_
+        rw [inv_eq_iff_eq_inv, mul_inv_rev, inv_inv]
+        exact Iff.rfl
+      rw [h4]
+      exact h2
+
+/-- **Groups of rank one type.** Let the double cosets `U x U` outside `B` be free and be the fibers of a
+map `ρ` onto a group `R`, and let any three of them have a seed. Then a design over `R` fills the
+complement of `B`. -/
+theorem rank_one_fills [Finite G] {v : ℕ} {R : Type u} [Group R] {U B : Subgroup G} (ρ : G → R)
+    (hcell : ∀ x ∉ B, ∀ g, g ∈ cell U U x ↔ g ∉ B ∧ ρ g = ρ x) (hfree : ∀ x ∉ B, FreeCell U U x)
+    (hsurj : ∀ r, ∃ x ∉ B, ρ x = r) (hseed : ∀ x ∉ B, ∀ y ∉ B, ∀ z ∉ B,
+      ∃ x' ∈ cell U U x, ∃ y' ∈ cell U U y, (x' * y')⁻¹ ∈ cell U U z) (h : F v R) :
+    Fills (Fin v) ((B : Set G)ᶜ) := by
+  have hinv : ∀ g, g ∉ B → g⁻¹ ∉ B := fun g hg h' => hg (B.inv_mem_iff.1 h')
+  refine fills_of_cells ρ hinv (fun r₀ r₁ r₂ => ?_) h
+  obtain ⟨x, hx, rfl⟩ := hsurj r₀
+  obtain ⟨y, hy, rfl⟩ := hsurj r₁
+  obtain ⟨z, hz, rfl⟩ := hsurj r₂
+  have hz' := hinv z hz
+  obtain ⟨x', hx', y', hy', hxy⟩ := hseed x hx y hy z⁻¹ hz'
+  have hfil := latin_filling U U U rfl rfl ((hfree x hx).of_mem hx') ((hfree y hy).of_mem hy')
+    ((hfree _ hz').of_mem hxy) (mul_inv_cancel (x' * y'))
+  rw [cell_eq_of_mem hx', cell_eq_of_mem hy', cell_eq_of_mem hxy] at hfil
+  obtain ⟨ι, a, b, c, ha, hb, hc, habc⟩ := hfil
+  have hset : ∀ x ∉ B, {q | q ∈ ((B : Set G)ᶜ) ∧ ρ q = ρ x} = cell U U x := fun x hx =>
+    Set.ext fun g => ((hcell x hx g).symm)
+  have h3 : {q | q ∈ ((B : Set G)ᶜ) ∧ ρ q⁻¹ = ρ z} = cell U U z⁻¹ := by
+    ext g
+    constructor
+    · rintro ⟨h1, h2⟩
+      obtain ⟨u, hu, w, hw, e⟩ := (hcell z hz g⁻¹).2 ⟨hinv g h1, h2⟩
+      refine ⟨w⁻¹, U.inv_mem hw, u⁻¹, U.inv_mem hu, ?_⟩
+      rw [← inv_inv g, e]
+      group
+    · rintro ⟨u, hu, w, hw, rfl⟩
+      have h1 : (u * z⁻¹ * w)⁻¹ ∈ cell U U z :=
+        ⟨w⁻¹, U.inv_mem hw, u⁻¹, U.inv_mem hu, by group⟩
+      obtain ⟨h2, h4⟩ := (hcell z hz _).1 h1
+      exact ⟨fun h5 => h2 (B.inv_mem h5), h4⟩
+  refine ⟨ι, Finite.of_injective a (Set.injOn_univ.1 ha.injOn), ![a, b, c], ?_, ?_, ?_, habc⟩
+  · rw [hset x hx]
+    exact ha
+  · rw [hset y hy]
+    exact hb
+  · rw [h3]
+    exact hc
 
 /-- The rows of one triangle of double cosets. The element `g` has order three, `ρ` is the class map,
 and the two ends of a quotient are determined by it once the coset of the first end is fixed. -/

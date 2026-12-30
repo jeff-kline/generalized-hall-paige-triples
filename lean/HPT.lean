@@ -32,3 +32,6 @@ public import HPT.BinaryLine
 public import HPT.Sector
 public import HPT.DihedralLine
 public import HPT.Suzuki
+public import HPT.SplitLine
+public import HPT.ProjectiveLine
+public import HPT.Unitary

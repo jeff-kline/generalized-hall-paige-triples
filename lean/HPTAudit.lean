@@ -41,3 +41,7 @@ import HPT
 #print axioms HPT.suzuki_fillings
 #print axioms HPT.prime_to_three_satisfies
 #print axioms HPT.suzuki_class_satisfies
+#print axioms HPT.Line.split_line_satisfies
+#print axioms HPT.Line.projective_line_satisfies
+#print axioms HPT.Unitary.unitary_satisfies
+#print axioms HPT.rank_one_fills
