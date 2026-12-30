@@ -1,4 +1,5 @@
-.PHONY: paper verify
+.PHONY: paper verify checks
+PY ?= python3
 PDFLATEX ?= pdflatex
 SHA256 ?= $(if $(shell command -v sha256sum),sha256sum,shasum -a 256)
 export TEXINPUTS = paper/:
@@ -12,5 +13,8 @@ paper:
 	@grep -Ei 'undefined|overfull|rerun (to|latex)|label\(s\) may have changed|please \(re\)run' build/main.log; test $$? -eq 1
 	cp build/main.pdf paper/main.pdf
 
-verify: MANIFEST.sha256
+checks:
+	@for f in quotients types templates roles small middle; do echo "== $$f"; $(PY) -I verification/check_$$f.py || exit 1; done
+
+verify: checks MANIFEST.sha256
 	$(SHA256) -c MANIFEST.sha256

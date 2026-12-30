@@ -11,4 +11,16 @@
 
 Closest recent papers, none on four or more points as far as their abstracts say: arXiv:2612.44549 (dense complete mappings), arXiv:2610.21600 (simultaneous complete mappings), arXiv:2512.08830 (R-harmonious groups).
 
-Still to do: papers citing Nelson (2019) and Abel and coauthors (2009, 2012, 2013, 2017); MathSciNet and zbMATH, which were not searched; theses.
+Second round, same day: papers that cite the earlier results, from OpenAlex. Titles were read.
+
+| Cited paper | Citing papers listed | Result |
+|---|---|---|
+| Nelson, 2019 | 0 | none |
+| Abel, Combe, Price and Palmer, 2009 | 11 | the later papers by the same authors, a survey of transversals, and papers on codes and block designs; no title treats nonsolvable groups except Nelson's |
+| Abel, Combe, Nelson and Palmer, 2011 (2-groups) | 8 | none on nonsolvable groups except Nelson's |
+| Abel, Combe, Nelson and Palmer, 2013 (supersolvable) | 2 | the 2017 paper and Nelson's |
+| Abel, Combe, Nelson and Palmer, 2017 (two primes) | 2 | Nelson's, and a 2024 paper on orthogonal orthomorphisms of nilpotent groups |
+
+The 2011 paper states the conjecture as its Conjecture 7 and describes it as a generalization of the Hall-Paige conjecture.
+
+Not searched: MathSciNet and zbMATH. OpenAlex can miss citations.

@@ -42,7 +42,7 @@ In general, let $G$ be a finite group and let $v$ and $t$ be positive integers. 
 
 On three points with $t=1$, writing the three quotients of a triple as $x$, $f(x)$ and $xf(x)$ turns a design into a complete mapping of $G$: a permutation $f$ of $G$ for which $x\mapsto xf(x)$ is also a permutation. Hall and Paige \cite{hp} proved in 1955 that a complete mapping can exist only if the Sylow $2$-subgroups of $G$ are trivial or noncyclic, and conjectured the converse. Wilcox \cite{wilcox} reduced the conjecture to the $26$ sporadic simple groups and the Tits group. Evans \cite{evansadm} and Bray completed the proof, and Bray and coauthors \cite{bray} recorded the last case.
 
-For four or more points, Abel, Combe, Price and Palmer \cite{abel} conjectured in 2009 that the necessary conditions are again sufficient, and Abel, Combe, Nelson and Palmer \cite[Conjecture 13]{odd} called this a generalized Hall--Paige conjecture. We use Nelson's formulation \cite[Theorem 10 and Definition 12]{nelson}, which covers every multiplicity.
+For four or more points, Abel, Combe, Price and Palmer \cite{abel} conjectured in 2009 that the necessary conditions are again sufficient, and Abel, Combe, Nelson and Palmer described the conjecture as a generalization of the Hall--Paige conjecture \cite[Conjecture 7]{twogroups} and later named it the generalized Hall--Paige conjecture \cite[Conjecture 13]{odd}. We use Nelson's formulation \cite[Theorem 10 and Definition 12]{nelson}, which covers every multiplicity.
 
 \begin{theorem}\label{main}
 Let $G$ be a finite group of order $n$ with no sporadic simple group among its composition factors, and let $v\ge4$ and $t\ge1$ be integers. A design on $v$ points over $G$ of multiplicity $t$ exists if and only if
@@ -56,7 +56,7 @@ Let $G$ be a finite group of order $n$ with no sporadic simple group among its c
 The conditions are necessary for every finite group. The content of the theorem is that they suffice. By the classification of finite simple groups, its hypothesis says that every composition factor of $G$ is cyclic of prime order, alternating, a simple group of Lie type or the Tits group. The factors may occur any number of times and in any mixture, and nothing is assumed about how $G$ acts on them. The theorem says nothing about a group with a sporadic composition factor. We do not claim that the conjecture fails for such a group, or that it would follow for all of them from a check of the $26$ sporadic groups.
 
 \subsection*{Earlier work, and what remains}
-For four or more points the conjecture was known for several families of groups. Ge, Greig, Seberry and Seberry \cite{ge} completed the case of abelian groups, after work of several authors. Abel, Combe, Nelson and Palmer settled groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite{nelson} developed induction theorems for these designs and used them to settle further groups, among them the nonsolvable groups $A_5$, $C_2\times A_5$ and $S_5$. Theorem~\ref{main} covers all solvable groups. We found no earlier result for an infinite family of nonsolvable groups in the sources we searched, apart from the asymptotic theorem described next.
+For four or more points the conjecture was known for several families of groups. Ge, Greig, Seberry and Seberry \cite{ge} completed the case of abelian groups, after work of several authors. Abel, Combe, Nelson and Palmer settled nilpotent groups of even order \cite{twogroups}, groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite{nelson} developed induction theorems for these designs and used them to settle further groups, among them the nonsolvable groups $A_5$, $C_2\times A_5$ and $S_5$. Theorem~\ref{main} covers all solvable groups. We found no earlier result for an infinite family of nonsolvable groups in the sources we searched, apart from the asymptotic theorem described next.
 
 Kline \cite{large} proved the conjecture for all sufficiently large groups, sporadic factors included, but with no explicit bound. That theorem leaves at most finitely many triples $(n,v,t)$ undecided, and it cannot list them. Theorem~\ref{main} has no size condition but restricts the composition factors. The two proofs have little in common: the first is probabilistic, the second uses the subgroup structure of the simple groups. Together they give the following.
 
@@ -83,6 +83,9 @@ It remains to treat each simple group $S$, first alone and then inside such a pr
 \bibitem{abel} R. J. R. Abel, D. Combe, G. Price and W. D. Palmer,
 \emph{Existence of generalized Bhaskar Rao designs with block size 3},
 \href{https://doi.org/10.1016/j.disc.2008.12.003}{Discrete Mathematics \textbf{309} (2009), 4069--4078}.
+\bibitem{twogroups} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{GBRDs with block size three over 2-groups, semi-dihedral groups and nilpotent groups},
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v18i1p32}{Electronic Journal of Combinatorics \textbf{18} (2011), P32}.
 \bibitem{odd} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
 \emph{GBRDs with block size 3 over odd order groups and groups of orders divisible by 2 but not 4},
 \href{https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p123.pdf}{Australasian Journal of Combinatorics \textbf{52} (2012), 123--132}.
