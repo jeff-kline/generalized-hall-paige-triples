@@ -7,3 +7,6 @@ public import HPT.Matching
 public import HPT.Preimage
 public import HPT.Composition
 public import HPT.FourPoints
+public import HPT.Parity
+public import HPT.DoubleLift
+public import HPT.SixPoints

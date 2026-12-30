@@ -10,3 +10,6 @@ import HPT
 #print axioms HPT.card_cell_twist
 #print axioms HPT.normal_composition
 #print axioms HPT.central_lift_four
+#print axioms HPT.parity_graph
+#print axioms HPT.double_lift
+#print axioms HPT.central_lift_six
