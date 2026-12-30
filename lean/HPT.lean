@@ -22,3 +22,5 @@ public import HPT.RankOne
 public import HPT.FreeCells
 public import HPT.FreeFour
 public import HPT.FreeSix
+public import HPT.Exterior
+public import HPT.Binary

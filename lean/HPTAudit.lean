@@ -25,3 +25,6 @@ import HPT
 #print axioms HPT.cells_lift
 #print axioms HPT.free_four
 #print axioms HPT.free_six
+#print axioms HPT.exterior_lift
+#print axioms HPT.Line.binary_line
+#print axioms HPT.suzuki_type
