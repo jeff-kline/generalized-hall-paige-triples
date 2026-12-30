@@ -4,7 +4,18 @@ All reviews listed here were made by AI systems. No independent human expert has
 
 ## Cold reading of the whole paper
 
-COLDPENDING
+One fresh Codex reader, 30 December 2026 (UTC), with no part in finding or checking the proof, read the whole paper in order at commit 39c0711: [report](reviews/cold-reading.md). The reader first examined the statement alone ([initial report](reviews/cold-reading-initial.md)). The report was condensed by the Codex session that wrote the proofs.
+
+The verdict is INCOMPLETE. The reader found no gap, no counterexample and no circular step, and gives a table of the groups used in each induction step with the results that cover them. The verdict is not a full verification because the reader did not run the programs and could not consult every cited book.
+
+| Finding | What was done |
+|---|---|
+| `check_alternating.py` did not require all the expected lists to be present | it now requires the seven blocks and their numbers of lists |
+| `check_templates.py` would have accepted a missing design in two lists | it now requires two designs in each |
+| `check_types.py` allowed more choices than the text of Lemma 31 describes | it now makes exactly the stated choice, and all 29 fields pass |
+| two conventions for complete mappings | the introduction now uses the form used in Section 2 |
+
+Since that commit the statements and proofs are unchanged. The changes are openings of sections, the section on the computations, the abstract, parts of the introduction, and citations.
 
 ## Reading of each section
 

@@ -23,6 +23,6 @@ Claude and Codex, 30 December 2026 (UTC). "Read" means that the passage itself w
 | The large Ree groups | Tits 1983 | not opened; the facts used are standard and also covered by the entries from Carter and from Gorenstein, Lyons and Solomon |
 | Character sums | Lidl and Niederreiter, Theorem 5.41 | through arXiv:1902.04736 |
 | Generation by two elements | Burness, Theorem 2.1 | read |
-| Simple groups of order prime to three | Toborg and Waldecker | the statement was read in the abstract; it is the title of the paper |
+| Simple groups of order prime to three | Toborg and Waldecker, Theorem 3.1 | read by the cold reader, authors' copy |
 
 Kunyavskii's list of multipliers (arXiv:0712.4069) prints $q-1$ where the twisted types need $q+1$. We do not cite it.
