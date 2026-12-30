@@ -63,3 +63,6 @@ import HPT
 #print axioms HPT.Linear.gl_quotient
 #print axioms HPT.Linear.central_quotient_satisfies
 #print axioms HPT.Linear.projective_special_linear
+#print axioms HPT.least_failure
+#print axioms HPT.Line.exterior_cell
+#print axioms HPT.Line.exterior_free

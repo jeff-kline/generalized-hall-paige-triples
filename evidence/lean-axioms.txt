@@ -59,3 +59,6 @@
 'HPT.Linear.gl_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HPT.Linear.central_quotient_satisfies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HPT.Linear.projective_special_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPT.least_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPT.Line.exterior_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPT.Line.exterior_free' depends on axioms: [propext, Classical.choice, Quot.sound]
