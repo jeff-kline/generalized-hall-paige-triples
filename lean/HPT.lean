@@ -35,4 +35,6 @@ public import HPT.Suzuki
 public import HPT.SplitLine
 public import HPT.ProjectiveLine
 public import HPT.Unitary
+public import HPT.Thirds
+public import HPT.ManyFactors
 public import HPT.Structure

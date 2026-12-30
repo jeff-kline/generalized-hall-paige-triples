@@ -48,3 +48,5 @@ import HPT
 #print axioms HPT.power_of_simple
 #print axioms HPT.shape_of_least_failure
 #print axioms HPT.exists_least_failure
+#print axioms HPT.lift_by_thirds
+#print axioms HPT.many_factors
