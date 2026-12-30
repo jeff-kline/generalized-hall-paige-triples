@@ -1,0 +1,12 @@
+-- SPDX-License-Identifier: GPL-3.0-only
+import HPT
+
+-- One #print axioms line for each main theorem and for selected helpers.
+#print axioms HPT.exists_common_transversal
+#print axioms HPT.card_cell
+#print axioms HPT.local_matching
+#print axioms HPT.preimage_matching
+#print axioms HPT.twisted_transport
+#print axioms HPT.card_cell_twist
+#print axioms HPT.normal_composition
+#print axioms HPT.central_lift_four
