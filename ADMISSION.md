@@ -20,6 +20,7 @@
 - The Zenodo file `jeff-kline/generalized-hall-paige-triples-v1.1.0.zip` (8053957 bytes, MD5 0cab6dbb47726e2243668cb255f71b11, SHA-256 90f0ef533e9042544c7b3361660343d34dc25f10dc6b25d2d1a88105b32b22d1) is byte-identical to the GitHub `zipball/v1.1.0`.
 - The ten programs, the manifest check (101 files) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. The Lean files were not rebuilt from the archive; the two GitHub runs built the same files.
 - Site entry: [updated for version 1.1.0](https://jeff-kline.github.io/#project-generalized-hall-paige-triples) on 30 December 2026 (UTC), site commit f5fad51, with the author's approval.
+- Hexagon deposit: [hexagon:2612.12306v1](https://hexagonmath.org/abs/2612.12306), submitted by the author on 30 December 2026 at 13:51 UTC and published at 14:08 UTC, CC BY 4.0, subject math.CO with cross-list math.GR, MSC 05B05, 20D06, 20D60. Hexagon compiled it from the nine `.tex` files in `paper/` at commit 3a02ab0, unchanged. Hexagon's source download is byte-identical to the upload, and its text is identical to the living PDF apart from Hexagon's identifier stamp. Version 1.0.0 was not deposited.
 
 ## Version 1.0.0
 
