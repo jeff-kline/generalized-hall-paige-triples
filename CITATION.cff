@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this work using the version information below."
+title: "The generalized Hall–Paige conjecture for groups without sporadic composition factors"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/jeff-kline/generalized-hall-paige-triples"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - generalized Bhaskar Rao designs
+  - Hall-Paige conjecture
+  - complete mappings
+  - finite simple groups
+  - double cosets
