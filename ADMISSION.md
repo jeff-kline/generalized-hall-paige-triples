@@ -19,6 +19,7 @@
 - Zenodo record 25794205: version DOI [10.5281/zenodo.25794205](https://doi.org/10.5281/zenodo.25794205), registered 13:30 UTC, all versions [10.5281/zenodo.25775824](https://doi.org/10.5281/zenodo.25775824). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match, and both DOIs lead to this record.
 - The Zenodo file `jeff-kline/generalized-hall-paige-triples-v1.1.0.zip` (8053957 bytes, MD5 0cab6dbb47726e2243668cb255f71b11, SHA-256 90f0ef533e9042544c7b3361660343d34dc25f10dc6b25d2d1a88105b32b22d1) is byte-identical to the GitHub `zipball/v1.1.0`.
 - The ten programs, the manifest check (101 files) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. The Lean files were not rebuilt from the archive; the two GitHub runs built the same files.
+- Site entry: [updated for version 1.1.0](https://jeff-kline.github.io/#project-generalized-hall-paige-triples) on 30 December 2026 (UTC), site commit f5fad51, with the author's approval.
 
 ## Version 1.0.0
 
