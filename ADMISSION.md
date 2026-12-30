@@ -12,6 +12,6 @@
 
 **Obstacle and reach.** The conjecture was posed in 2009 by Abel, Combe, Price and Palmer; exact results for nonsolvable groups were limited to a few small groups and what known lifting theorems give from them. The obstacle is that a design must respect the way a group permutes and twists several copies of a simple group. The method of Section 3 handles this without assuming that extensions split. Its second use here is Corollary 2, which confines all possible failures of the conjecture to finitely many cases with a sporadic composition factor.
 
-**Prose.** The author has not yet approved the title, the abstract, the introduction or the README.
+**Prose.** On 30 December 2026 (UTC) the author approved the title, the abstract, the introduction and the README as they stand at commit 56ef682. The dated entry is kept with the release workspace.
 
-The archive route is the Zenodo GitHub integration. The repository is private.
+The archive route is the Zenodo GitHub integration. The author approved making the repository public on 30 December 2026 (UTC), before any tag.
