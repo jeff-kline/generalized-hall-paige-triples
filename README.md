@@ -12,7 +12,7 @@ A smallest counterexample would have four, five, six or eight points. Its group 
 
 ## What is new
 
-Before this work the conjecture for four or more points was known for all abelian, supersolvable and odd-order groups, for groups of order $2^a3^b$, for solvable groups of order prime to three, and for a few nonsolvable groups, among them $A_5$ and $S_5$. It was also known for all sufficiently large groups, with no explicit bound.
+Before this work the conjecture for four or more points was known for all abelian, supersolvable and odd-order groups, for groups of order $2^a3^b$, for solvable groups of order prime to three, and for a few nonsolvable groups, among them $A_5$ and $S_5$, with what lifting theorems give from these, such as the direct powers of $A_5$. It was also known for all sufficiently large groups, with no explicit bound.
 
 - **The conjecture without a size condition (Theorem 1, principal result).** Let $G$ be a finite group of order $n$ with no sporadic composition factor, and let $v\ge4$ and $t\ge1$. A design exists if and only if $nt$ is even or $v$ is odd; $3$ divides $nt$ or $v\not\equiv2$ modulo $3$; and, when $n\equiv2$ modulo $4$, $t$ is even or $v\equiv0,1$ modulo $4$. Nothing is assumed about how the composition factors are put together.
 - **Finitely many open cases (Corollary 2).** Together with the theorem for large groups, at most finitely many cases $(G,v,t)$ can fail, and in each of them $G$ has a sporadic composition factor.
