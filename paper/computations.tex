@@ -1,0 +1,52 @@
+\section{The computations}\label{cmp:section}
+
+Some steps of the proof are finite checks that are too long to do by
+hand. Table~\ref{cmp:table} lists them. The programs are in the directory
+\texttt{verification} of the repository that accompanies this paper. They
+use only the standard library of Python, they do no random search, and
+the command \texttt{make checks} runs all of them in about two minutes on
+a laptop.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Used in & What is checked & Program\\
+\midrule
+Lemma~\ref{red:oddprime} & designs over groups of order $3$, $5$ and $7$ & \texttt{check\_quotients}\\
+Lemma~\ref{kit:schedule} & roles, bits and multipliers & \texttt{check\_roles}\\
+Lemmas~\ref{r1:eleven}, \ref{r1:odd}, \ref{r1:signed} & torus types for the finite ranges of $q$ & \texttt{check\_types}\\
+Lemmas~\ref{r1:odd}, \ref{r1:three} & templates on five and eight points & \texttt{check\_templates}\\
+Lemmas~\ref{r1:directed}, \ref{cl:offdiag}, Prop.~\ref{r1:ree} & two schedules, $21$ rows, one trade & \texttt{check\_small}\\
+Lemma~\ref{alt:lists} & cell lists on $4$ to $9$ letters & \texttt{check\_alternating}\\
+Lemma~\ref{alt:lists} & cell lists on $10$ to $13$ letters & \texttt{check\_middle}\\
+Lemma~\ref{alt:bridge} & matchings for $14$, $15$ and $16$ letters & \texttt{check\_alternating}\\
+Lemma~\ref{exc:roots} & orbits and reflecting roots & \texttt{check\_roots}\\
+Proposition~\ref{exc:high} & Weyl words, forms and colors for $F_4$ & \texttt{check\_f4}\\
+Propositions~\ref{exc:hex}, \ref{exc:tits} & words and intersections in rank two & \texttt{check\_rank\_two}\\
+\bottomrule
+\end{tabular}
+\caption{The finite checks and the steps that use them.}\label{cmp:table}
+\end{table}
+
+The largest check is the one for thirteen letters. It reads a file of
+$448960$ double cosets, which stand for $2945626560$ permutations, and
+confirms that each of the eight lists uses every double coset of its
+prescribed half once in each position. The search that found the lists is
+not part of the proof. The programs decide from the definitions whether a
+list has the required property. For the torus types the program finds the
+triples itself and then checks them from the definition. The
+programs \texttt{check\_quotients}, \texttt{check\_roles},
+\texttt{check\_roots} and \texttt{check\_f4} read the printed tables from
+the source of this paper, so that they check what is printed.
+\texttt{check\_middle} was written together with the lists it checks. The
+other programs were written later from the statements in this paper.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature
+search and the exposition under the author's direction. Process-separated
+AI reviews checked the proofs and certificates; they are not independent
+expert peer review, and no independent human expert has examined the
+proofs. The release repository records the sources, the reviews and their
+dispositions.
+

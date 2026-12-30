@@ -29,11 +29,11 @@
 \end{center}
 \vspace{6pt}
 \begin{abstract}
-Take triples of points from a set of $v$ points, and label each point of a triple with an element of a finite group $G$. Labels $g_i$ and $g_j$ give the pair $i,j$ the quotient $g_ig_j^{-1}$. When can a collection of labelled triples give every pair of points every element of $G$ exactly $t$ times? On three points with $t=1$ this is the problem Hall and Paige posed in 1955, whose solution was completed in work of Wilcox, Evans and Bray. For four or more points, Abel, Combe, Price and Palmer conjectured that simple counting and parity conditions decide the answer. This is the generalized Hall--Paige conjecture.
+Take triples of points from a set of $v$ points, and label each point of a triple with an element of a finite group $G$. Labels $g_i$ and $g_j$ give the pair $i,j$ the quotient $g_ig_j^{-1}$. When can a collection of labelled triples give every pair of points every element of $G$ exactly $t$ times? On three points with $t=1$ this is the problem that Hall and Paige posed in 1955 and that Wilcox, Evans and Bray settled. For four or more points, Abel, Combe, Price and Palmer conjectured that simple counting and parity conditions decide the answer. This is the generalized Hall--Paige conjecture.
 
-We prove it for every finite group that has no sporadic simple group among its composition factors, for all $v\ge4$ and $t\ge1$, with repeated triples allowed. The class contains every solvable group, every symmetric and alternating group, every finite simple group of Lie type, the Tits group, and every group built from these by repeated extension. No group in it is excepted, however small. For $t=1$ the conditions are easy to read. Designs exist on four points exactly when $\abs G$ is even, on five when it is divisible by three, on six when it is divisible by four, and on eight when it is divisible by six. Together with the author's earlier theorem for large groups, this leaves at most finitely many open cases, all with a sporadic composition factor.
+We prove it for every finite group that has no sporadic simple group among its composition factors, for all $v\ge4$ and $t\ge1$, with repeated triples allowed. The class contains every solvable group, every symmetric and alternating group, every finite simple group of Lie type, the Tits group, and every group built from these by repeated extension. No group in it is excepted, however small. For $t=1$, designs exist on four points exactly when $\abs G$ is even, on five when it is divisible by three, on six when it is divisible by four, and on eight when it is divisible by six. Together with the author's earlier theorem for large groups, this leaves at most finitely many open cases, all with a sporadic composition factor.
 
-A smallest counterexample would have four, five, six or eight points, and its group would be built from at most five copies of one simple group. We rule it out by dividing the simple group into double cosets of a well-chosen subgroup and filling them with triples whose labels multiply to the identity. For some small groups the filling is found by computer, and the certificates and a program that checks them accompany the paper.
+A smallest counterexample would have four, five, six or eight points. Up to a small center and a quotient of order prime to three, its group would be a product of at most five copies of one simple group. We rule it out by dividing the simple group into double cosets of a well-chosen subgroup and filling them with triples whose quotients multiply to the identity. Some finite cases are checked by computer.
 \end{abstract}
 
 \section{Introduction}
@@ -80,6 +80,7 @@ It remains to treat each simple group $S$, first alone and then inside such a pr
 \input{classical}
 \input{exceptional}
 \input{assembly}
+\input{computations}
 
 \begin{thebibliography}{99}
 \bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541--549.
@@ -119,7 +120,7 @@ Numbering follows the \href{https://secure.maths.usyd.edu.au/u/pubs/publist/prep
 \bibitem{lidl} R. Lidl and H. Niederreiter, \emph{Finite Fields}, second edition, Encyclopedia of Mathematics and its Applications \textbf{20}, Cambridge University Press, 1997.
 \bibitem{baarnhielm} J. H. A. B\"a\"arnhielm, \emph{Algorithmic problems in twisted groups of Lie type}, \href{https://www.math.auckland.ac.nz/~henrik/doc/alg_twisted.pdf}{PhD thesis, Queen Mary, University of London}, 2007.
 \bibitem{white} D. L. White, \emph{Character degrees of extensions of} $\mathrm{PSL}_2(q)$ \emph{and} $\mathrm{SL}_2(q)$, \href{https://doi.org/10.1515/jgt-2012-0026}{Journal of Group Theory \textbf{16} (2013), 1--33}. Page references are to the \href{https://www.math.kent.edu/~white/papers/autpsl2.pdf}{preprint of July 2011}.
-\bibitem{aschbacher} M. Aschbacher, \emph{Finite Group Theory}, second edition, Cambridge Studies in Advanced Mathematics \textbf{10}, Cambridge University Press, 2000.
+\bibitem{taylor} D. E. Taylor, \href{https://www.maths.usyd.edu.au/u/don/papers/gcg.pdf}{\emph{The Geometry of the Classical Groups}}, Sigma Series in Pure Mathematics \textbf{9}, Heldermann Verlag, 1992.
 \bibitem{carter} R. W. Carter, \emph{Simple Groups of Lie Type}, Pure and Applied Mathematics \textbf{28}, John Wiley \& Sons, 1972.
 \bibitem{dignemichel} F. Digne and J. Michel, \emph{Representations of Finite Groups of Lie Type}, second edition, London Mathematical Society Student Texts \textbf{95}, Cambridge University Press, 2020.
 \bibitem{titsoctagon} J. Tits, \emph{Moufang octagons and the Ree groups of type} ${}^2F_4$, \href{https://doi.org/10.2307/2374268}{American Journal of Mathematics \textbf{105} (1983), 539--594}.
