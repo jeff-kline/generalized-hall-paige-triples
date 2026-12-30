@@ -71,9 +71,9 @@ theorem Satisfies.four (h : Satisfies G) (h2 : Even (Nat.card G)) : F 4 G :=
   h 4 1 le_rfl le_rfl ⟨Or.inl (h2.mul_right 1), Or.inr (by decide), fun _ => by simp⟩
 
 /-- A nontrivial normal subgroup of odd order contains a nontrivial normal subgroup of the whole
-group that is abelian, and all of exponent three if its index is prime to three. -/
-theorem exists_elementary (h3 : 3 ∣ Nat.card G) (N : Subgroup G) (hN : N.Normal) (hb : N ≠ ⊥)
-    (hsol : Group.IsSolvable N) (hq : ∀ M : Subgroup G, M.Normal → M ≤ N → M ≠ ⊥ → ¬ 3 ∣ M.index) :
+group that is abelian of exponent three, if every such subgroup has order divisible by three. -/
+theorem exists_elementary (N : Subgroup G) (hN : N.Normal) (hb : N ≠ ⊥)
+    (hsol : Group.IsSolvable N) (hq : ∀ M : Subgroup G, M.Normal → M ≤ N → M ≠ ⊥ → 3 ∣ Nat.card M) :
     ∃ A : Subgroup G, A.Normal ∧ A ≤ N ∧ A ≠ ⊥ ∧ (∀ a ∈ A, ∀ b ∈ A, a * b = b * a) ∧
       ∀ a ∈ A, a ^ 3 = 1 := by
   have hex : ∃ n, ∃ A : Subgroup G, (A.Normal ∧ A ≤ N ∧ A ≠ ⊥) ∧ Nat.card A = n :=
@@ -115,11 +115,7 @@ theorem exists_elementary (h3 : 3 ∣ Nat.card G) (N : Subgroup G) (hN : N.Norma
   have hE : E.Normal := ⟨fun a ha g => ⟨hA.conj_mem a ha.1 g, by rw [conj_pow, ha.2]; group⟩⟩
   have hEb : E ≠ ⊥ := by
     have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-    have h3A : 3 ∣ Nat.card A := by
-      have h := A.card_mul_index
-      rw [← h] at h3
-      exact (Nat.prime_three.dvd_mul.1 h3).resolve_right (hq A hA hAN hAb)
-    obtain ⟨a, ha⟩ := exists_prime_orderOf_dvd_card' 3 h3A
+    obtain ⟨a, ha⟩ := exists_prime_orderOf_dvd_card' 3 (hq A hA hAN hAb)
     intro h
     have h1 : (a : G) ∈ E := ⟨a.2, by
       have := pow_orderOf_eq_one a
@@ -213,15 +209,17 @@ satisfy the conjecture, while its proper quotients and proper normal subgroups d
 its four- and six-point designs. Then `G` has no nontrivial normal subgroup of odd order, its Sylow
 2-subgroups are not cyclic, and `F_5(G)` or `F_8(G)` fails.
 
-Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `hFT` the odd order theorem, `h23` the
+Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `hFT` the odd order theorem for
+normal subgroups of `G`, `h23` the
 known case of groups of order `2 ^ a * 3 ^ b`, and `h4568` the reduction to `v = 4, 5, 6, 8`. -/
 theorem no_odd_normal
     (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
-    (hFT : ∀ (H : Type u) [Group H] [Finite H], Odd (Nat.card H) → Group.IsSolvable H)
     (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
     (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
       F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
-    (G : Type u) [Group G] [Finite G] (h3 : 3 ∣ Nat.card G) (h46 : FourSix G)
+    (G : Type u) [Group G] [Finite G]
+    (hFT : ∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → Group.IsSolvable N)
+    (h3 : 3 ∣ Nat.card G) (h46 : FourSix G)
     (hq : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊥ → Satisfies (G ⧸ N))
     (hn : ∀ N : Subgroup G, ∀ _ : N.Normal, N ≠ ⊤ → Satisfies N) (hG : ¬ Satisfies G) :
     (∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → N = ⊥) ∧ ¬ CyclicSylow2 G ∧
@@ -241,8 +239,12 @@ theorem no_odd_normal
   have hodd : ∀ N : Subgroup G, N.Normal → Odd (Nat.card N) → N = ⊥ := by
     intro N hN ho
     by_contra hb
-    obtain ⟨A, hA, hAN, hAb, hAc, hA3⟩ := exists_elementary h3 N hN hb (hFT N ho)
-      fun M hM hMN hMb => hstep M hM (ho.of_dvd_nat (Subgroup.card_dvd_of_le hMN)) hMb
+    obtain ⟨A, hA, hAN, hAb, hAc, hA3⟩ := exists_elementary N hN hb (hFT N hN ho)
+      fun M hM hMN hMb => by
+        have h := h3
+        rw [← M.card_mul_index] at h
+        exact (Nat.prime_three.dvd_mul.1 h).resolve_right
+          (hstep M hM (ho.of_dvd_nat (Subgroup.card_dvd_of_le hMN)) hMb)
     have hAo : Odd (Nat.card A) := ho.of_dvd_nat (Subgroup.card_dvd_of_le hAN)
     have hAi : ¬ 3 ∣ A.index := hstep A hA hAo hAb
     obtain ⟨d, hd⟩ : ∃ d, Nat.card A = 3 ^ d := by

@@ -30,3 +30,5 @@ import HPT
 #print axioms HPT.suzuki_type
 #print axioms HPT.no_odd_normal
 #print axioms HPT.Satisfies.iff
+#print axioms HPT.fourSix_of_solvable
+#print axioms HPT.solvable_satisfies

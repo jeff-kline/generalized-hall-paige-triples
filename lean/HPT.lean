@@ -25,3 +25,4 @@ public import HPT.FreeSix
 public import HPT.Exterior
 public import HPT.Binary
 public import HPT.OddNormal
+public import HPT.Solvable
