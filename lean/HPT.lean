@@ -10,3 +10,6 @@ public import HPT.FourPoints
 public import HPT.Parity
 public import HPT.DoubleLift
 public import HPT.SixPoints
+public import HPT.PrimeBlocks
+public import HPT.SylowTwo
+public import HPT.JointReduction

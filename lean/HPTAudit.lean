@@ -13,3 +13,5 @@ import HPT
 #print axioms HPT.parity_graph
 #print axioms HPT.double_lift
 #print axioms HPT.central_lift_six
+#print axioms HPT.prime_blocks
+#print axioms HPT.joint_reduction
