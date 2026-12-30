@@ -12,7 +12,7 @@
 |---|---|---|
 | P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 30 December 2026. It found no earlier Lean proof on four or more points. Public Lean projects report proofs of the Hall–Paige theorem and the odd order theorem, which this version assumes. The version makes no new claim of priority. |
 | A1 · Claims and evidence | PASS, AI-reviewed | A fresh AI reader compared the Lean statements behind the coverage table, and the text about Lean, with the paper: [reports and what was done](audit/lean-prose-check.md). Its findings were addressed. It did not audit the formal proofs; the Lean kernel checks those. Published theorems enter many of the formal results as assumptions, listed in the README. |
-| R1 · Reproduction and archive | PENDING | The Lean files build on the author's laptop with no warning, and the axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). The GitHub build has not run yet. The archive is checked after the tag. |
+| R1 · Reproduction and archive | PENDING the tag | GitHub run [52726501632](https://github.com/jeff-kline/generalized-hall-paige-triples/actions/runs/52726501632) on 44d4d48 passed, with no warning from Lean, and its axiom report equals [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `lean/` and `.github/` are the same in this version. The archive is checked after the tag. |
 
 ## Version 1.0.0
 
