@@ -35,3 +35,5 @@ import HPT
 #print axioms HPT.class_satisfies
 #print axioms HPT.fills_of_three_classes
 #print axioms HPT.Line.binary_line_satisfies
+#print axioms HPT.DihedralPair.sector_fills
+#print axioms HPT.Line.even_line_satisfies

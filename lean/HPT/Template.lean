@@ -62,30 +62,35 @@ def triUses {v : ℕ} (p : Fin 3 → Fin v) (c : Fin 3 → Fin 3) (i j : Fin v) 
 def fourUses {v : ℕ} (q : Fin 4 → Fin v) (d : Fin 3) (i j : Fin v) (e : Fin 3) : Bool :=
   decide (d = e ∧ (∃ a, q a = i) ∧ ∃ a, q a = j)
 
+/-- Label the points of a triangle so that its quotients are given elements with product one. -/
+theorem triangle_labels {v : ℕ} {p : Fin 3 → Fin v} (hp : Function.Injective p) {ι : Type u}
+    (a : Fin 3 → ι → G) (hprod : ∀ r, a 0 r * a 1 r * a 2 r = 1) :
+    ∃ g : ι → Fin v → G, ∀ s k, g s (p k) * (g s (p (k + 1)))⁻¹ = a k s := by
+  let l : ι → Fin 3 → G := fun s => ![1, (a 0 s)⁻¹, a 2 s]
+  have hg : ∀ s k, Function.extend p (l s) 1 (p k) = l s k := fun s k => hp.extend_apply _ _ _
+  refine ⟨fun s => Function.extend p (l s) 1, fun s k => ?_⟩
+  change Function.extend p (l s) 1 (p k) * (Function.extend p (l s) 1 (p (k + 1)))⁻¹ = _
+  rw [hg, hg]
+  have three : k = 0 ∨ k = 1 ∨ k = 2 := by
+    revert k
+    decide
+  rcases three with rfl | rfl | rfl
+  · change 1 * ((a 0 s)⁻¹)⁻¹ = _
+    group
+  · change (a 0 s)⁻¹ * (a 2 s)⁻¹ = _
+    rw [← mul_inv_rev, inv_eq_iff_mul_eq_one]
+    have h1 : a 2 s * (a 0 s * a 1 s) = 1 := mul_eq_one_comm.1 (hprod s)
+    rw [mul_assoc, h1]
+  · change a 2 s * (1 : G)⁻¹ = _
+    group
+
 theorem triangle_filled {v : ℕ} {X : Fin 3 → Set G} (hinv : ∀ e, ∀ x ∈ X e, x⁻¹ ∈ X e)
     {p : Fin 3 → Fin v} (hp : Function.Injective p) (c : Fin 3 → Fin 3)
     (hf : ∃ (ι : Type u) (_ : Finite ι) (a : Fin 3 → ι → G),
       (∀ k, Set.BijOn (a k) Set.univ (X (c k))) ∧ ∀ r, a 0 r * a 1 r * a 2 r = 1) :
     BlockFilled X fun i j e => triUses p c i j e = true := by
   obtain ⟨ι, hι, a, ha, hprod⟩ := hf
-  let l : ι → Fin 3 → G := fun s => ![1, (a 0 s)⁻¹, a 2 s]
-  let g : ι → Fin v → G := fun s => Function.extend p (l s) 1
-  have hg : ∀ s k, g s (p k) = l s k := fun s k => hp.extend_apply _ _ _
-  have hq : ∀ s k, g s (p k) * (g s (p (k + 1)))⁻¹ = a k s := by
-    intro s k
-    rw [hg, hg]
-    have three : k = 0 ∨ k = 1 ∨ k = 2 := by
-      revert k
-      decide
-    rcases three with rfl | rfl | rfl
-    · change 1 * ((a 0 s)⁻¹)⁻¹ = _
-      group
-    · change (a 0 s)⁻¹ * (a 2 s)⁻¹ = _
-      rw [← mul_inv_rev, inv_eq_iff_mul_eq_one]
-      have h1 : a 2 s * (a 0 s * a 1 s) = 1 := mul_eq_one_comm.1 (hprod s)
-      rw [mul_assoc, h1]
-    · change a 2 s * (1 : G)⁻¹ = _
-      group
+  obtain ⟨g, hq⟩ := triangle_labels hp a hprod
   have hq' : ∀ s k, g s (p (k + 1)) * (g s (p k))⁻¹ = (a k s)⁻¹ := by
     intro s k
     rw [← hq, mul_inv_rev, inv_inv]

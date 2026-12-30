@@ -196,28 +196,11 @@ theorem isSolvable_normalizer : Group.IsSolvable (Subgroup.normalizer (U k : Set
       linear_combination (b.1.1 0 0 * b.1.1 1 1) * da + db
   exact Group.isSolvable_of_subgroup_quotient U'
 
-/-- **An infinite family of simple groups.** Let `k` be a finite field of characteristic two whose
-order `q` is one more than a multiple of three, that is, a power of four. Then `SL₂(k)` satisfies the
-conjecture: for `v ≥ 4` and `t ≥ 1` a design exists exactly when the three conditions hold.
-
-Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `h23` the known case of groups of
-order `2 ^ a * 3 ^ b`, `h3'` the known case of solvable groups of order prime to three, and `h4568`
-the reduction to `v = 4, 5, 6, 8`. -/
-theorem binary_line_satisfies
-    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
-    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
-    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
-    (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
-      F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
-    [Finite k] [CharP k 2] (h3 : 3 ∣ Nat.card k - 1) : Satisfies SL₂ := by
+/-- The Sylow 2-subgroups of `SL₂(q)` and of the normalizer of `U`, for even `q > 2`, are not cyclic. -/
+theorem not_cyclicSylow2 [Finite k] [CharP k 2] (hk2 : 2 < Nat.card k) :
+    ¬ CyclicSylow2 SL₂ ∧ ¬ CyclicSylow2 (Subgroup.normalizer (U k : Set SL₂)) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   let B := Subgroup.normalizer (U k : Set SL₂)
-  have hk2 : 2 < Nat.card k := by
-    have h1 : 1 < Nat.card k := Finite.one_lt_card
-    obtain ⟨n, hn⟩ := h3
-    omega
-  -- the Sylow 2-subgroups are not cyclic
   have hU2 : ∀ g : U k, g ^ 2 = 1 := fun g => Subtype.ext (by
     change (g : SL₂) ^ 2 = 1
     rw [pow_two, eq_u g.2, u_mul, CharTwo.add_self_eq_zero, u_zero])
@@ -234,6 +217,30 @@ theorem binary_line_satisfies
   have hUB : U k ≤ B := Subgroup.le_normalizer
   have hcB : ¬ CyclicSylow2 B := fun h => hUn (h.isCyclic hUp (Subgroup.inclusion hUB)
     (Subgroup.inclusion_injective hUB))
+  exact ⟨hcG, hcB⟩
+
+/-- **`SL₂(q)` for `q` a power of four.** Let `k` be a finite field of characteristic two whose
+order `q` is one more than a multiple of three, that is, a power of four. Then `SL₂(k)` satisfies the
+conjecture: for `v ≥ 4` and `t ≥ 1` a design exists exactly when the three conditions hold.
+
+Quoted results, as hypotheses: `hHP` is the Hall--Paige theorem, `h23` the known case of groups of
+order `2 ^ a * 3 ^ b`, `h3'` the known case of solvable groups of order prime to three, and `h4568`
+the reduction to `v = 4, 5, 6, 8`. -/
+theorem binary_line_satisfies
+    (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)
+    (h23 : ∀ (H : Type u) [Group H] [Finite H], (∃ a b, Nat.card H = 2 ^ a * 3 ^ b) → Satisfies H)
+    (h3' : ∀ (H : Type u) [Group H] [Finite H], Group.IsSolvable H → ¬ 3 ∣ Nat.card H → Satisfies H)
+    (h4568 : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → 3 ∣ Nat.card H →
+      F 4 H → F 5 H → F 6 H → F 8 H → Satisfies H)
+    [Finite k] [CharP k 2] (h3 : 3 ∣ Nat.card k - 1) : Satisfies SL₂ := by
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  let B := Subgroup.normalizer (U k : Set SL₂)
+  have hk2 : 2 < Nat.card k := by
+    have h1 : 1 < Nat.card k := Finite.one_lt_card
+    obtain ⟨n, hn⟩ := h3
+    omega
+  obtain ⟨hcG, hcB⟩ := not_cyclicSylow2 (k := k) hk2
+  have hcB : ¬ CyclicSylow2 B := hcB
   -- an element of order three
   have hB3 : 3 ∣ Nat.card B := by
     obtain ⟨w, hw⟩ := exists_prime_orderOf_dvd_card' (G := kˣ) 3 (by rwa [Nat.card_units])

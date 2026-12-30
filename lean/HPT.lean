@@ -29,3 +29,5 @@ public import HPT.Solvable
 public import HPT.Classes
 public import HPT.Template
 public import HPT.BinaryLine
+public import HPT.Sector
+public import HPT.DihedralLine
