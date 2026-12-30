@@ -2,12 +2,13 @@
 module
 
 public import HPT.SplitLine
+public import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
 
 /-! # The simple groups `PSL₂(q)` for `q ≡ 1 (mod 12)`
 
 The projective form of the argument in `HPT.SplitLine`. For `q ≡ 1 (mod 24)` it proves the conjecture for
-these groups; for `q ≡ 13 (mod 24)` the six-point design is missing. The theorems quoted from the literature enter as
-explicit hypotheses. -/
+these groups; for `q ≡ 13 (mod 24)` the six-point design is missing. The theorems quoted from the
+literature enter as explicit hypotheses. -/
 
 @[expose] public section
 
@@ -260,8 +261,15 @@ theorem projective_line_values
     F_of_subgroup_of_fills _ b5 (projective_exterior_fills u5),
     F_of_subgroup_of_fills _ b8 (projective_exterior_fills u8)⟩
 
+/-- The groups `PSL₂(q)` are simple for `q ≡ 1 (mod 12)`, by the theorem in Mathlib. -/
+theorem projective_line_simple [Finite k] (hk : 12 ∣ Nat.card k - 1) : IsSimpleGroup (SL₂ ⧸ Z₂) := by
+  refine Matrix.ProjectiveSpecialLinearGroup.rank_two_simple ?_
+  have h1 : 1 < Nat.card k := Finite.one_lt_card
+  obtain ⟨m, hm⟩ := hk
+  omega
+
 /-- **The groups `PSL₂(q)`, `q ≡ 1 (mod 24)`,** satisfy the conjecture: for `v ≥ 4` and `t ≥ 1` a design
-exists exactly when the three conditions hold. These groups are simple, which is not proved here. The
+exists exactly when the three conditions hold. These groups are simple (`projective_line_simple`). The
 quoted results, as hypotheses, are those of `solvable_satisfies`. -/
 theorem projective_line_satisfies
     (hHP : ∀ (H : Type u) [Group H] [Finite H], ¬ CyclicSylow2 H → HasCompleteMapping H)

@@ -3,7 +3,7 @@ module
 
 public import HPT.SplitLine
 
-/-! # The unitary groups `SU₃(q)` for `q` prime to six (Section 4.12)
+/-! # The unitary groups `SU₃(q)` for `q` prime to six (Section 4.10)
 
 The groups are represented by matrices of determinant one that preserve the Hermitian form with matrix
 `antidiag(1, 1, 1)`. The theorems quoted from the literature enter as explicit hypotheses. -/
