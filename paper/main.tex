@@ -55,7 +55,22 @@ Let $G$ be a finite group of order $n$ with no sporadic simple group among its c
 
 The conditions are necessary for every finite group. The content of the theorem is that they suffice. By the classification of finite simple groups, its hypothesis says that every composition factor of $G$ is cyclic of prime order, alternating, a simple group of Lie type or the Tits group. The factors may occur any number of times and in any mixture, and nothing is assumed about how $G$ acts on them. The theorem says nothing about a group with a sporadic composition factor. We do not claim that the conjecture fails for such a group, or that it would follow for all of them from a check of the $26$ sporadic groups.
 
-% PRIOR WORK AND PROOF OUTLINE: to be written once the technical sections are in place.
+\subsection*{Earlier work, and what remains}
+For four or more points the conjecture was known for several families of groups. Ge, Greig, Seberry and Seberry \cite{ge} completed the case of abelian groups, after work of several authors. Abel, Combe, Nelson and Palmer settled groups of odd order \cite{odd}, supersolvable groups and solvable groups of order prime to three \cite{supersolvable}, and groups of order $2^a3^b$ \cite{twothree}. Nelson \cite{nelson} developed induction theorems for these designs and used them to settle further groups, among them the nonsolvable groups $A_5$, $C_2\times A_5$ and $S_5$. Theorem~\ref{main} covers all solvable groups. We found no earlier result for an infinite family of nonsolvable groups in the sources we searched, apart from the asymptotic theorem described next.
+
+Kline \cite{large} proved the conjecture for all sufficiently large groups, sporadic factors included, but with no explicit bound. That theorem leaves at most finitely many triples $(n,v,t)$ undecided, and it cannot list them. Theorem~\ref{main} has no size condition but restricts the composition factors. The two proofs have little in common: the first is probabilistic, the second uses the subgroup structure of the simple groups. Together they give the following.
+
+\begin{corollary}\label{both}
+There are at most finitely many triples $(G,v,t)$, with $G$ a finite group up to isomorphism, $v\ge4$ and $t\ge1$, for which conditions 1--3 hold and no design exists. In each of them $G$ has a sporadic composition factor.
+\end{corollary}
+\begin{proof}
+By \cite[Theorem 1]{large} with blocks of size three, there are finitely many possible values of $(\abs G,v,t)$, and each order belongs to finitely many groups. Theorem~\ref{main} excludes every group without a sporadic composition factor.
+\end{proof}
+
+\subsection*{How the proof goes}
+Suppose the theorem fails, and take a counterexample of least order. If $G$ has a normal subgroup $N$ with a complete mapping, a design over $G/N$ lifts to one over $G$, because each of its triples can be filled over $N$. This and similar reductions leave very little. Known results reduce the number of points to four, five, six or eight with $t=1$. On four and six points a least counterexample must itself be simple. On five and eight points it has a normal subgroup which, modulo a central cyclic $2$-group, is a product of at most five copies of one simple group $S$, with a quotient of order prime to three.
+
+It remains to treat each simple group $S$, first alone and then inside such a product. Choose a subgroup $B$ of $S$ that is already understood, usually the stabilizer of a point, a subspace or a flag. Labels inside $B$ are handled by induction. The remaining labels fall into double cosets of a smaller subgroup $U$ of $B$. When three double cosets contain elements $x$, $y$ and $xy$, a matching argument of Wilcox \cite{wilcox} lists all their elements in triples with the same property. A design over a small auxiliary group then says which double cosets to place on which triangles. This follows Wilcox's treatment of three points. The new difficulties are that five and eight points need triples of double cosets in patterns that three points do not, and that the auxiliary design must respect the way $G$ permutes the copies of $S$ and acts on each one.
 
 % TECHNICAL SECTIONS (mathematics owner): reductions, toolkit, rankone, alternating, classical, exceptional, assembly.
 
@@ -70,6 +85,17 @@ The conditions are necessary for every finite group. The content of the theorem 
 \bibitem{odd} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
 \emph{GBRDs with block size 3 over odd order groups and groups of orders divisible by 2 but not 4},
 \href{https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p123.pdf}{Australasian Journal of Combinatorics \textbf{52} (2012), 123--132}.
+\bibitem{ge} G. Ge, M. Greig, J. Seberry and R. Seberry,
+\emph{Generalized Bhaskar Rao designs with block size 3 over finite abelian groups},
+\href{https://doi.org/10.1007/s00373-007-0728-x}{Graphs and Combinatorics \textbf{23} (2007), 271--290}.
+\bibitem{supersolvable} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{GBRDs over supersolvable groups and solvable groups of order prime to 3},
+\href{https://doi.org/10.1007/s10623-012-9646-x}{Designs, Codes and Cryptography \textbf{69} (2013), 189--201}.
+\bibitem{twothree} R. J. R. Abel, D. Combe, A. M. Nelson and W. D. Palmer,
+\emph{Block designs signed over groups of order $2^n3^m$},
+\href{https://doi.org/10.1016/j.disc.2017.07.023}{Discrete Mathematics \textbf{340} (2017), 2925--2940}.
+\bibitem{large} J. Kline, \emph{The generalized Hall--Paige conjecture and Bhaskar Rao designs over large finite groups},
+version 1.1.0, \href{https://doi.org/10.5281/zenodo.25770756}{Zenodo, 2026}.
 \bibitem{nelson} A. M. Nelson, \emph{Induction theorems for generalized Bhaskar Rao designs},
 \href{https://doi.org/10.1016/j.disc.2018.11.003}{Discrete Mathematics \textbf{342} (2019), 697--714}.
 Numbering follows the \href{https://secure.maths.usyd.edu.au/u/pubs/publist/preprints/2018/nelson-10.pdf}{2018 preprint}.
