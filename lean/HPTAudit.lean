@@ -19,3 +19,6 @@ import HPT
 #print axioms HPT.admissible_of_design
 #print axioms HPT.three_lists
 #print axioms HPT.hyperplane
+#print axioms HPT.latin_filling
+#print axioms HPT.Line.linear_filling
+#print axioms HPT.Line.linear_filling_projective

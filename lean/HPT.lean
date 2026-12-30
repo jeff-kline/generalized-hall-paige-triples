@@ -17,3 +17,5 @@ public import HPT.OddPrime
 public import HPT.Necessity
 public import HPT.ThreeLists
 public import HPT.Hyperplane
+public import HPT.Latin
+public import HPT.RankOne

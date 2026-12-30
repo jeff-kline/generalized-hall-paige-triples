@@ -175,32 +175,25 @@ theorem sum_four_ite (a b c d e : Prop) [Decidable a] [Decidable b] [Decidable c
   clear he h
   by_cases a <;> by_cases b <;> by_cases c <;> by_cases d <;> simp_all
 
-/-- **Lifting multiplicity two to one.** The rows `r` have three points `S r` and labels `g r` in
-`G`. The slots `a` list the pairs of points with a direction from `hd a` to `tl a`. For every slot
-`a` and every `q` in the quotient `Q`, exactly the two rows `r₁ a q` and `r₂ a q` have quotient `q`
-on `a`. If every function `φ` that is constant on the pairs `(a, q)` of each row satisfies the parity
-condition `h`, then the labels can be changed by powers of `s` to give a design over `G`. -/
-theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
-    (hπ : CentralQuotient s π) {P A : Type} [Fintype P] [DecidableEq P] [Fintype A]
-    (hd tl : A → P) (hne : ∀ a, hd a ≠ tl a)
-    (hslot : ∀ i j, i ≠ j → ∃ a, (hd a = i ∧ tl a = j) ∨ (hd a = j ∧ tl a = i))
+/-- **Solving for the changes at the vertices.** The rows `r` have three points `S r`, and `γ r a` is
+the cell of the row `r` on the slot `a`. Every slot and cell occurs in exactly two rows. If every
+function `φ` that is constant on the slots and cells of each row satisfies the parity condition `h`,
+there are bits at the vertices of the rows whose sum over the two occurrences is `1 + δ`. -/
+theorem exists_changes {C κ : Type u} [Fintype C] [Fintype κ] {P A : Type} [Fintype P]
+    [DecidableEq P] [Fintype A] (hd tl : A → P) (hne : ∀ a, hd a ≠ tl a)
     (hslot' : ∀ a a', (hd a = hd a' ∧ tl a = tl a') ∨ (hd a = tl a' ∧ tl a = hd a') → a = a')
-    {κ : Type u} [Finite κ] (S : κ → Finset P) (hS : ∀ r, (S r).card = 3) (g : κ → P → G)
-    (r₁ r₂ : A → Q → κ) (hr : ∀ a q, r₁ a q ≠ r₂ a q)
-    (hrow : ∀ a q r, (hd a ∈ S r ∧ tl a ∈ S r ∧ π (g r (hd a) * (g r (tl a))⁻¹) = q) ↔
-      (r = r₁ a q ∨ r = r₂ a q))
-    (h : ∀ φ : A → Q → ZMod 2,
+    (S : κ → Finset P) (hS : ∀ r, (S r).card = 3) (γ : κ → A → C)
+    (r₁ r₂ : A → C → κ) (hr : ∀ a q, r₁ a q ≠ r₂ a q)
+    (hrow : ∀ a q r, (hd a ∈ S r ∧ tl a ∈ S r ∧ γ r a = q) ↔ (r = r₁ a q ∨ r = r₂ a q))
+    (δ : A × C → ZMod 2)
+    (h : ∀ φ : A → C → ZMod 2,
       (∀ r a q a' q', (r = r₁ a q ∨ r = r₂ a q) → (r = r₁ a' q' ∨ r = r₂ a' q') →
-        φ a q = φ a' q') →
-      ∑ a, ∑ q, φ a q * (1 + bit (g (r₁ a q) (hd a) * (g (r₁ a q) (tl a))⁻¹)
-        (g (r₂ a q) (hd a) * (g (r₂ a q) (tl a))⁻¹)) = 0) :
-    HasDesign P G {3} 1 := by
+        φ a q = φ a' q') → ∑ a, ∑ q, φ a q * (1 + δ (a, q)) = 0) :
+    ∃ c : κ × P → ZMod 2, ∀ a q, c (r₁ a q, hd a) + c (r₁ a q, tl a) +
+      (c (r₂ a q, hd a) + c (r₂ a q, tl a)) = 1 + δ (a, q) := by
   classical
-  have := Fintype.ofFinite κ
-  let v : κ → A → G := fun r a => g r (hd a) * (g r (tl a))⁻¹
-  let δ : A × Q → ZMod 2 := fun e => bit (v (r₁ e.1 e.2) e.1) (v (r₂ e.1 e.2) e.1)
   -- the changes solve a linear system
-  let D : (κ × P → ZMod 2) →ₗ[ZMod 2] (A × Q → ZMod 2) :=
+  let D : (κ × P → ZMod 2) →ₗ[ZMod 2] (A × C → ZMod 2) :=
     { toFun := fun c e => c (r₁ e.1 e.2, hd e.1) + c (r₁ e.1 e.2, tl e.1) +
         (c (r₂ e.1 e.2, hd e.1) + c (r₂ e.1 e.2, tl e.1))
       map_add' := fun x y => by
@@ -214,13 +207,13 @@ theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
   have hsol : (fun e => 1 + δ e) ∈ LinearMap.range D := by
     by_contra hn
     obtain ⟨F, hF, hle⟩ := Submodule.exists_le_ker_of_notMem hn
-    let φ : A × Q → ZMod 2 := fun e => F (Pi.single e 1)
-    have hFφ : ∀ y : A × Q → ZMod 2, F y = ∑ e, φ e * y e := by
+    let φ : A × C → ZMod 2 := fun e => F (Pi.single e 1)
+    have hFφ : ∀ y : A × C → ZMod 2, F y = ∑ e, φ e * y e := by
       intro y
       conv_lhs => rw [← Finset.univ_sum_single y]
       rw [map_sum]
       refine Finset.sum_congr rfl fun v _ => ?_
-      have : (Pi.single v (y v) : A × Q → ZMod 2) = y v • Pi.single v 1 := by
+      have : (Pi.single v (y v) : A × C → ZMod 2) = y v • Pi.single v 1 := by
         rw [← Pi.single_smul, smul_eq_mul, mul_one]
       rw [this, map_smul, smul_eq_mul, mul_comm]
     apply hF
@@ -257,7 +250,7 @@ theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
         · rintro ⟨hrr, hpp⟩
           obtain ⟨m1, m2, m3⟩ := (hrow b t r).2 (hrr.imp Eq.symm Eq.symm)
           have key : ∀ c w y, ((hd c = p ∧ tl c = y) ∨ (hd c = y ∧ tl c = p)) →
-              π (g r (hd c) * (g r (tl c))⁻¹) = w →
+              γ r c = w →
               ((hd b = p ∧ tl b = y) ∨ (hd b = y ∧ tl b = p)) → b = c ∧ t = w := by
             intro c w y hc hw hb'
             have : b = c := by
@@ -285,7 +278,7 @@ theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
         (fun ⟨e, e'⟩ => hne b (e.trans e'.symm)) hiff
     simp only [hD, mul_ite, mul_one, mul_zero] at h0
     rw [← Finset.sum_filter] at h0
-    have hfil : (Finset.univ.filter fun e : A × Q => e = (a, q) ∨ e = (a', q')) =
+    have hfil : (Finset.univ.filter fun e : A × C => e = (a, q) ∨ e = (a', q')) =
         {(a, q), (a', q')} := by
       ext e
       simp
@@ -293,6 +286,33 @@ theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
     have : ∀ a b : ZMod 2, a + b = 0 → a = b := by decide
     exact this _ _ h0
   obtain ⟨c, hc⟩ := hsol
+  exact ⟨c, fun a q => congrFun hc (a, q)⟩
+
+/-- **Lifting multiplicity two to one.** The rows `r` have three points `S r` and labels `g r` in
+`G`. The slots `a` list the pairs of points with a direction from `hd a` to `tl a`. For every slot
+`a` and every `q` in the quotient `Q`, exactly the two rows `r₁ a q` and `r₂ a q` have quotient `q`
+on `a`. If every function `φ` that is constant on the pairs `(a, q)` of each row satisfies the parity
+condition `h`, then the labels can be changed by powers of `s` to give a design over `G`. -/
+theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
+    (hπ : CentralQuotient s π) {P A : Type} [Fintype P] [DecidableEq P] [Fintype A]
+    (hd tl : A → P) (hne : ∀ a, hd a ≠ tl a)
+    (hslot : ∀ i j, i ≠ j → ∃ a, (hd a = i ∧ tl a = j) ∨ (hd a = j ∧ tl a = i))
+    (hslot' : ∀ a a', (hd a = hd a' ∧ tl a = tl a') ∨ (hd a = tl a' ∧ tl a = hd a') → a = a')
+    {κ : Type u} [Finite κ] (S : κ → Finset P) (hS : ∀ r, (S r).card = 3) (g : κ → P → G)
+    (r₁ r₂ : A → Q → κ) (hr : ∀ a q, r₁ a q ≠ r₂ a q)
+    (hrow : ∀ a q r, (hd a ∈ S r ∧ tl a ∈ S r ∧ π (g r (hd a) * (g r (tl a))⁻¹) = q) ↔
+      (r = r₁ a q ∨ r = r₂ a q))
+    (h : ∀ φ : A → Q → ZMod 2,
+      (∀ r a q a' q', (r = r₁ a q ∨ r = r₂ a q) → (r = r₁ a' q' ∨ r = r₂ a' q') →
+        φ a q = φ a' q') →
+      ∑ a, ∑ q, φ a q * (1 + bit (g (r₁ a q) (hd a) * (g (r₁ a q) (tl a))⁻¹)
+        (g (r₂ a q) (hd a) * (g (r₂ a q) (tl a))⁻¹)) = 0) :
+    HasDesign P G {3} 1 := by
+  classical
+  have := Fintype.ofFinite κ
+  let v : κ → A → G := fun r a => g r (hd a) * (g r (tl a))⁻¹
+  let δ : A × Q → ZMod 2 := fun e => bit (v (r₁ e.1 e.2) e.1) (v (r₂ e.1 e.2) e.1)
+  obtain ⟨c, hc⟩ := exists_changes hd tl hne hslot' S hS (fun r a => π (v r a)) r₁ r₂ hr hrow δ h
   let g' : κ → P → G := fun r p => sg s (c (r, p)) * g r p
   let v' : κ → A → G := fun r a => g' r (hd a) * (g' r (tl a))⁻¹
   have hinv : ∀ a : ZMod 2, (sg s a)⁻¹ = sg s a := by
@@ -319,7 +339,7 @@ theorem double_lift {s : G} {Q : Type u} [Group Q] [Fintype Q] {π : G →* Q}
     have p1 : π (v' (r₁ a (π x)) a) = π x := (hπv _ _).trans m1.2.2
     have p2 : π (v' (r₂ a (π x)) a) = π x := (hπv _ _).trans m2.2.2
     have hneq : v' (r₁ a (π x)) a = s * v' (r₂ a (π x)) a := by
-      have e := congrFun hc (a, π x)
+      have e := hc a (π x)
       change c (r₁ a (π x), hd a) + c (r₁ a (π x), tl a) +
         (c (r₂ a (π x), hd a) + c (r₂ a (π x), tl a)) =
           1 + bit (v (r₁ a (π x)) a) (v (r₂ a (π x)) a) at e
