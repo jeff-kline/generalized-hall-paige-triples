@@ -43,3 +43,4 @@ public import HPT.Components
 public import HPT.Expand
 public import HPT.PlaneGL
 public import HPT.SpecialLinear
+public import HPT.CentralQuotient

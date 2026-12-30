@@ -58,10 +58,18 @@ theorem gl_inv_entry (g : GL₂) : (g⁻¹).1 1 0 * Matrix.GeneralLinearGroup.de
   rw [gl_det]
   linear_combination g.1 0 0 * e1 - g.1 1 0 * e0
 
-/-- **The elements moving a point.** The invertible two by two matrices with nonzero lower left entry
-have a filling on `v` points if the group `kˣ × kˣ` has a design of triples on `v` points. -/
-theorem gl_exterior_fills [Finite k] {v : ℕ} (h : F v (kˣ × kˣ)) :
-    Fills (Fin v) {g : GL₂ | g.1 1 0 ≠ 0} := by
+/-- The classes behind `gl_exterior_fills`: on every ordered pair the elements that move the point have
+classes in `kˣ × kˣ`, the classes prescribed by three labels can be filled, and a scalar matrix with
+eigenvalue `ζ` multiplies the class by `(ζ ^ 2, ζ)`. -/
+theorem gl_exterior_classes [Finite k] (v : ℕ) : ∃ ρ : Fin v → Fin v → GL₂ → kˣ × kˣ,
+    (∀ i j, i ≠ j → ∀ q ∈ {g : GL₂ | g.1 1 0 ≠ 0}, q⁻¹ ∈ {g : GL₂ | g.1 1 0 ≠ 0} ∧
+      ρ j i q⁻¹ = (ρ i j q)⁻¹) ∧
+    (∀ p : Fin 3 → Fin v, StrictMono p → ∀ w : Fin 3 → kˣ × kˣ,
+      ∃ (ι : Type u) (_ : Finite ι) (a : Fin 3 → ι → GL₂),
+        (∀ i, Set.BijOn (a i) Set.univ {q | q ∈ {g : GL₂ | g.1 1 0 ≠ 0} ∧
+          ρ (p i) (p (i + 1)) q = w i * (w (i + 1))⁻¹}) ∧ ∀ r, a 0 r * a 1 r * a 2 r = 1) ∧
+    ∀ i j (g s : GL₂) (ζ : kˣ), g.1 1 0 ≠ 0 → s.1 = (ζ : k) • (1 : Matrix (Fin 2) (Fin 2) k) →
+      ρ i j (g * s) = ρ i j g * (ζ * ζ, ζ) := by
   classical
   let dt : GL₂ → kˣ := fun g => Matrix.GeneralLinearGroup.det g
   let lo : GL₂ → kˣ := fun g => if hg : g.1 1 0 ≠ 0 then Units.mk0 _ hg else 1
@@ -75,12 +83,49 @@ theorem gl_exterior_fills [Finite k] {v : ℕ} (h : F v (kˣ × kˣ)) :
   have hli : ∀ g : GL₂, g.1 1 0 ≠ 0 → lo g⁻¹ * dt g = -lo g := fun g hg => Units.ext (by
     rw [Units.val_mul, Units.val_neg, hlo _ (hinv g hg), hlo g hg]
     exact gl_inv_entry g)
-  refine fills_of_directed (R := kˣ × kˣ)
-    (fun i j g => if i < j then (dt g, lo g) else ((dt g⁻¹, lo g⁻¹) : kˣ × kˣ)⁻¹)
-    (fun i j hij q hq => ⟨hinv q hq, ?_⟩) (fun p hp w => ?_) h
+  refine ⟨fun i j g => if i < j then (dt g, lo g) else ((dt g⁻¹, lo g⁻¹) : kˣ × kˣ)⁻¹,
+    fun i j hij q hq => ⟨hinv q hq, ?_⟩, fun p hp w => ?_, fun i j g s ζ hg hs => ?_⟩
   · rcases lt_or_gt_of_ne hij with h1 | h1
     · simp only [h1, h1.not_gt, ite_true, ite_false, inv_inv]
     · simp only [h1, h1.not_gt, ite_true, ite_false, inv_inv]
+  rotate_left
+  · -- scalar matrices
+    have h1 : (g * s).1 = (ζ : k) • g.1 := by
+      change g.1 * s.1 = _
+      rw [hs, Matrix.mul_smul, Matrix.mul_one]
+    have hgs : (g * s).1 1 0 ≠ 0 := by
+      rw [h1]
+      exact mul_ne_zero ζ.ne_zero hg
+    have hd : dt (g * s) = dt g * (ζ * ζ) := by
+      refine Units.ext ?_
+      rw [Units.val_mul, Units.val_mul]
+      simp only [dt]
+      rw [gl_det, gl_det, h1]
+      simp only [Matrix.smul_apply, smul_eq_mul]
+      ring
+    have hl : lo (g * s) = lo g * ζ := by
+      refine Units.ext ?_
+      rw [Units.val_mul, hlo _ hgs, hlo _ hg, h1]
+      exact mul_comm _ _
+    by_cases hij : i < j
+    · simp only [hij, ite_true]
+      exact Prod.ext hd hl
+    · simp only [hij, ite_false]
+      have e1 := hli g hg
+      have e2 := hli (g * s) hgs
+      rw [hd, hl] at e2
+      have e3 : lo (g * s)⁻¹ * ζ = lo g⁻¹ := by
+        refine mul_right_cancel (b := dt g * ζ) ?_
+        calc lo (g * s)⁻¹ * ζ * (dt g * ζ) = lo (g * s)⁻¹ * (dt g * (ζ * ζ)) := by
+              rw [mul_assoc, mul_left_comm ζ, ← mul_assoc]
+          _ = -(lo g * ζ) := e2
+          _ = lo g⁻¹ * (dt g * ζ) := by rw [← mul_assoc, e1, neg_mul]
+      refine Prod.ext ?_ ?_
+      · change (dt (g * s)⁻¹)⁻¹ = (dt g⁻¹)⁻¹ * (ζ * ζ)
+        rw [show dt (g * s)⁻¹ = (dt (g * s))⁻¹ from map_inv _ _, show dt g⁻¹ = (dt g)⁻¹ from map_inv _ _,
+          inv_inv, inv_inv, hd]
+      · change (lo (g * s)⁻¹)⁻¹ = (lo g⁻¹)⁻¹ * ζ
+        rw [← e3, mul_inv, inv_mul_cancel_right]
   -- the class is given by the determinant and the lower left entry
   have hcl : ∀ i : Fin 3, ∃ τ : kˣ, ∀ g : GL₂, (g.1 1 0 ≠ 0 ∧
       (if p i < p (i + 1) then (dt g, lo g) else ((dt g⁻¹, lo g⁻¹) : kˣ × kˣ)⁻¹) =
@@ -167,6 +212,13 @@ theorem gl_exterior_fills [Finite k] {v : ℕ} (h : F v (kˣ × kˣ)) :
           (dl (δ 2) * c (a 2 r) * (dl (δ 0))⁻¹) =
           dl (δ 0) * (c (a 0 r) * c (a 1 r) * c (a 2 r)) * (dl (δ 0))⁻¹ := by group
       _ = 1 := by rw [h1]; group
+
+/-- **The elements moving a point.** The invertible two by two matrices with nonzero lower left entry
+have a filling on `v` points if the group `kˣ × kˣ` has a design of triples on `v` points. -/
+theorem gl_exterior_fills [Finite k] {v : ℕ} (h : F v (kˣ × kˣ)) :
+    Fills (Fin v) {g : GL₂ | g.1 1 0 ≠ 0} := by
+  obtain ⟨ρ, h1, h2, -⟩ := gl_exterior_classes (k := k) v
+  exact fills_of_directed ρ h1 h2 h
 
 end HPT.Line
 
