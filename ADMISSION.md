@@ -1,8 +1,8 @@
 # Release record
 
-**Current verdict: ADMITTED for version 1.0.0**, 30 December 2026 (UTC). Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED.** Version 1.1.0, 30 December 2026 (UTC). Version 1.0.0 was admitted on the same day. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## Version 1.1.0 (release candidate)
+## Version 1.1.0
 
 30 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper and a section on them in the paper and in the README. No theorem or proof in the paper changed. The title is unchanged. In the abstract only the last sentence changed; it now mentions Lean.
 
@@ -12,7 +12,13 @@
 |---|---|---|
 | P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 30 December 2026. It found no earlier Lean proof on four or more points. Public Lean projects report proofs of the Hall–Paige theorem and the odd order theorem, which this version assumes. The version makes no new claim of priority. |
 | A1 · Claims and evidence | PASS, AI-reviewed | A fresh AI reader compared the Lean statements behind the coverage table, and the text about Lean, with the paper: [reports and what was done](audit/lean-prose-check.md). Its findings were addressed. It did not audit the formal proofs; the Lean kernel checks those. Published theorems enter many of the formal results as assumptions, listed in the README. |
-| R1 · Reproduction and archive | PENDING the tag | GitHub run [52726501632](https://github.com/jeff-kline/generalized-hall-paige-triples/actions/runs/52726501632) on 44d4d48 passed, with no warning from Lean, and its axiom report equals [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `lean/` and `.github/` are the same in this version. The archive is checked after the tag. |
+| R1 · Reproduction and archive | PASS | GitHub run [52726501632](https://github.com/jeff-kline/generalized-hall-paige-triples/actions/runs/52726501632) on 44d4d48 passed, with no warning from Lean, and its axiom report equals [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). `lean/` and `.github/` are the same in this version. Run [52727416372](https://github.com/jeff-kline/generalized-hall-paige-triples/actions/runs/52727416372) built the tagged commit on `main` before the tag and gave the same report. The tag, the archive and the DOI are recorded below. |
+
+**Publication.**
+- GitHub published v1.1.0 on 30 December 2026 at 13:30 UTC. The annotated tag `v1.1.0` (tag object 0d3aa45, tagger the author's GitHub noreply identity) points to commit fe1a446d44312fa6b359a2459c02968c135bb18c. [Release](https://github.com/jeff-kline/generalized-hall-paige-triples/releases/tag/v1.1.0)
+- Zenodo record 25794205: version DOI [10.5281/zenodo.25794205](https://doi.org/10.5281/zenodo.25794205), registered 13:30 UTC, all versions [10.5281/zenodo.25775824](https://doi.org/10.5281/zenodo.25775824). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match, and both DOIs lead to this record.
+- The Zenodo file `jeff-kline/generalized-hall-paige-triples-v1.1.0.zip` (8053957 bytes, MD5 0cab6dbb47726e2243668cb255f71b11, SHA-256 90f0ef533e9042544c7b3361660343d34dc25f10dc6b25d2d1a88105b32b22d1) is byte-identical to the GitHub `zipball/v1.1.0`.
+- The ten programs, the manifest check (101 files) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. The Lean files were not rebuilt from the archive; the two GitHub runs built the same files.
 
 ## Version 1.0.0
 
