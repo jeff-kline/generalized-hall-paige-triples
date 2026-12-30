@@ -147,6 +147,30 @@ def odd_torus(F, split):
     raise AssertionError(f"no partition found at q={F.q}")
 
 
+def extension(F):
+    """q = 5 or 11 mod 12, nonsplit: compatible triples x, -1-x, z covering D, where the
+    first two types have the same value of chi(x(1+x)) and the third has the opposite value."""
+    D, pairs, centre = pairs_and_centre(F)
+    k = F.q // 12
+    sign = lambda x: F.chi(F.mul(x, F.add(1, x)))
+    ok = lambda r, z: F.chi(disc(F, *r, z)) <= 0
+    plus = [r for r in pairs if sign(r[0]) == 1]
+    minus = [r for r in pairs if sign(r[0]) == -1]
+    a = k + (F.q % 12 == 11)
+    for shift in range(20):
+        P, M = plus[shift:] + plus[:shift], minus[shift:] + minus[:shift]
+        single = [z for r in P[:a] + M[:k] for z in r] + [centre]
+        one = match(P[a:], [z for z in single if sign(z) == -1], ok)
+        two = match(M[k:], [z for z in single if sign(z) == 1], ok)
+        if one is not None and two is not None:
+            triples = one + two
+            assert sorted(x for t in triples for x in t) == D
+            for x, y, z in triples:
+                assert ok((x, y), z) and sign(x) == sign(y) == -sign(z) != 0
+            return len(triples)
+    raise AssertionError(f"no partition found at q={F.q}")
+
+
 def primes(bound):
     return [p for p in range(2, bound) if all(p % d for d in range(2, int(p ** .5) + 1))]
 
@@ -160,3 +184,8 @@ if __name__ == "__main__":
         done = [(q, odd_torus(Field(q, 1), split)) for q in P if q % 12 == r and q > 7]
         done.append((cube ** 3, odd_torus(Field(cube, 3), split)))
         print(f"PASS q = {r} mod 12, 7 < q < 1800: {len(done)} fields, with {cube}^3 included")
+    for r, cube in ((5, 5), (11, None)):
+        done = [(q, extension(Field(q, 1))) for q in P if q % 12 == r and 5 < q < 1250]
+        if cube:
+            done.append((cube ** 3, extension(Field(cube, 3))))
+        print(f"PASS signed partition, q = {r} mod 12, 5 < q < 1250: {len(done)} fields")

@@ -1,0 +1,562 @@
+\section{Filling sets of quotients}\label{kit:section}
+
+A \emph{cell} will mean one part of a specified partition of the
+quotients on a pair. Most cells will be double cosets. Fixing the
+direction of the pair matters. Reading a cell backwards replaces
+the entire set by its inverse. We call three particular representatives
+on a triangle a \emph{seed} if their product in cyclic order is one.
+To fill three prescribed sets on a triangle is to produce a list of
+seeds exhausting each set once in its position.
+
+\subsection{Matching and changes at vertices}
+
+Changes $g_{ij}\mapsto p_i g_{ij}p_j^{-1}$ preserve the product
+condition. We shall use this both to change coordinates and to
+obtain many rows from a single seed. When a cell has unique coordinates
+$u_i g_{ij}u_j^{-1}$ for $u_i,u_j$ in two sets of the same size,
+one can vary the three vertex choices by a Latin square. Number the
+choices at each vertex modulo their common size and take the indices
+$(a,b,a+b)$ for all $a,b$. Every ordered pair of choices occurs once.
+
+\begin{lemma}[Local matching]\label{kit:matching}
+Let $H_1,H_2,H_3$ be subgroups of equal finite order in one group.
+Suppose
+\[
+ X=H_1xH_2,\quad Y=H_2yH_3,\quad Z=H_1xyH_3
+\]
+have equal cardinality. If $H_3$ has a complete mapping then
+$X,Y,Z^{-1}$ can be filled.
+\end{lemma}
+\begin{proof}
+We give the local version of the argument of Wilcox
+\cite[Proposition 14 and Corollary 15]{wilcox}. Two partitions of a
+finite set into parts of the same fixed size have a simultaneous
+transversal. The bipartite multigraph with one edge for each element
+is regular, so Hall's marriage theorem applies.
+
+Choose $h_i$ simultaneously representing the left cosets in $H_1$ of
+$H_1\cap xH_2x^{-1}$ and $H_1\cap xyH_3(xy)^{-1}$. Both indices
+are $|X|/|H_1|$. Choose $y_i$ simultaneously representing the two
+partitions of $Y$ into sets $H_2y_i$ and $y_iH_3$. Write
+$y_i=p_iyq_i$ with $p_i\in H_2,q_i\in H_3$ and put
+\[
+ x_i=h_ixp_i^{-1},\qquad z_i=x_iy_i=h_ixyq_i.
+\]
+Then $x_iH_2$ partition $X$ and $z_iH_3$ partition $Z$.
+Take bijective lists $a_j,b_j,c_j$ of $H_3$ with $a_jb_j=c_j$.
+Write $y_i a_j=d_{ij}y_{\pi_j(i)}$ with $d_{ij}\in H_2$.
+For fixed $j$, right multiplication permutes $H_2\backslash Y$,
+so $\pi_j$ is a permutation. For fixed $i$, equality of two
+$d_{ij}$ puts the two representatives on the right in the same
+left coset modulo $H_3$. They are equal, forcing equality of the
+indices $j$. Thus $d_{ij}$ runs through $H_2$. The identities
+\[
+ (x_i d_{ij})(y_{\pi_j(i)} b_j)=z_i c_j
+\]
+now give the required lists.
+\end{proof}
+
+\begin{lemma}[Passing to full preimages]\label{kit:preimage}
+For a surjection of finite groups, take the full preimages of three
+cells as in Lemma~\ref{kit:matching}. They have a filling if the
+full preimage of $H_3$ has a complete mapping. In particular this
+works when $H_3$ has noncyclic Sylow $2$-subgroups.
+\end{lemma}
+\begin{proof}
+Lift $x,y$ arbitrarily and use their product for the third representative.
+The double cosets of the full preimages are precisely the full preimages
+of the double cosets. All sizes acquire the same factor. A Sylow
+$2$-subgroup maps onto one in the image, so Hall--Paige gives the
+last assertion.
+\end{proof}
+
+\subsection{Four-element cells}
+
+Let $c$ be an involution, $V=\langle c\rangle$, and let $\Omega$
+be an inverse-closed collection of double cosets $VgV$ of size four.
+Use one reference $g$ per cell, taking inverse references on distinct
+inverse cells. Give $c^a g c^b$ bit $a+b$ modulo two. In a self-inverse
+cell $g^{-1}=c^i g c^j$ implies $i=j$ by inverting again and using
+uniqueness of coordinates. Thus inversion preserves bits.
+
+When each pair and cell occurs twice, join its rows by an edge.
+Suppose in each component the sum of the seed bits equals the edge
+count modulo two. Apply Lemma~\ref{red:parity} with the seed sum at
+each row. The desired changes in the three bits of a row have even
+sum, so are of the form $a_i+a_j$ at the three pairs. There are
+two complementary solutions for the three vertex bits. Applying
+both vertex changes by powers of $c$ gives precisely the two elements
+of the assigned bit on each pair. The adjoining row supplies the
+other two.
+
+\begin{lemma}\label{kit:free}
+Suppose there is one list of seeds exhausting $\Omega$ once per
+position at the level of cells. Then the union of its cells has
+a four-point filling. It also has a six-point filling if there are
+$a,b$ centralizing $c$, acting on the cells by right multiplication,
+such that every orbit of the group they induce has even size.
+\end{lemma}
+\begin{proof}
+At four use faces $123,124,134,234$. Copy the first list to the
+second face, keeping the two ends of $12$ fixed, and the third to
+the fourth keeping $34$ fixed. Every component contains the same
+number $r$ of rows on each face since all face adjacencies are
+matchings. It has $6r$ edges. The sums cancel on the copied rows.
+
+At six use the faces in Lemma~\ref{red:six}. Write the list in
+outgoing form $A_x,B_x$ with side $A_x^{-1}B_x$, where $x$ is the
+cell of $A_x$. Replace $B_x$ by $B_xa$ on face $I_4$ and $B_xb$
+on $I_0$. The second outgoing and side cells are both permuted.
+Copy the rows to $O_i$ with the interchange on $O_0$ as before.
+The component argument of Lemma~\ref{red:six} through
+$Sa=Sb=S$ applies to cells, with $f(x)$ the cell of $B_x$ and
+inversion the involution of the cell set. Thus each component has
+$r=|S|$ even rows over each face and $15r$ edges. The copied row
+sums cancel in that component, also at zero since inversion preserves
+bits and the indices on $O_0$ are exactly those on $I_0$. For the
+last assertion, the side cells on $I_0$ in the component are the
+inverses of the side cells of the rows on $O_0$ before the interchange.
+Equivalently, the indices on $O_0$ are determined by its spoke to
+$O_4$, which gives $f_0^{-1}(T_4)=S$ in the notation of the
+two-pentagon proof. The bit construction above completes both fillings.
+\end{proof}
+
+\subsection{Templates and restrictions to thirds}
+
+A template is a design whose rows specify sets of quotients to be
+filled. We specify the multiplicity whenever it exceeds one.
+At five points all ten triples use each pair three times. At eight
+take four-sets $X,Y$ with points $X_i,Y_i$, $1\le i\le4$.
+In addition to the two four-sets use $Y_iX_jX_k$ for distinct
+$i,j,k$ with $j<k$, and $X_jY_jY_i$ for $i\ne j$. Each internal
+pair occurs twice in triples and once in a four-set. A cross pair
+occurs $2+1$ times for different indices and $0+3$ times for equal
+indices. Thus one can assign three equal classes of cells once
+each per pair, using a common class on the four-sets, provided those
+four-set prescriptions have fillings and all assigned triples can
+be filled. Another multiplicity-three template at eight consists
+of the fourteen affine planes of $\F_2^3$. Each pair lies on three
+planes. In each application a four-set is filled on its own points.
+
+\begin{lemma}[Three occurrences]\label{kit:trit}
+Suppose each prescribed pair and cell has three occurrences. In a
+triangle with a seed let the shifts at its three vertices have
+coordinates in ternary vector spaces of the same dimension $a\ge2$.
+On each edge suppose the two endpoint coordinates are well defined
+on the cell and range independently and bijectively over the
+coordinate pairs after identifying each fiber to a point. At each
+end the coordinate as a function of the shift there must be invertible
+affine, with the two ends exchanged on reversal. Suppose for any
+three shifts the remaining fibers have a filling. Then each cell can
+be divided into thirds and one third filled at each occurrence.
+\end{lemma}
+\begin{proof}
+At each end of each pair and cell choose a nonzero linear form in
+the physical coordinates. Require the two forms pulled back to any
+one vertex of a row to have independent linear parts. Choose forms
+successively. Each has only three occurrences and at most one
+previously chosen neighbor per occurrence. Each constraint forbids
+one projective direction among $(3^a-1)/2\ge4$. The same argument
+allows a common form for a family of cells whenever the family has
+at most three distinct constraints after transport.
+
+Prescribe the sum of the two readings on an edge to be $0,1,2$
+in turn at its three occurrences. In a row the two readings at each
+vertex serve as its first two affine coordinates. On each edge vary
+one reading freely and solve for the other. Take all three free
+readings independently. On a fixed edge its four endpoint readings
+recover all three free choices, since the other two edges each meet
+it. Complete the remaining $a-2$ coordinates at each vertex by
+a Latin square. Every allowed pair of shifts is therefore seen once.
+Fill the remaining fibers.
+\end{proof}
+
+For example, if the shifts lie in $V$ and the coordinates in
+$V/N$ for $N\lhd V$, the two endpoint coordinates on $VgV$ are
+well defined if $V\cap gVg^{-1}$ and $V\cap g^{-1}Vg$ lie in $N$.
+Each fiber is then an $N$ double coset. Its size is
+$|N|^2/|V\cap gVg^{-1}|$, since the stabilizer of the two-sided
+action is already in $N\times N$. Equal sizes and a complete mapping
+of $N$ suffice by Lemma~\ref{kit:matching}.
+
+\subsection{Components and their transports}
+
+In applications of Proposition~\ref{red:residual} put $Z=Z(L)$,
+$\overline G=G/Z$ and $A=L/Z=S^d$. The following facts fix how
+we use these groups.
+
+\begin{lemma}\label{kit:components}
+The preimages in $L$ of the individual simple factors have commuting
+perfect derived groups generating $L$. The map
+\[
+ \overline G\longrightarrow K\times\operatorname{Aut}(A)
+\]
+given by projection and conjugation is injective. For a fixed image
+in $K$, the automorphism can be changed by arbitrary independent
+inner automorphisms of the components.
+\end{lemma}
+\begin{proof}
+If $B$ is one preimage, $B=B'Z$ since the factor is perfect.
+Thus $B'$ is perfect. Commutators between distinct preimages lie in
+$Z$ and are multiplicative in each variable, so vanish on the
+derived groups. Their product covers $A$ and hence equals $L$ by
+perfectness. The kernel of the two maps from $G$ lies in $L$ and
+maps to the center of $A$, which is trivial. Conversely $Z$ is in
+the kernel. Multiplication by elements of $A$ gives all the indicated
+changes.
+\end{proof}
+
+In particular a perfect lift of one factor has central kernel a
+quotient of its Schur multiplier. Each use of a bound on that kernel
+will specify the factor. To choose identifications of the components
+in a transitive orbit, transport one fixed identification along
+one chosen group element to each component. In these identifications
+every transport between components is represented by a stabilizer
+action on the first. Indeed compose it on the right with the chosen
+outward transport and on the left with the inverse transport at the
+destination. Thus a restriction on stabilizers can be imposed
+simultaneously on all transports. This argument does not choose a
+subgroup lifting $K$.
+
+When we restrict the permitted actions on chief factors, the
+restriction refers to the image of the stabilizer of an individual
+simple component, up to a change of identification. We use restrictions
+invariant under such changes and inherited by subgroups. Chief
+series give the same factors with their actions up to isomorphism
+by Jordan--Hölder with operators. A quotient can be treated using
+a series through the kernel. For a normal subgroup intersect a chief
+series with it. In a nonabelian chief factor the image is trivial or
+the entire factor by invariance under $G$. On refinement the latter
+splits into subproducts over orbits of components, since normal
+subgroups of a direct product of nonabelian simple groups are
+subproducts. The stabilizer actions restrict. This verifies the
+closure conditions for the reductions.
+
+\begin{lemma}[Orbit assembly]\label{kit:orbit}
+Let a group $D$ map onto $K$ acting on a finite set of types.
+A quotient $g$ on $ij$ acts from $j$ to $i$. It can carry a formal
+type at each end, say $J$ at $j$ and $I$ at $i$, with
+$I=\bar g J$, where $\bar g$ denotes its image in $K$.
+Assume reversal interchanges the types and inverts the quotient.
+Allow several formal copies of a quotient, each with specified
+types. Work on one orbit of size $m$ with base type $T$ and choose
+$p_I\in D$ taking $T$ to $I$. Suppose the formal copies in each
+sector have a disjoint description
+\[
+ g=p_I t_a y t_b^{-1}p_J^{-1},\qquad
+ 1\le a,b\le l,\quad y\in Y,\qquad \bar y\in K_T ,
+\]
+where $t_a$ map to the identity and reversal on the base set $Y$
+is inversion. The description is required to be bijective including
+the endpoint indices. Suppose a template on $R\times C_m\times C_l$
+is given, where $R$ indexes the sets to be filled in $Y$.
+Then for each physical pair and each fixed $R$ quotient, every
+ordered pair of orbit indices and every ordered pair of secondary
+indices occur together exactly the template multiplicity many times.
+A cyclic factor may be omitted if one uses independent Latin squares
+for those indices on every row instead.
+\end{lemma}
+\begin{proof}
+Number the indices by the corresponding cyclic group. On every
+template row take all common translates of its cyclic point labels
+in each group independently. A prescribed ordered pair determines
+the cyclic difference, and when that difference occurs precisely one
+common translate gives the prescribed pair. The same count follows
+for a Latin square from the bijection of each two projections.
+At a vertex use the same $p_I t_a$ on both incident edges. These
+factors cancel around the triangle. Thus any fillings in the base
+coordinates give fillings of the prescribed sectors upon restoring
+the vertex factors.
+\end{proof}
+
+In the geometric applications the type records a tuple of relative
+positions at the target. Lifts preserving the standard objects
+carry positions by the action of $K$. A quotient of target type $I$
+has source type $\bar g^{-1}I$, so removing $p_I,p_J$ reduces to the
+base sector. When a type also includes a choice of orientation of a
+diagram, use both formal copies before any division into parts.
+Carry the source orientation by the actual diagram action. To obtain
+a filling of the original set we must partition each physical cell
+among its copies in a single fixed direction on that pair. In
+particular, if there are two copies and a bit is used, the bit must
+be the same function on the underlying set for both copies. Retain
+the two complementary parts. With several such coordinates apply
+this rule independently. A division into parts must still admit a
+simultaneous filling on every row. Lemmas~\ref{kit:trit}
+and~\ref{kit:affine} give two ways to meet this last requirement.
+
+\begin{lemma}[Twisted transport]\label{kit:twist}
+In a finite group let $R$ normalize $V$ and let $s$ normalize $R$.
+Suppose the three cells
+\[
+ VsV,\quad VsV,\quad Vs^{-1}V
+\]
+have a seed. On a pair in increasing order replace the quotient
+$a\in R$ by the cell $VasV$. In the opposite direction use the
+inverse cell. Every triangle of a template over $R$ then has a seed
+in its three prescribed cells. These cells have equal sizes.
+\end{lemma}
+\begin{proof}
+Read the vertices in increasing order and return to the first. For
+the successive original quotients $a,b,c$ we have $abc=1$. The
+product of the three new indices is
+\[
+ (as)(bs)(s^{-1}c)=asa^{-1}.
+\]
+Write $d_1=s,d_2=s,d_3=s^{-1}$ and $e_1=as,e_2=bs,e_3=s^{-1}c$.
+Starting with $r_1=a$, solve $r_{i+1}=e_i^{-1}r_id_i$.
+Normalization of $R$ by $s$ puts each $r_i$ in $R$, and the product
+identity gives $r_4=r_1$. Changing the seed by these vertex factors
+therefore gives the required cells, since $R$ normalizes $V$.
+Each cell is a translate of $VsV$ or its inverse.
+\end{proof}
+
+We record how we check the cell indexing used with this lemma.
+Suppose in the normal subgroup $A$ one has a disjoint decomposition
+on a stratum
+\[
+ \coprod_{a,b,\,h\in H_0} t_a V h s V t_b^{-1},
+\]
+with independent left and right choices of transversals of a
+subgroup $H_1$ in $H$. Suppose $R$ maps onto $K_T$ with kernel
+$H_0$, preserves $H,H_1,V$ by conjugation, and $s\in A$ normalizes
+$R$. If the base sector above each $k\in K_T$ is this stratum
+times a lift $r\in R$ on the right, choose the right transversal
+before multiplication to be $r t_b r^{-1}$. Move $r$ through $V$
+and across $s$. Then $h s r s^{-1}$ ranges over the complete fiber
+of $k$ in $R$. This gives exactly the disjoint indexing by
+$t_a V r' s V t_b^{-1}$, $r'\in R$. No multiplicative choice of
+representatives is needed.
+
+\begin{lemma}[Odd shifts through a cyclic center]\label{kit:odd}
+In the preceding decomposition in $\overline G$, let $V\le A$
+have odd order and take $s\in A$. Lift $R$ to its full preimage
+in $G$, $V$ to the unique odd complement in its preimage in $L$,
+and $s,t_a$ to elements of $L$. The lifted decomposition enumerates
+the full preimage of the sector without repetition of cells.
+If the three cells of Lemma~\ref{kit:twist} have a seed downstairs,
+one can choose the lift of $s$ so they have a seed upstairs.
+\end{lemma}
+\begin{proof}
+The preimage of $V$ is a central extension by the $2$-group $Z$.
+It splits by Schur--Zassenhaus, and in the direct product the odd
+elements form the unique odd complement. Equivalently the product
+over coset representatives used in Lemma~\ref{red:oddnormal},
+now for the central subgroup $Z$, gives a retraction after inverting
+the odd power $|V|$. Write $\widehat V$ for this complement.
+Conjugation by the preimage of $R$ preserves it. The intersection
+of $\widehat V$ and a conjugate projects isomorphically onto the
+intersection downstairs, since every element there has a unique
+odd lift in $L$. Thus each cell lifts with unchanged size. All
+lifts of its $R$ index together exhaust its preimage, as the kernel
+can be inserted into that index. Counting gives disjointness.
+Any lift of $s$ still normalizes the full preimage of $R$.
+
+Lift a seed in the indicated three cells using one choice $\hat s$.
+Its product is some $z\in Z$. All three representatives lie in $L$,
+where $Z$ is central. Replacing $\hat s$ by $z^{-1}\hat s$ changes
+the product by $z^{-1}$, since the first two factors acquire $z^{-1}$
+and the third acquires $z$. This proves the claim even when $Z$
+is not central in $G$.
+\end{proof}
+
+\subsection{Binary restrictions}
+
+\begin{lemma}\label{kit:affine}
+Let three vertex shift spaces over $\F_2$ have common dimension
+$n\ge6$. Suppose shifts of a seed preserve the triangle product
+and on each edge parametrize its cell bijectively modulo the graph
+of an isomorphism of two $d$-dimensional subspaces of the incident
+spaces, with the same $d$ on all three edges. Prescribe one half
+of each cell by an affine linear equation on that quotient.
+If at each vertex the restrictions of its two incident forms are
+linearly independent, the three halves have a filling.
+\end{lemma}
+\begin{proof}
+The three equations are independent. Their common affine solution
+space maps onto each prescribed half since the remaining vertex
+allows two independent adjustments. In its direction space $W$ the
+three kernels $A,B,C$ have dimension
+$3n-3-(2n-d-1)=n+d-2$. Any two meet in dimension at most $d$,
+since the shared vertex in a $d$-space determines both others.
+We construct a common complement.
+
+First suppose, after renaming, that $x\in A\cap B$ lies outside $C$.
+While the common codimension is at least two, divide out by a line
+outside the union of $A,B,C+\langle x\rangle$, using current images.
+Such a line exists. The last space occupies at most half the ambient
+space and the first two together strictly less than half, since
+they intersect and each occupies at most a quarter. The condition
+on $x$ persists. At codimension one take $y$ outside $A\cup B$.
+Both $y,y+x$ avoid $A$ and $B$ and one avoids $C$. The inverse
+image of this last line gives a common complement.
+
+Otherwise the pairwise intersections all equal the common intersection.
+Divide it out. The resulting spaces are pairwise disjoint except
+at zero and have equal dimension $l\ge n-2$. In $A+B$ the intersection
+with $C$ is the graph of a partial isomorphism $A\to B$. Extend
+it to an isomorphism and precompose with multiplication by a scalar
+other than zero and one in a field structure of order $2^l$ on $A$.
+Its graph misses all three spaces except at zero. In the quotient
+by this graph the images of $A$ and $B$ coincide and have the same
+dimension as the image of $C$. Two equal-dimensional subspaces have
+a common complement, obtained by matching bases modulo their
+intersection, taking the diagonal and adding a supplement to their
+sum. Pull this complement back through the graph quotient and lift
+by a linear section through the first quotient. This gives the
+required common complement in $W$. Its translate through any affine
+solution maps bijectively onto all three halves.
+\end{proof}
+
+For free binary endpoint coordinates of dimension at least two with
+two occurrences, one can instead use the proof of Lemma~\ref{kit:trit}
+over $\F_2$. There are at most two forbidden directions among at
+least three, and the two prescribed sums are now zero and one.
+This variant does not require the dimension bound of
+Lemma~\ref{kit:affine}.
+
+\subsection{Matching endpoint frames in three roles}\label{kit:roles}
+
+Distinguish one point of a triple as its apex. On a pair $i<j$
+the three roles are base, spoke from $i$ and spoke from $j$, according
+as the apex is the third point, $i$, or $j$. We use the following
+schedule when a later construction treats the two spokes and the
+base differently.
+
+\begin{lemma}\label{kit:schedule}
+Let $v=5$ or $8$, $1\le j\le5$, and $f$ be odd and prime to three.
+Let $\phi:R\to H$ be a surjection with kernel $Y$, where
+$H\le C_{2f}\wr\operatorname{Sym}(j)$ has order prime to three.
+There is a list of triples with apex, point labels $r_i\in R$ and
+frames $h_i\in H$ satisfying
+\[
+ h_i h_k^{-1}=\phi(r_i r_k^{-1}).
+\]
+For each pair in increasing order and each prescribed quotient in
+$R$, every role occurs $2^e$ times with the same multiset of ordered
+endpoint frames in all three roles. One may take $0\le e\le1$ for
+$j=1$. For $j\ge2$ one may take $0\le e\le j$ if $Y$ has a complete
+mapping and $0\le e\le j+1$ otherwise.
+\end{lemma}
+\begin{proof}
+Number points from zero. For each apex $z$ take the consecutive
+pairs, including the closing pair, in a cyclic order of the remaining
+points. At five add $z$ modulo five to $(1,2,4,3)$. At eight, for
+$z\ne7$, add $z$ modulo seven to $(1,3,7,6,2,4,5)$, keeping $7$
+fixed. At $z=7$ use $(0,1,2,3,4,5,6)$. Each role occurs twice.
+
+We give three ways of placing further labels on these supports.
+First, for any abelian group $O$ of order prime to six, one can use
+$|O|$ rows per support giving all differences once, with the two
+endpoint labels determined solely by the pair and its difference.
+Work on cyclic prime-power factors. At $p\ge v$ take all scalar
+multiples of the point numbers modulo the prime power. For $v=8$
+and $p=5,7$ fix point $7$ at zero and a unit $u$ of order $p-1$
+primitive modulo $p$ in the residue ring. For finite points require
+the label at $k$ to be the label at $i$ times $u^{w(k-i)}$, with
+argument modulo seven and entries in order from zero given by
+\[
+\begin{array}{c|rrrrrrr}
+ p=5&0&1&1&2&2&3&3\\
+ p=7&0&3&1&4&2&5&3
+\end{array}
+\]
+The entries for opposite nonzero arguments sum to zero modulo $p-1$,
+and the three exponents around every finite triangle used sum to
+zero modulo $p-1$. Thus vary one finite label freely. Each multiplier
+on a pair differs from one by a unit, as required.
+
+Second, for any even $m$ we may supply all ordered pairs of indices
+from an $m$-set once per role. For $m=2$ read these strings in order
+of apex, then position in its cyclic order, starting at the first
+displayed entry.
+\begin{center}
+\texttt{10100100001001000000}\\
+\texttt{11101100110110010101000010100001010000101000000100000000}
+\end{center}
+Write $s_i$ for the bit at position $i$ in the current list.
+For consecutive positions $i,k$ give the apex bit $b$ and the
+leaves $b+s_i,b+s_k+1$ as $b$ runs over both bits. Spokes have
+complementary offsets. The finite checks on the $20$ and $56$
+supports are as follows. For each unordered base pair collect the
+two values $s_i+s_k+1$ modulo two, which give $\{0,1\}$.
+For each eight-point row $(z,x,y)$ avoiding $7$, check
+$w(x-z)+w(y-x)+w(z-y)=0$ modulo $p-1$ for both tables.
+These checks verify also the base counts and the multiplier rule.
+Inflate the bits to $m$ indices by independent Latin squares of
+order $m/2$. For $m=1$ retain the doubled supports.
+
+Third, a difference matrix with $v$ columns and index $\lambda$
+over a group supplies an additional factor $\lambda$ in multiplicity.
+Here the matrix means a list of $v$-tuples giving each group element
+$\lambda$ times as a quotient in every two columns. For each tuple
+copy the entire schedule, using its entries at the corresponding
+points. For any fixed pair and quotient the same tuple indices
+work in all roles.
+
+These operations compose down a series of quotients. With fixed
+sections, put the lifts of the outer point labels on the left of
+the next labels. For a specified edge quotient, fixing the outer
+endpoint labels determines the next residual quotient by removing
+the two lifts. Uniform indices for a quotient group of order $m$
+give exactly $m$ endpoint pairs per difference, once each in every
+role for even $m$, or the unique pair twice when $m=1$. Each odd
+abelian step contributes a uniquely determined pair on every support,
+and each matrix step contributes its same list of pairs. Hence at
+every stage the distribution of endpoint lifts is identical among
+roles. Take for frames the resulting point labels in $H$. At the
+bottom lift through $Y$ by a complete mapping. If its Sylow
+$2$-subgroup is nontrivial cyclic, use a complete mapping of
+$Y\times C_2$ and project, doubling multiplicities.
+
+Suppose $j\ge2$. Let $P$ be the permutation image of $H$. It is a
+$2$-group unless $j=5$ and $5\mid |P|$. In that case its Sylow
+$5$-subgroup is unique since the number divides eight and is one
+modulo five. Call it $P_0$, and put $P_0=1$ otherwise. Then
+$m=|P/P_0|$ is a power of two at most $2^{j-1}$ by the $2$-part
+of $j!$. Use uniform indices on $P/P_0$ and the odd construction
+on $P_0$. The kernel $A$ of $H\to P$ is abelian with elementary
+$2$-part of rank $a\le j$. Its odd part is covered by the first
+construction. For $a\ge3$ distinct field multiples over $\F_{2^a}$
+give a difference matrix of index one. At $a=2$ project from
+dimension three, giving index two. For $a=0$ omit the matrix.
+The multiplicity before lifting through $Y$ is at most
+$2\max(2,m)\le2^j$ in these cases.
+
+For $a=1$ change the first step. Modulo the odd part of $A$, the
+kernel over $P$ is central of order two. The preimage of $P_0$
+there is cyclic with characteristic odd subgroup projecting
+isomorphically onto $P_0$. Dividing out this odd subgroup gives
+a quotient of $H$ of order $2m$. Use uniform indices on it, then
+the odd constructions on $P_0$ and the odd part of $A$ in turn.
+This costs $2m\le2^j$ before lifting through $Y$.
+
+Finally let $j=1$. Remove the odd field quotient by the first
+construction. At most one frame bit remains. If $Y$ has a complete
+mapping, use the original supports or the uniform bit construction
+and lift. Otherwise $Y$ has a characteristic odd complement to its
+cyclic Sylow $2$-subgroup. Write the cyclic quotient additively
+modulo its even order $n$. Without a frame bit put $t,-t+\epsilon$
+on the two outward spokes for $t\in\Z/n\Z$, assigning
+$\epsilon=0,1$ to the two uses of each base. The base difference
+is $\pm(2t-\epsilon)$, so each use covers one parity twice.
+
+With a frame bit choose fixed lifts of the bits and prescribe these
+same cyclic quotients between the lifts. Let the apex bit $b$ vary
+freely. Properly color the cyclic list at each apex by the three
+nonzero linear forms in two binary variables. For a spoke of outward
+residual quotient $s$, with representative $0\le s<n$, use the
+color of its leaf evaluated at
+\[
+ (b,\lfloor s/(n/2)\rfloor)
+\]
+as the leaf bit, flipping the result on the second spoke of each
+row. For fixed $b,s$ the two uses of a spoke give both leaf bits.
+For a fixed residual base quotient, parity selects one use of the
+base. Its two possible $t$ values differ by $n/2$, so the high bits
+of both spokes toggle together. As $b$ and this toggle vary the two
+different forms give all four base bit pairs. Thus every prescribed
+ordered bit pair and residual quotient occurs once in every role.
+Lift through the odd complement to finish. Each original quotient
+has two possible endpoint bit pairs and occurs twice per role.
+\end{proof}
